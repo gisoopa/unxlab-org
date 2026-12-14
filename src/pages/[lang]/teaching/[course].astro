@@ -1,0 +1,127 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHead from '../../../components/PageHead.astro';
+import { type Lang } from '../../../data/site';
+import { t, localePath } from '../../../i18n/ui';
+import { lessonsFor, slugOf, courseHref } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('courses');
+  return entries.map((entry) => {
+    const [lang, course] = entry.id.split('/') as [Lang, string];
+    return { params: { lang, course }, props: { lang, course: entry } };
+  });
+}
+
+const { lang, course } = Astro.props as { lang: Lang; course: CollectionEntry<'courses'> };
+const T = t(lang);
+
+const { Content } = await render(course);
+const lessons = await lessonsFor(lang, slugOf(course.id));
+const data = course.data;
+
+const title = `${data.title} · ${T.teaching.title}`;
+---
+
+<BaseLayout lang={lang} title={title} description={data.summary}>
+  <PageHead
+    title={data.title}
+    lede={data.summary}
+    eyebrow={data.semester}
+    crumbs={[
+      { label: lang === 'ko' ? '홈' : 'Home', href: localePath(lang) },
+      { label: T.teaching.title, href: localePath(lang, 'teaching') },
+      { label: data.title },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <p class="card__kicker" style="margin-bottom:1.25rem">
+          <span class="tag tag--teal">{data.status}</span>
+          <span>{data.code}</span>
+        </p>
+
+        <div class="prose">
+          <Content />
+        </div>
+
+        <h2 id="weeks" style="margin-top:2.75rem">{T.teaching.weeks}</h2>
+        <ul class="week-list">
+          {
+            lessons.map((lesson) => (
+              <li>
+                <a class="week-link" href={`${courseHref(lang, course.id)}${slugOf(lesson.id)}/`}>
+                  <span class="week-link__num">{String(lesson.data.week).padStart(2, '0')}</span>
+                  <span>
+                    <span class="week-link__title">{lesson.data.title}</span>
+                    <span class="week-link__sum">{lesson.data.summary}</span>
+                  </span>
+                  <span class="week-link__arrow" aria-hidden="true">
+                    →
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div id="lms" class="note-box note-box--teal" style="margin-top:2.25rem">
+          <strong>{T.teaching.lmsTitle}</strong><br />
+          {T.teaching.lmsBody}
+          {data.lmsNote && <><br />{data.lmsNote}</>}
+        </div>
+
+        <div class="note-box" style="margin-top:1rem">
+          <strong>{T.teaching.copyrightTitle}</strong><br />
+          {T.teaching.copyrightBody}
+        </div>
+      </div>
+
+      <aside class="split__aside">
+        <h2 class="panel__title">{T.teaching.courseInfo}</h2>
+        <dl class="facts">
+          <div>
+            <dt>{T.teaching.semester}</dt>
+            <dd>{data.semester}</dd>
+          </div>
+          <div>
+            <dt>{T.teaching.code}</dt>
+            <dd>{data.code}</dd>
+          </div>
+          <div>
+            <dt>{T.teaching.status}</dt>
+            <dd>{data.status}</dd>
+          </div>
+          <div>
+            <dt>{T.teaching.instructor}</dt>
+            <dd>{data.instructor}</dd>
+          </div>
+        </dl>
+
+        {
+          data.assessment.length > 0 && (
+            <div class="panel" style="margin-top:1rem">
+              <p class="panel__title">{lang === 'ko' ? '평가' : 'Assessment'}</p>
+              <ul class="materials">
+                {data.assessment.map((item) => (
+                  <li>
+                    <span>{item.label}</span>
+                    <span class="note">{item.weight}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+
+        <div class="panel">
+          <p class="panel__title">{lang === 'ko' ? '안내' : 'Note'}</p>
+          <p class="small" style="margin:0">{T.common.lmsNote}</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

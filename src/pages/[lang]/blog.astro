@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import { type Lang } from '../../data/site';
+import { t, localePath } from '../../i18n/ui';
+import { langPaths } from '../../lib/content';
+
+export const getStaticPaths = langPaths;
+
+const { lang } = Astro.props as { lang: Lang };
+const T = t(lang);
+
+const items =
+  lang === 'ko'
+    ? [
+        '지역 탐방 기록 — 동네의 장소와 사람을 남기는 연작',
+        '연구·수업 에세이 — 도구를 쓰며 배운 것과 실패한 것',
+        '강의 후기 — 수업에서 나온 질문과 다음 학기 개선',
+      ]
+    : [
+        'Local walks — a series recording neighbourhood places and people',
+        'Research and teaching essays — what tools taught, and what failed',
+        'After-class notes — questions from class and changes for next semester',
+      ];
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${T.blog.title} · ${lang === 'ko' ? 'UNXLab 박상혁 연구실' : 'UNXLab'}`}
+  description={T.blog.lead}
+  noindex
+>
+  <PageHead
+    title={T.blog.title}
+    lede={T.blog.lead}
+    eyebrow="Blog"
+    crumbs={[
+      { label: lang === 'ko' ? '홈' : 'Home', href: localePath(lang) },
+      { label: T.blog.title },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <p class="soon-badge">◷ {T.blog.soon}</p>
+      <h2 style="margin-top:1.5rem">{lang === 'ko' ? '다룰 글' : 'Planned writing'}</h2>
+      <ul class="soon-list">
+        {items.map((item) => (
+          <li>
+            <span class="dot" aria-hidden="true" />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div class="note-box" style="margin-top:2rem">
+        <strong>{T.blog.policyTitle}</strong><br />
+        {T.blog.policyBody}
+      </div>
+
+      <p style="margin-top:2rem">
+        <a class="btn btn--ghost" href={localePath(lang)}>← {lang === 'ko' ? '홈으로' : 'Home'}</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

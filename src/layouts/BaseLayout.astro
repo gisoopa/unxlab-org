@@ -1,0 +1,91 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { site, type Lang } from '../data/site';
+import { scholar } from '../data/scholar';
+import { alternatePath } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+
+const { lang, title, description, noindex = false } = Astro.props;
+
+const pathname = Astro.url.pathname;
+const canonical = new URL(pathname, site.url).href;
+const altPath = alternatePath(pathname, lang);
+const koHref = lang === 'ko' ? canonical : new URL(altPath, site.url).href;
+const enHref = lang === 'en' ? canonical : new URL(altPath, site.url).href;
+const htmlLang = lang === 'ko' ? 'ko-KR' : 'en';
+const skipLabel = lang === 'ko' ? '본문으로 건너뛰기' : 'Skip to content';
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.professor.en,
+  alternateName: site.professor.ko,
+  jobTitle: lang === 'ko' ? '교수' : 'Professor',
+  affiliation: {
+    '@type': 'CollegeOrUniversity',
+    name: site.university.en,
+    url: 'https://www.gnu.ac.kr',
+  },
+  email: `mailto:${site.email}`,
+  url: site.url,
+  sameAs: [
+    site.profiles.scholar.url.en,
+    site.profiles.facebook.url.ko,
+    site.profiles.youtube.url.ko,
+  ],
+  knowsAbout: scholar.interests[lang],
+};
+---
+
+<!doctype html>
+<html lang={htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!noindex && (
+      <>
+        <link rel="canonical" href={canonical} />
+        <link rel="alternate" hreflang="ko" href={koHref} />
+        <link rel="alternate" hreflang="en" href={enHref} />
+        <link rel="alternate" hreflang="x-default" href={koHref} />
+      </>
+    )}
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="UNXLab" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'ko' ? 'ko_KR' : 'en_US'} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#0c1a2b" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{skipLabel}</a>
+    <SiteHeader lang={lang} />
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter lang={lang} />
+  </body>
+</html>

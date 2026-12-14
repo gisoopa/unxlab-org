@@ -1,0 +1,25 @@
+# build & dependencies
+node_modules/
+dist/
+.astro/
+
+# 환경 변수 / 개인 설정
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# 편집·에디터
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# 로그
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Cloudflare / 배포 캐시
+.wrangler/

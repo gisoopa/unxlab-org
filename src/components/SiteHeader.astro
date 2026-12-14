@@ -1,0 +1,97 @@
+---
+import { site, type Lang } from '../data/site';
+import { t, localePath, alternatePath } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const T = t(lang);
+const pathname = Astro.url.pathname;
+const altHref = alternatePath(pathname, lang);
+const homeHref = localePath(lang);
+
+const navItems = [
+  { key: 'home', label: T.nav.home, href: homeHref, soon: false },
+  { key: 'academics', label: T.nav.academics, href: localePath(lang, 'academics'), soon: false },
+  { key: 'teaching', label: T.nav.teaching, href: localePath(lang, 'teaching'), soon: false },
+  { key: 'research', label: T.nav.research, href: localePath(lang, 'research'), soon: false },
+  { key: 'blog', label: T.nav.blog, href: localePath(lang, 'blog'), soon: true },
+  { key: 'lab', label: T.nav.lab, href: localePath(lang, 'lab'), soon: true },
+];
+
+const isActive = (href: string) =>
+  href === homeHref ? pathname === href || pathname === `/${lang}` : pathname.startsWith(href);
+
+const menuLabel = lang === 'ko' ? '메뉴 열기' : 'Open menu';
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href={homeHref} aria-label={site.fullName[lang]}>
+      <span class="brand__mark">UNX<span>Lab</span></span>
+      <span class="brand__sub">{lang === 'ko' ? '박상혁 연구실 · Sang Hyeok Park Lab' : 'Sang Hyeok Park Lab'}</span>
+    </a>
+
+    <nav class="nav" id="site-nav" aria-label={lang === 'ko' ? '주 메뉴' : 'Main menu'}>
+      {
+        navItems.map((item) => (
+          <a
+            class:list={['nav__link', { 'nav__link--soon': item.soon }]}
+            href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            title={item.soon ? T.common.preparing : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="header-tools">
+      <div class="lang-switch" role="group" aria-label={T.nav.langLabel}>
+        {
+          lang === 'ko' ? (
+            <span aria-current="true">KO</span>
+          ) : (
+            <a href={altHref} hreflang="ko" lang="ko">
+              KO
+            </a>
+          )
+        }
+        {
+          lang === 'en' ? (
+            <span aria-current="true">EN</span>
+          ) : (
+            <a href={altHref} hreflang="en" lang="en">
+              EN
+            </a>
+          )
+        }
+      </div>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span aria-hidden="true">☰</span>
+        <span>{T.nav.menu}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = document.getElementById('site-nav');
+
+  toggle?.addEventListener('click', () => {
+    const open = nav?.classList.toggle('is-open') ?? false;
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+
+  nav?.addEventListener('click', (event) => {
+    if ((event.target as HTMLElement).closest('a')) {
+      nav.classList.remove('is-open');
+      toggle?.setAttribute('aria-expanded', 'false');
+    }
+  });
+</script>

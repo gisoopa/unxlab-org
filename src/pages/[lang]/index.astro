@@ -1,0 +1,524 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EcosystemMap from '../../components/EcosystemMap.astro';
+import { site, type Lang } from '../../data/site';
+import { scholar, featuredPublications } from '../../data/scholar';
+import { t, localePath } from '../../i18n/ui';
+import {
+  academicsFor,
+  coursesFor,
+  lessonsFor,
+  slugOf,
+  courseHref,
+  lessonHref,
+  academicHref,
+  langPaths,
+} from '../../lib/content';
+
+export const getStaticPaths = langPaths;
+
+const { lang } = Astro.props as { lang: Lang };
+const T = t(lang);
+const home = T.home;
+
+const academics = await academicsFor(lang);
+const courses = await coursesFor(lang);
+const course = courses[0];
+const courseSlug = course ? slugOf(course.id) : '';
+const lessons = course ? await lessonsFor(lang, courseSlug) : [];
+const latest = lessons.length > 0 ? lessons[lessons.length - 1] : undefined;
+
+const title =
+  lang === 'ko'
+    ? 'UNXLab · 박상혁 연구실 (Sang Hyeok Park Lab)'
+    : 'UNXLab · Sang Hyeok Park Lab';
+const description =
+  lang === 'ko'
+    ? '경상국립대학교 박상혁 교수의 연구·교육·지역혁신 생태계 허브. 수업 자료, 학과 안내, 연구 기록을 한곳에서. 영리 사업화는 별도 법인 주식회사 언엑스랩(unxlab.kr)에서 수행합니다.'
+    : 'The research, teaching and regional-innovation hub of Prof. Sang Hyeok Park at Gyeongsang National University. Commercialisation is carried out by the separate company UNXLab Co., Ltd. (unxlab.kr).';
+
+const principles =
+  lang === 'ko'
+    ? [
+        {
+          num: '01',
+          title: '지역에서 시작한다',
+          body: '연구와 수업의 문제를 지역의 실제 현장에서 가져옵니다. 지역의 기회를 보는 일은 대도시의 축소판을 만드는 것이 아니라, 이곳에만 있는 조건을 읽는 일입니다.',
+        },
+        {
+          num: '02',
+          title: '도구보다 절차',
+          body: 'AI는 빠르게 만들지만, 확인하지 않으면 그럴듯한 오류를 남깁니다. 도구를 쓰는 능력보다 무엇을 확인하고 무엇을 버릴지 정하는 절차를 가르칩니다.',
+        },
+        {
+          num: '03',
+          title: '기록하고, 공개한다',
+          body: '강의와 연구의 기록을 남기고 공개할 수 있는 것만 공개합니다. 성적·개인정보·저작권은 대학 LMS의 경계 안에 둡니다.',
+        },
+      ]
+    : [
+        {
+          num: '01',
+          title: 'Start from the region',
+          body: 'The problems in our research and classes come from real places. Seeing regional opportunity is not building a smaller copy of the capital; it is reading the conditions that exist only here.',
+        },
+        {
+          num: '02',
+          title: 'Process before tools',
+          body: 'AI produces things quickly, and leaves plausible errors behind when nobody checks. More than tool skill, we teach the procedure of deciding what to verify and what to drop.',
+        },
+        {
+          num: '03',
+          title: 'Record, then publish',
+          body: 'We keep a record of teaching and research and publish only what may be public. Grades, personal data and copyright stay inside the boundary of the university LMS.',
+        },
+      ];
+
+const quickCards = [
+  {
+    kicker: T.nav.academics,
+    title: lang === 'ko' ? '산업경영학과 · 창업대학원 · 기술경영학과' : 'Industrial Management · Entrepreneurship · MOT',
+    text:
+      lang === 'ko'
+        ? '주 소속과 겸무 학과·대학원의 특징, 과정, 공식 안내 링크를 정리했습니다.'
+        : 'Primary and affiliated programmes with their focus, degrees and official links.',
+    href: localePath(lang, 'academics'),
+    meta: lang === 'ko' ? '3개 학과·대학원 보기' : 'View 3 programmes',
+  },
+  {
+    kicker: T.nav.teaching,
+    title: lang === 'ko' ? '주차별 강의안과 LMS 안내' : 'Weekly lesson plans and LMS guidance',
+    text:
+      lang === 'ko'
+        ? '학습목표·자료·활동·제출 안내를 주차별로 확인하세요. 모바일에서 바로 열립니다.'
+        : 'Objectives, materials, activities and submission guidance by week — readable on a phone.',
+    href: course ? courseHref(lang, course.id) : localePath(lang, 'teaching'),
+    meta: lang === 'ko' ? '이번 학기 수업 열기' : 'Open this semester',
+  },
+  {
+    kicker: T.nav.research,
+    title: lang === 'ko' ? '연구·프로젝트' : 'Research & Projects',
+    text:
+      lang === 'ko'
+        ? '구글 스칼라 기준 대표 논문과 인용 지표, 지역혁신 프로젝트를 정리했습니다.'
+        : 'Representative papers and citation metrics from Google Scholar, plus regional projects.',
+    href: localePath(lang, 'research'),
+    meta: lang === 'ko' ? '논문·지표 보기' : 'Papers & metrics',
+  },
+  {
+    kicker: T.nav.blog,
+    title: lang === 'ko' ? '블로그' : 'Blog',
+    text:
+      lang === 'ko'
+        ? '연구 노트와 지역 기록을 짧은 에세이로 남깁니다.'
+        : 'Short essays and research notes on places and practice.',
+    href: localePath(lang, 'blog'),
+    soon: T.common.preparing,
+  },
+  {
+    kicker: T.nav.lab,
+    title: 'labs.unxlab.org',
+    text:
+      lang === 'ko'
+        ? 'AI를 호출하는 실험 웹앱은 본 사이트와 분리된 서브도메인에서 운영합니다.'
+        : 'Experimental web apps calling AI APIs run on a separate subdomain.',
+    href: localePath(lang, 'lab'),
+    soon: T.common.preparing,
+  },
+  {
+    kicker: lang === 'ko' ? '법인' : 'Company',
+    title: site.company.name,
+    text:
+      lang === 'ko'
+        ? '영리 기술창업·AX 사업화는 별도 법인에서 수행합니다.'
+        : 'For-profit venturing and AX commercialisation run through the separate company.',
+    href: site.company.urls[0],
+    meta: 'unxlab.kr ↗',
+    external: true,
+  },
+];
+
+const profileFacts =
+  lang === 'ko'
+    ? [
+        { label: '소속', value: '경상국립대학교 경영대학 산업경영학과 (주 소속)' },
+        { label: '겸무', value: '창업대학원 · 기술경영학과' },
+        { label: '연구실', value: site.office.ko },
+        { label: '이메일', value: site.email, href: `mailto:${site.email}` },
+        { label: '전화', value: site.phone, href: `tel:${site.phone.replace(/-/g, '')}` },
+      ]
+    : [
+        { label: 'Primary', value: 'Dept. of Industrial Management, College of Business Administration' },
+        { label: 'Affiliated', value: 'Graduate School of Entrepreneurship · Management of Technology' },
+        { label: 'Office', value: site.office.en },
+        { label: 'Email', value: site.email, href: `mailto:${site.email}` },
+        { label: 'Tel', value: '+82-55-772-3664', href: 'tel:+82557723664' },
+      ];
+---
+
+<BaseLayout lang={lang} title={title} description={description}>
+  <section class="hero">
+    <div class="container hero__grid">
+      <div>
+        <p class="eyebrow">{home.eyebrow}</p>
+        <h1>{home.title}</h1>
+        <p class="hero__lead">{home.lead}</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href={latest && course ? lessonHref(lang, course.id, latest.id) : localePath(lang, 'teaching')}>
+            {home.ctaTeaching} →
+          </a>
+          <a class="btn btn--ghost" href={localePath(lang, 'academics')}>{home.ctaAcademics}</a>
+          <a class="btn btn--ghost" href="#ecosystem">{home.ctaEcosystem}</a>
+        </div>
+      </div>
+
+      <aside class="id-card" aria-label={lang === 'ko' ? '교수 정보' : 'Professor'}>
+        <p class="id-card__role">{lang === 'ko' ? '교수 · UNXLab 책임' : 'Professor · UNXLab'}</p>
+        <p class="id-card__name">
+          {site.professor.ko} <span>{site.professor.en}</span>
+        </p>
+        <dl>
+          <div>
+            <dt>{lang === 'ko' ? '소속' : 'Primary'}</dt>
+            <dd>{lang === 'ko' ? '산업경영학과' : 'Industrial Management'}</dd>
+          </div>
+          <div>
+            <dt>{lang === 'ko' ? '겸무' : 'Affiliated'}</dt>
+            <dd>{lang === 'ko' ? '창업대학원 · 기술경영학과' : 'Entrepreneurship · MOT'}</dd>
+          </div>
+          <div>
+            <dt>{lang === 'ko' ? '연구실' : 'Office'}</dt>
+            <dd>{lang === 'ko' ? '가좌캠퍼스 202동 624호' : 'Rm. 624, Bldg. 202, Gajwa'}</dd>
+          </div>
+          <div>
+            <dt>{lang === 'ko' ? '연락' : 'Contact'}</dt>
+            <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  {
+    course && latest && (
+      <section class="section section--tight" aria-labelledby="now-title">
+        <div class="container">
+          <div class="now-card">
+            <div>
+              <p class="now-card__label">
+                {home.teachingNow} · {latest.data.week}{lang === 'ko' ? '주차' : ' wk'}
+              </p>
+              <h2 id="now-title">{latest.data.title}</h2>
+              <p style="margin-top:0.5rem">{latest.data.summary}</p>
+              <p class="small" style="margin-top:0.6rem;color:#9fb0c1">
+                {course.data.title} · {course.data.semester}
+              </p>
+            </div>
+            <div class="now-card__actions">
+              <a class="btn btn--primary" href={lessonHref(lang, course.id, latest.id)}>
+                {lang === 'ko' ? '이번 주 강의안 열기' : "Open this week's plan"}
+              </a>
+              <a class="btn btn--ghost" href={`${courseHref(lang, course.id)}#lms`}>
+                {lang === 'ko' ? 'LMS 제출 안내' : 'LMS submission'}
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section" id="ecosystem" aria-labelledby="ecosystem-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">{lang === 'ko' ? 'Ecosystem' : 'Ecosystem'}</p>
+        <h2 id="ecosystem-title">{home.ecosystemTitle}</h2>
+        <p class="lede">{home.ecosystemLead}</p>
+      </div>
+
+      <EcosystemMap lang={lang} />
+
+      <p class="small muted" style="margin-top:1rem">
+        {lang === 'ko'
+          ? '사이트 이름과 문의 창구를 분리해, 개인 연구·수업의 기록이 법인의 사업 자료와 섞이지 않게 합니다.'
+          : 'Site identity and enquiry channels are kept apart so that personal research and teaching records never mix with company material.'}
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tinted" aria-labelledby="principles-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">{lang === 'ko' ? 'Philosophy' : 'Philosophy'}</p>
+        <h2 id="principles-title">{home.philosophyTitle}</h2>
+        <p class="lede">{home.philosophyLead}</p>
+      </div>
+      <div class="grid grid--3">
+        {
+          principles.map((item) => (
+            <article class="principle">
+              <span class="principle__num">{item.num}</span>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="quick-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">{lang === 'ko' ? 'Quick access' : 'Quick access'}</p>
+        <h2 id="quick-title">{home.quickTitle}</h2>
+        <p class="lede">{home.quickLead}</p>
+      </div>
+      <div class="grid grid--3">
+        {
+          quickCards.map((card) => (
+            <a class="card" href={card.href} rel={card.external ? 'noopener' : undefined}>
+              <p class="card__kicker">
+                {card.kicker}
+                {card.soon && <span class="tag tag--amber">{card.soon}</span>}
+              </p>
+              <h3 class="card__title">{card.title}</h3>
+              <p class="card__text">{card.text}</p>
+              <p class="card__meta">{card.meta ?? (card.soon ? T.common.comingSoon : T.common.readMore)}{card.external ? '' : ' →'}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tinted" aria-labelledby="profile-title">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">{lang === 'ko' ? 'Profile' : 'Profile'}</p>
+        <h2 id="profile-title">{home.profileTitle}</h2>
+        {
+          lang === 'ko' ? (
+            <>
+              <p>
+                박상혁 교수는 경상국립대학교 경영대학 산업경영학과에 주 소속을 두고, 창업대학원과 기술경영학과에
+                겸무합니다. 경영정보시스템(MIS)을 전공으로, 지역 기업과 공공기관의 업무가 AI로 어떻게 바뀌는지를
+                현장에서 연구합니다.
+              </p>
+              <p>
+                수업에서는 지역의 실제 문제를 재료로 씁니다. 학생이 도구를 써 보는 데서 멈추지 않고, 조사한 내용의
+                출처를 확인하고, 작게라도 실험을 설계해 결과를 견디는 훈련을 함께 합니다.
+              </p>
+              <p>
+                연구 성과가 지역의 사업과 일자리로 이어지는 경로에도 관심이 많습니다. 다만 영리 활동은 이 사이트가
+                아니라 별도 법인 <a href={site.company.urls[0]} rel="noopener">{site.company.name}</a>에서 다룹니다.
+              </p>
+              <p>
+                연구의 두 축은 창업과 정보기술입니다. 로컬창업 생태계가 어떻게 연결되어 있는지, 그 안에서 대학과
+                금융·공공기관이 무슨 역할을 하는지를 20여 년간 논문으로 남겨 왔습니다. 최근에는 AI가 지역 기업과
+                공공기관의 일을 바꾸는 과정(AX)을 현장 기록과 함께 다룹니다.
+              </p>
+              <p class="small muted">
+                논문 목록과 인용 지표는 Google Scholar에, 현장의 기록과 지역 활동은 Facebook에 남깁니다.
+              </p>
+            </>
+          ) : (
+            <>
+              <p>
+                Prof. Park holds his primary appointment in the Department of Industrial Management at Gyeongsang
+                National University, with affiliated appointments at the Graduate School of Entrepreneurship and the
+                Department of Management of Technology. Specialising in management information systems, he studies how
+                AI changes the actual work of regional firms and public institutions.
+              </p>
+              <p>
+                In class, real local problems are the material. Students do not stop at trying a tool: they verify the
+                sources behind their research, design a small experiment, and learn to live with its result.
+              </p>
+              <p>
+                He is also interested in the path from research output to regional business and jobs. Commercial work,
+                however, is handled not here but by the separate company{' '}
+                <a href={site.company.urls[0]} rel="noopener">{site.company.nameEn}</a>.
+              </p>
+              <p>
+                His research runs on two axes: entrepreneurship and information technology. For two decades he has
+                published on how a local startup ecosystem is wired, and on the part universities, finance and public
+                institutions play inside it. More recently he works on how AI changes the actual work of regional firms
+                and public institutions (AX), alongside field notes from the places themselves.
+              </p>
+              <p class="small muted">
+                The full publication list and citation metrics live on Google Scholar; field notes and regional activity
+                live on Facebook.
+              </p>
+            </>
+          )
+        }
+        <div class="hero__actions" style="margin-top:1.4rem">
+          <a class="btn btn--primary" href={site.profiles.scholar.url[lang]} rel="noopener" target="_blank">
+            Google Scholar ↗
+          </a>
+          <a class="btn btn--ghost" href={site.profiles.facebook.url[lang]} rel="noopener" target="_blank">
+            Facebook ↗
+          </a>
+          <a class="btn btn--ghost" href={site.profiles.youtube.url[lang]} rel="noopener" target="_blank">
+            YouTube ↗
+          </a>
+          <a class="btn btn--text" href={localePath(lang, 'research')}>{T.nav.research} →</a>
+        </div>
+      </div>
+
+      <aside class="split__aside">
+        <dl class="facts">
+          {
+            profileFacts.map((fact) => (
+              <div>
+                <dt>{fact.label}</dt>
+                <dd>
+                  {fact.href ? (
+                    <a href={fact.href}>{fact.value}</a>
+                  ) : (
+                    fact.value
+                  )}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+
+        <div class="panel" style="margin-top:0.9rem">
+          <p class="panel__title">{lang === 'ko' ? '연구 키워드' : 'Research interests'}</p>
+          <ul class="chip-list">
+            {scholar.interests[lang].map((keyword) => <li>{keyword}</li>)}
+          </ul>
+          <p class="small muted" style="margin:0.85rem 0 0">
+            <a href={site.profiles.scholar.url[lang]} rel="noopener" target="_blank">Google Scholar</a>
+            {' · '}
+            {lang === 'ko' ? '인용' : 'citations'} {scholar.metrics[0].all}
+            {' · h-index '}
+            {scholar.metrics[1].all}
+            {' · '}
+            {lang === 'ko' ? '2021년 이후 인용' : 'since 2021'} {scholar.metrics[0].recent}
+            <br />
+            <span style="opacity:.8">{scholar.checked[lang]}</span>
+          </p>
+        </div>
+
+        <div class="panel">
+          <p class="panel__title">{lang === 'ko' ? '대표 논문' : 'Selected papers'}</p>
+          <ul class="materials">
+            {
+              featuredPublications.map((paper) => (
+                <li>
+                  <strong>{paper.title}</strong>
+                  <span class="note">{paper.authors}</span>
+                  <span class="note">
+                    {paper.venue} ({paper.year})
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="panel" style="margin-top:0.9rem">
+          <p class="panel__title">{lang === 'ko' ? '소속 학과' : 'Departments'}</p>
+          <ul class="materials">
+            {
+              academics.map((entry) => (
+                <li>
+                  <a href={academicHref(lang, entry.id)}>{entry.data.title}</a>
+                  <span class="note">
+                    {entry.data.role === 'primary' ? T.common.primary : T.common.affiliate}
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="network" aria-labelledby="network-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Network</p>
+        <h2 id="network-title">{lang === 'ko' ? '지역 연구 네트워크' : 'Regional research network'}</h2>
+        <p class="lede">
+          {lang === 'ko'
+            ? '같은 지역의 같은 문제를 다루는 연구 기관과 함께 연구하고 가르칩니다. 현장을 아는 사람과 같이 쓴 논문이 오래 남습니다.'
+            : 'Research and teaching are done together with institutes working the same ground. A paper written with someone who knows the field lasts longer than one written alone.'}
+        </p>
+      </div>
+
+      <div class="grid grid--2">
+        <a class="card" href={site.network.beautifulVillage.url} rel="noopener" target="_blank">
+          <p class="card__kicker">
+            {lang === 'ko' ? '공동 연구 기관' : 'Research partner'}
+            <span class="tag tag--teal">{lang === 'ko' ? '지역혁신' : 'Regional innovation'}</span>
+          </p>
+          <h3 class="card__title">{site.network.beautifulVillage.name[lang]}</h3>
+          <p class="card__text">
+            {lang === 'ko'
+              ? '지역 활성화를 위한 공동체와 창업 생태계를 연구하는 경상국립대 부설 연구소입니다. 2024년 인문사회연구소 지원사업에 선정돼 로컬창업 생태계·지역자원·지역공동체를 연구하고, 학술지 『로컬연구』를 냅니다. 박상혁 교수는 공동연구원으로 참여합니다.'
+              : 'A research institute of Gyeongsang National University studying the communities and startup ecosystems that keep a region alive. Selected for the Humanities and Social Sciences Research Institute programme in 2024, it works on local startup ecosystems, regional resources and community innovation, and publishes the journal Local Studies. Prof. Park is a co-researcher there.'}
+          </p>
+          <p class="card__meta">gnu.ac.kr/local ↗</p>
+        </a>
+
+        <div class="panel">
+          <p class="panel__title">{lang === 'ko' ? '함께한 일' : 'Work done together'}</p>
+          <ul class="materials">
+            {
+              lang === 'ko' ? (
+                <>
+                  <li>
+                    <strong>신협의 로컬창업 생태계 협력 거버넌스 연구</strong>
+                    <span class="note">
+                      이명관 선임연구원·오승희·박상혁, 『창의정책』 15집 (2026.11)
+                    </span>
+                  </li>
+                  <li>
+                    <strong>네팔 랄릿푸르시 창업 심포지엄</strong>
+                    <span class="note">
+                      이명관 선임연구원과 '한국의 혁신·창업 정책' 공동 강연 (2025.2)
+                    </span>
+                  </li>
+                  <li>
+                    <strong>문화진주 플랫폼 성장전략</strong>
+                    <span class="note">이명관 선임연구원이 참여한 공동 연구진 (2026)</span>
+                  </li>
+                </>
+              ) : (
+                <>
+                  <li>
+                    <strong>Credit unions in the local startup ecosystem</strong>
+                    <span class="note">
+                      with Dr. Myeonggwan Lee and Seunghee Oh, Journal of Creative Policy 15 (Nov 2026)
+                    </span>
+                  </li>
+                  <li>
+                    <strong>Startup symposium, Lalitpur, Nepal</strong>
+                    <span class="note">
+                      Joint lecture on Korean innovation and startup policy with Dr. Myeonggwan Lee (Feb 2025)
+                    </span>
+                  </li>
+                  <li>
+                    <strong>Culture Jinju platform growth strategy</strong>
+                    <span class="note">Joint research team with Dr. Myeonggwan Lee (2026)</span>
+                  </li>
+                </>
+              )
+            }
+          </ul>
+          <p class="small muted" style="margin:0.9rem 0 0">
+            {
+              lang === 'ko'
+                ? '연구소 소장은 송인방 교수, 부소장은 윤상필 교수입니다. 소재는 가좌캠퍼스가 아니라 내동캠퍼스(진주시 내동면)에 있습니다.'
+                : 'The institute is directed by Prof. Inbang Song, with Prof. Sangpil Yoon as vice-director. It sits on the Naedong campus in Jinju, not Gajwa.'
+            }
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

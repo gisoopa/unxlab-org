@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHead from '../../../components/PageHead.astro';
+import { type Lang } from '../../../data/site';
+import { t, localePath } from '../../../i18n/ui';
+import { coursesFor, lessonsFor, slugOf, courseHref, langPaths } from '../../../lib/content';
+
+export const getStaticPaths = langPaths;
+
+const { lang } = Astro.props as { lang: Lang };
+const T = t(lang);
+const courses = await coursesFor(lang);
+const course = courses[0];
+const lessons = course ? await lessonsFor(lang, slugOf(course.id)) : [];
+
+const title = `${T.teaching.title} · ${lang === 'ko' ? 'UNXLab 박상혁 연구실' : 'UNXLab'}`;
+const description =
+  lang === 'ko'
+    ? '박상혁 교수 수업의 주차별 강의안·학습목표·활동·자료 링크. 과제 제출과 성적은 대학 LMS에서만 운영합니다.'
+    : 'Weekly lesson plans, objectives, activities and material links for Prof. Park’s courses. Submission and grades stay on the university LMS.';
+---
+
+<BaseLayout lang={lang} title={title} description={description}>
+  <PageHead
+    title={T.teaching.title}
+    lede={T.teaching.lead}
+    eyebrow="Teaching"
+    crumbs={[
+      { label: lang === 'ko' ? '홈' : 'Home', href: localePath(lang) },
+      { label: T.teaching.title },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="note-box" style="margin-bottom:1.75rem">
+        <strong>{lang === 'ko' ? '시범 과목 안내' : 'About the sample course'}</strong><br />
+        {T.teaching.sampleNote}
+      </div>
+
+      <div class="section-head">
+        <p class="eyebrow">{T.teaching.current}</p>
+        <h2>{lang === 'ko' ? '공개 중인 강의안' : 'Published courses'}</h2>
+      </div>
+
+      {
+        course ? (
+          <a class="card" href={courseHref(lang, course.id)} style="max-width:44rem">
+            <p class="card__kicker">
+              <span class="tag tag--teal">{course.data.status}</span>
+              <span>{course.data.semester}</span>
+            </p>
+            <h3 class="card__title">{course.data.title}</h3>
+            <p class="card__text">{course.data.summary}</p>
+            <p class="card__meta">
+              {lessons.length}
+              {lang === 'ko' ? '개 주차 공개 · 과목 열기' : ' weekly plans · open course'} →
+            </p>
+          </a>
+        ) : (
+          <p class="muted">{lang === 'ko' ? '아직 공개된 과목이 없습니다.' : 'No course published yet.'}</p>
+        )
+      }
+
+      {
+        lessons.length > 0 && (
+          <>
+            <h2 class="section-head" style="margin-top:2.75rem">
+              {T.teaching.weeks}
+            </h2>
+            <ul class="week-list">
+              {lessons.map((lesson) => (
+                <li>
+                  <a class="week-link" href={`${courseHref(lang, course!.id)}${slugOf(lesson.id)}/`}>
+                    <span class="week-link__num">{String(lesson.data.week).padStart(2, '0')}</span>
+                    <span>
+                      <span class="week-link__title">{lesson.data.title}</span>
+                      <span class="week-link__sum">{lesson.data.summary}</span>
+                    </span>
+                    <span class="week-link__arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )
+      }
+
+      <div class="grid grid--2" style="margin-top:2.5rem">
+        <div class="note-box note-box--teal">
+          <strong>{T.teaching.lmsTitle}</strong><br />
+          {T.teaching.lmsBody}
+        </div>
+        <div class="note-box">
+          <strong>{T.teaching.copyrightTitle}</strong><br />
+          {T.teaching.copyrightBody}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

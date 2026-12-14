@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# 아직 공개 전인 2차 오픈 페이지
+Disallow: /ko/blog/
+Disallow: /ko/lab/
+Disallow: /en/blog/
+Disallow: /en/lab/
+
+Sitemap: https://unxlab.org/sitemap-index.xml

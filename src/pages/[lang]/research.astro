@@ -1,0 +1,206 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import { site, type Lang } from '../../data/site';
+import { scholar } from '../../data/scholar';
+import { t, localePath } from '../../i18n/ui';
+import { langPaths } from '../../lib/content';
+
+export const getStaticPaths = langPaths;
+
+const { lang } = Astro.props as { lang: Lang };
+const T = t(lang);
+const R = T.research;
+
+const works =
+  lang === 'ko'
+    ? [
+        {
+          title: '지역혁신·공공 정책',
+          body: '진주·경남의 문화·창업 플랫폼 성장전략과 지역 정책 연구. 현장 조사와 관계자 인터뷰를 근거로 보고서와 실행안을 만듭니다.',
+        },
+        {
+          title: '기업 AX와 실증(PoC)',
+          body: '제조·유통 기업의 업무가 AI로 바뀌는 과정을 과제로 정의하고, 작은 실증을 설계해 결과를 문서로 남깁니다.',
+        },
+        {
+          title: '국제개발협력(ODA)',
+          body: '네팔 창업대학원 설립과 기업가정신 교육 협력. 한국의 창업 정책 경험을 현지 제도에 맞게 옮기는 일을 다룹니다.',
+        },
+        {
+          title: '데이터로 보는 창업 생태계',
+          body: '통계와 뉴스 데이터로 지역 창업 생태계의 연결 구조를 읽습니다. 신협 연구(2026)도 이 방법을 썼습니다.',
+        },
+      ]
+    : [
+        {
+          title: 'Regional innovation and public policy',
+          body: 'Growth strategies for culture and startup platforms in Jinju and Gyeongnam. Reports and action plans built on field research and interviews.',
+        },
+        {
+          title: 'Corporate AX and proof of concept',
+          body: 'Defining how AI changes the actual work of manufacturing and retail firms, designing a small proof of concept, and recording the result.',
+        },
+        {
+          title: 'International development (ODA)',
+          body: 'A graduate school of entrepreneurship in Nepal and entrepreneurship education partnerships — translating Korean startup policy into local institutions.',
+        },
+        {
+          title: 'Reading the startup ecosystem through data',
+          body: 'Statistics and news data to read how a regional startup ecosystem is wired; the 2026 credit-union study used the same approach.',
+        },
+      ];
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${R.title} · ${lang === 'ko' ? 'UNXLab 박상혁 연구실' : 'UNXLab'}`}
+  description={R.lead}
+>
+  <PageHead
+    title={R.title}
+    lede={R.lead}
+    eyebrow="Research"
+    crumbs={[
+      { label: lang === 'ko' ? '홈' : 'Home', href: localePath(lang) },
+      { label: R.title },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div>
+          <h2>{R.interestsTitle}</h2>
+          <ul class="chip-list" style="margin-top:0.9rem">
+            {scholar.interests[lang].map((keyword) => <li>{keyword}</li>)}
+          </ul>
+          <p class="small muted" style="margin-top:1rem">
+            {lang === 'ko'
+              ? '구글 스칼라 프로필의 관심 분야와 제가 쓴 논문의 주제를 함께 정리했습니다.'
+              : 'Taken from the interests on the Scholar profile together with the subjects of the papers.'}
+          </p>
+          <p style="margin-top:1.4rem">
+            <a
+              class="btn btn--primary"
+              href={site.profiles.scholar.url[lang]}
+              rel="noopener"
+              target="_blank"
+            >
+              {R.openScholar} ↗
+            </a>
+          </p>
+        </div>
+
+        <aside class="split__aside">
+          <div class="panel">
+            <p class="panel__title">{R.metricsTitle}</p>
+            <ul class="materials">
+              {
+                scholar.metrics.map((metric) => (
+                  <li>
+                    <strong>{metric.all.toLocaleString()}</strong>
+                    <span class="note">
+                      {metric.label[lang]} · {R.metricsRecent} {metric.recent}
+                    </span>
+                  </li>
+                ))
+              }
+            </ul>
+            <p class="small muted" style="margin:0.9rem 0 0">{R.metricsNote}</p>
+            <p class="small muted" style="margin:0.35rem 0 0">
+              {scholar.checked[lang]} · {scholar.profileName}
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tinted">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Publications</p>
+        <h2>{R.papersTitle}</h2>
+        <p class="lede">{R.papersLead}</p>
+      </div>
+
+      <div class="grid grid--2">
+        {
+          scholar.publications.map((paper) => (
+            <article class="panel">
+              <p class="card__kicker">
+                {paper.year}
+                {paper.cites !== undefined && (
+                  <span class="tag tag--teal">
+                    {R.citations} {paper.cites}
+                  </span>
+                )}
+              </p>
+              <h3 style="margin:0.35rem 0 0.4rem;font-size:1rem;line-height:1.45">{paper.title}</h3>
+              <p class="small" style="margin:0;color:var(--muted)">
+                {paper.authors} · {paper.venue}
+              </p>
+              {paper.note && <p class="small" style="margin:0.5rem 0 0">{paper.note[lang]}</p>}
+            </article>
+          ))
+        }
+      </div>
+
+      <p class="small muted" style="margin-top:1rem">
+        {
+          lang === 'ko'
+            ? '인용 수는 구글 스칼라 기준입니다. 국내 학술지는 DBpia·KCI에서도 확인할 수 있습니다.'
+            : 'Citation counts are from Google Scholar; domestic journals are also indexed in DBpia and KCI.'
+        }
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Network</p>
+        <h2>{R.networkTitle}</h2>
+      </div>
+      <div class="note-box note-box--teal">
+        <p><strong>{site.network.beautifulVillage.name[lang]}</strong></p>
+        <p>{R.networkBody}</p>
+        <p>
+          <a href={site.network.beautifulVillage.url} rel="noopener" target="_blank">
+            {R.openNetwork} ↗
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tinted">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">In progress</p>
+        <h2>{R.testbedTitle}</h2>
+      </div>
+      <div class="grid grid--2">
+        {
+          works.map((item) => (
+            <article class="principle">
+              <h3 style="margin-top:0">{item.title}</h3>
+              <p>{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="note-box" style="margin-top:1.6rem">
+        {lang === 'ko'
+          ? '연구 성과의 사업화·계약 정보는 이 사이트가 아니라 별도 법인 홈페이지에서 다룹니다. 공개 가능한 학술 기록만 이곳에 남깁니다.'
+          : 'Commercialisation and contract details belong to the separate company site, not here. Only academic records that may be public are kept on this page.'}
+      </div>
+
+      <p style="margin-top:2rem">
+        <a class="btn btn--ghost" href={localePath(lang)}>← {lang === 'ko' ? '홈으로' : 'Home'}</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

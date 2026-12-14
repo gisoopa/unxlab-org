@@ -1,0 +1,114 @@
+/**
+ * 공개 연구 프로필 — Google Scholar 프로필(2026-12-15 확인)과 실제 게재 논문에서
+ * 확인한 값만 둡니다. 새 논문·지표는 여기 한 곳만 고치면 홈·연구 페이지에 함께 반영됩니다.
+ *
+ * 확인 경로: https://scholar.google.com/citations?user=43mQTacAAAAJ
+ *  · 프로필 이름 박상혁 (Park Sanghyeok) / 소속 경상국립대학교 / gnu.ac.kr 이메일 인증
+ *  · 관심 분야 창업, 정보기술
+ *  · 인용 924(2021년 이후 341) · h-index 10(7) · i10-index 11(6)
+ */
+import type { Lang } from './site';
+
+type L = Record<Lang, string>;
+
+export interface Publication {
+  title: string;
+  authors: string;
+  venue: string;
+  year: string;
+  cites?: number;
+  note?: L;
+  featured?: boolean;
+}
+
+export const scholar = {
+  url: 'https://scholar.google.com/citations?user=43mQTacAAAAJ',
+  label: 'Google Scholar',
+  profileName: '박상혁 (Park Sanghyeok)',
+  checked: { ko: '2026년 12월 확인', en: 'checked Dec 2026' },
+  interests: {
+    ko: ['창업', '정보기술', '기업가정신', '로컬창업 생태계', '디자인 씽킹·액션러닝'],
+    en: [
+      'Entrepreneurship',
+      'Information technology',
+      'Entrepreneurial mindset',
+      'Local startup ecosystem',
+      'Design thinking & action learning',
+    ],
+  } as Record<Lang, string[]>,
+  metrics: [
+    { label: { ko: '인용', en: 'Citations' } as L, all: 924, recent: 341 },
+    { label: { ko: 'h-index', en: 'h-index' } as L, all: 10, recent: 7 },
+    { label: { ko: 'i10-index', en: 'i10-index' } as L, all: 11, recent: 6 },
+  ],
+  publications: [
+    {
+      title:
+        'Development of electronic commerce user-consumer satisfaction index (ECUSI) for Internet shopping',
+      authors: 'N. Cho, S. Park',
+      venue: 'Industrial Management & Data Systems 101(8), 400–406',
+      year: '2001',
+      cites: 553,
+      featured: true,
+      note: {
+        ko: '국내 전자상거래 초기, 인터넷 쇼핑 이용자 만족도 지수를 설계한 연구. 인용 553회.',
+        en: 'An early Korean e-commerce study that designed a user–consumer satisfaction index for internet shopping. 553 citations.',
+      },
+    },
+    {
+      title: '판교테크노밸리의 지속가능한 혁신 클러스터 영향요인에 관한 통합연구',
+      authors: '박정선, 박상혁, 홍성신',
+      venue: '벤처창업연구 15(1), 71–94',
+      year: '2020',
+      cites: 28,
+      note: {
+        ko: '혁신 클러스터가 지속되는 조건을 판교테크노밸리에서 분석.',
+        en: 'What keeps an innovation cluster sustainable, examined at Pangyo Techno Valley.',
+      },
+    },
+    {
+      title: '근거이론에 따른 창업교육 인식에 관한 고찰',
+      authors: '설병문, 박상혁, 박종복, 김상표',
+      venue: '벤처창업연구 9(3), 23–32',
+      year: '2014',
+      cites: 25,
+    },
+    {
+      title: '사회 혁신을 위한 디자인 씽킹과 액션러닝의 통합모형',
+      authors: '박상혁, 오승희, 박정선, 이명관',
+      venue: '벤처창업연구 11(2), 89–100',
+      year: '2016',
+      cites: 23,
+      featured: true,
+      note: {
+        ko: '수업과 현장에서 쓰는 방식의 뼈대 — 디자인 씽킹과 액션러닝을 하나의 절차로 묶었습니다.',
+        en: 'The backbone of the method used in class and in the field: design thinking and action learning as one procedure.',
+      },
+    },
+    {
+      title:
+        'The role of universities for the change of a network structure in the regional business ecosystem',
+      authors: 'C. Kim, S.H. Park, B.M. Seol',
+      venue: 'Asia Pacific Journal of Innovation and Entrepreneurship 12(1), 77–89',
+      year: '2018',
+      cites: 19,
+      note: {
+        ko: '지역 비즈니스 생태계의 연결 구조가 바뀌는 데 대학이 하는 역할.',
+        en: 'How universities change the network structure of a regional business ecosystem.',
+      },
+    },
+    {
+      title: '사회연결망분석을 통한 신협의 로컬창업 생태계 협력 거버넌스 구조연구',
+      authors: '이명관, 오승희, 박상혁',
+      venue: '창의정책(정책연구) 15, 140–163',
+      year: '2026',
+      featured: true,
+      note: {
+        ko: '아름다운마을연구소 이명관 선임연구원과 함께 낸 최근 논문 — 지역 금융협동조합이 로컬창업 생태계에서 맡는 중개 역할을 분석했습니다.',
+        en: 'A recent paper with Dr. Myeonggwan Lee of the Beautiful Village Institute, on the brokering role local credit unions play in the startup ecosystem.',
+      },
+    },
+  ] as Publication[],
+};
+
+export const featuredPublications = scholar.publications.filter((p) => p.featured);

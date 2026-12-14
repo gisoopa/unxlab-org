@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHead from '../../../components/PageHead.astro';
+import { type Lang } from '../../../data/site';
+import { t, localePath } from '../../../i18n/ui';
+import { academicsFor, academicHref, langPaths } from '../../../lib/content';
+
+export const getStaticPaths = langPaths;
+
+const { lang } = Astro.props as { lang: Lang };
+const T = t(lang);
+const academics = await academicsFor(lang);
+
+const title = `${T.academics.title} · ${lang === 'ko' ? 'UNXLab 박상혁 연구실' : 'UNXLab'}`;
+const description =
+  lang === 'ko'
+    ? '박상혁 교수가 주 소속으로 있는 산업경영학과와 겸무하는 창업대학원·기술경영학과의 특징, 과정, 공식 안내를 정리했습니다.'
+    : 'The departments and graduate schools of Gyeongsang National University where Prof. Sang Hyeok Park holds primary and affiliated appointments.';
+---
+
+<BaseLayout lang={lang} title={title} description={description}>
+  <PageHead
+    title={T.academics.title}
+    lede={T.academics.lead}
+    eyebrow={lang === 'ko' ? 'Academics' : 'Academics'}
+    crumbs={[
+      { label: lang === 'ko' ? '홈' : 'Home', href: localePath(lang) },
+      { label: T.academics.title },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <p class="small muted">{T.academics.orderNote}</p>
+
+      <div class="grid grid--2" style="margin-top:1rem">
+        {
+          academics.map((entry) => (
+            <a class="card" href={academicHref(lang, entry.id)}>
+              <p class="card__kicker">
+                <span
+                  class:list={[
+                    'tag',
+                    entry.data.role === 'primary' ? 'tag--primary' : 'tag--teal',
+                  ]}
+                >
+                  {entry.data.role === 'primary' ? T.common.primary : T.common.affiliate}
+                </span>
+                <span>{entry.data.titleEn}</span>
+              </p>
+              <h2 class="card__title">{entry.data.title}</h2>
+              <p class="card__text">{entry.data.summary}</p>
+              <ul class="chip-list" style="margin-top:0.45rem">
+                {entry.data.focus.map((focus) => <li>{focus}</li>)}
+              </ul>
+              <p class="card__meta">{T.common.readMore} →</p>
+            </a>
+          ))
+        }
+      </div>
+
+      <div class="note-box note-box--teal" style="margin-top:2rem">
+        {T.academics.teachingNote}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import { site, type Lang } from '../../data/site';
+import { t, localePath } from '../../i18n/ui';
+import { langPaths } from '../../lib/content';
+
+export const getStaticPaths = langPaths;
+
+const { lang } = Astro.props as { lang: Lang };
+const T = t(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${T.lab.title} · ${lang === 'ko' ? 'UNXLab 박상혁 연구실' : 'UNXLab'}`}
+  description={T.lab.lead}
+  noindex
+>
+  <PageHead
+    title={T.lab.title}
+    lede={T.lab.lead}
+    eyebrow="Lab"
+    crumbs={[
+      { label: lang === 'ko' ? '홈' : 'Home', href: localePath(lang) },
+      { label: 'Lab' },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <p class="soon-badge">◷ {T.lab.soon}</p>
+
+      <div class="grid grid--2" style="margin-top:1.5rem">
+        <div>
+          <h2>{T.lab.whyTitle}</h2>
+          <p class="lede">{T.lab.whyBody}</p>
+          <p class="small muted">
+            {lang === 'ko'
+              ? '주소는 labs.unxlab.org 이며, 준비가 끝나면 이 페이지에서 바로 연결합니다.'
+              : 'The address is labs.unxlab.org; once ready, this page will link straight to it.'}
+          </p>
+        </div>
+
+        <div class="panel">
+          <p class="panel__title">{lang === 'ko' ? '운영 원칙' : 'Operating rules'}</p>
+          <ul class="objectives">
+            <li>{lang === 'ko' ? 'API 키는 서버에서만 보관하고 브라우저에 노출하지 않습니다.' : 'API keys stay on the server and never reach the browser.'}</li>
+            <li>{lang === 'ko' ? '접속 코드와 호출 한도로 비용을 통제합니다.' : 'Access codes and call limits keep cost under control.'}</li>
+            <li>{lang === 'ko' ? '수강생 데이터는 실험 서비스에 저장하지 않습니다.' : 'Student data is not stored in the experimental service.'}</li>
+          </ul>
+          <p class="small" style="margin-top:0.8rem">
+            <a href={site.lab.url} rel="noopener">labs.unxlab.org ↗</a>
+          </p>
+        </div>
+      </div>
+
+      <p style="margin-top:2rem">
+        <a class="btn btn--ghost" href={localePath(lang)}>← {lang === 'ko' ? '홈으로' : 'Home'}</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

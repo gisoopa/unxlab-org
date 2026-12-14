@@ -1,0 +1,147 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import PageHead from '../../../../components/PageHead.astro';
+import { type Lang } from '../../../../data/site';
+import { t, localePath } from '../../../../i18n/ui';
+import { lessonsFor, slugOf, courseHref } from '../../../../lib/content';
+
+export async function getStaticPaths() {
+  const lessons = await getCollection('lessons');
+  return lessons.map((lesson) => {
+    const [lang, course, week] = lesson.id.split('/') as [Lang, string, string];
+    return {
+      params: { lang, course, week },
+      props: { lesson, lang, course },
+    };
+  });
+}
+
+const { lesson, lang, course } = Astro.props;
+const T = t(lang);
+const { Content } = await render(lesson);
+const data = lesson.data;
+
+const courseEntry = await getEntry('courses', `${lang}/${course}`);
+const courseTitle = courseEntry?.data.title ?? course;
+
+const siblings = await lessonsFor(lang, course);
+const index = siblings.findIndex((item) => item.id === lesson.id);
+const prev = index > 0 ? siblings[index - 1] : undefined;
+const next = index >= 0 && index < siblings.length - 1 ? siblings[index + 1] : undefined;
+
+const weekLabel = `${data.week}${lang === 'ko' ? '주차' : ` · Week ${data.week}`}`;
+const title = `${data.week}${lang === 'ko' ? '주차' : 'wk'} · ${data.title}`;
+---
+
+<BaseLayout lang={lang} title={`${title} · ${courseTitle}`} description={data.summary}>
+  <PageHead
+    title={data.title}
+    lede={data.summary}
+    eyebrow={`${weekLabel} · ${courseTitle}`}
+    crumbs={[
+      { label: lang === 'ko' ? '홈' : 'Home', href: localePath(lang) },
+      { label: T.teaching.title, href: localePath(lang, 'teaching') },
+      { label: courseTitle, href: courseHref(lang, `${lang}/${course}`) },
+      { label: `${data.week}${lang === 'ko' ? '주차' : 'wk'}` },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container lesson">
+      <div>
+        <div class="prose">
+          <Content />
+        </div>
+
+        <nav class="week-nav" aria-label={lang === 'ko' ? '주차 이동' : 'Week navigation'}>
+          {
+            prev ? (
+              <a href={`${courseHref(lang, `${lang}/${course}`)}${slugOf(prev.id)}/`}>
+                ← {T.teaching.prevWeek}: {prev.data.title}
+              </a>
+            ) : (
+              <a href={courseHref(lang, `${lang}/${course}`)}>← {courseTitle}</a>
+            )
+          }
+          {
+            next && (
+              <a href={`${courseHref(lang, `${lang}/${course}`)}${slugOf(next.id)}/`}>
+                {T.teaching.nextWeek}: {next.data.title} →
+              </a>
+            )
+          }
+        </nav>
+      </div>
+
+      <aside class="lesson__aside">
+        {
+          data.objectives.length > 0 && (
+            <div class="panel">
+              <h2 class="panel__title">{T.teaching.objectives}</h2>
+              <ul class="objectives">
+                {data.objectives.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          )
+        }
+
+        {
+          data.materials.length > 0 && (
+            <div class="panel">
+              <h2 class="panel__title">{T.teaching.materials}</h2>
+              <ul class="materials">
+                {data.materials.map((item) => (
+                  <li>
+                    {item.href ? (
+                      <a href={item.href} rel="noopener">{item.label} ↗</a>
+                    ) : (
+                      <span>{item.label}</span>
+                    )}
+                    {item.note && <span class="note">{item.note}</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+
+        {
+          data.activities.length > 0 && (
+            <div class="panel">
+              <h2 class="panel__title">{T.teaching.activities}</h2>
+              <ul class="objectives">
+                {data.activities.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          )
+        }
+
+        {
+          data.submission && (
+            <div class="panel">
+              <h2 class="panel__title">{T.teaching.submission}</h2>
+              <p class="small" style="margin:0">{data.submission}</p>
+            </div>
+          )
+        }
+
+        {
+          data.reading.length > 0 && (
+            <div class="panel">
+              <h2 class="panel__title">{lang === 'ko' ? '읽기 자료' : 'Reading'}</h2>
+              <ul class="objectives">
+                {data.reading.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          )
+        }
+
+        <div class="panel">
+          <h2 class="panel__title">{T.teaching.lmsTitle}</h2>
+          <p class="small" style="margin:0">{T.common.lmsNote}</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

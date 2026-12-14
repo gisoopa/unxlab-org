@@ -1,0 +1,228 @@
+# UNXLab.org — 박상혁 연구실 홈페이지 (Astro)
+
+경상국립대학교 박상혁 교수의 **연구·교육·철학·지역혁신 생태계 허브**입니다.
+`unxlab.org`는 학술·교육 허브이고, 영리 기술창업·AX 사업화는 별도 법인 **주식회사 언엑스랩**(`unxlab.kr` · `unxlab.co.kr`)이 맡습니다. 이 사이트의 첫 화면과 모든 페이지 하단에 이 관계가 표기되어 있습니다.
+
+- 기술 스택: **Astro 5 + Markdown/MDX(Content Collections) + 내장 i18n + Cloudflare Pages**
+- 언어: 한국어 `/ko/…` · 영어 `/en/…` (루트 `/`는 `/ko/`로 이동)
+- 디자인: Pretendard 기반, 딥 네이비 + 웜 페이퍼 + 틸·앰버 포인트, 모바일 우선 반응형
+
+---
+
+## 1. 빠른 시작
+
+```bash
+# Node.js 20 이상 (권장 22, .nvmrc 참고)
+npm install
+npm run dev      # http://localhost:4321 — 수정하면 바로 반영
+npm run build    # 정적 사이트 생성 → dist/
+npm run preview  # 빌드 결과를 로컬에서 확인
+```
+
+`npm run check`(TypeScript 검사)는 `@astrojs/check`를 설치한 경우에만 동작합니다.
+
+---
+
+## 2. 폴더 구조
+
+```
+unxlab-org/
+├── astro.config.mjs          # 사이트 주소·다국어·리다이렉트·사이트맵
+├── package.json
+├── tsconfig.json
+├── .nvmrc / .gitignore
+├── public/                   # 그대로 복사되는 정적 파일
+│   ├── favicon.svg
+│   └── robots.txt
+└── src/
+    ├── data/site.ts          # 이름·소속·연락처·외부 링크 (한 곳에서 관리)
+    ├── i18n/ui.ts            # 화면에 나오는 모든 문구 (ko/en)
+    ├── styles/global.css     # 디자인 시스템 (색·타이포·레이아웃)
+    ├── layouts/BaseLayout.astro
+    ├── components/
+    │   ├── SiteHeader.astro / SiteFooter.astro
+    │   ├── EcosystemMap.astro   # .org ↔ .kr 관계도
+    │   └── PageHead.astro
+    ├── lib/content.ts        # 콘텐츠 조회·경로 생성 도우미
+    ├── content.config.ts     # 컬렉션 스키마(검증 규칙)
+    ├── content/
+    │   ├── academics/{ko,en}/*.md     # 학과·대학원
+    │   ├── courses/{ko,en}/*.md       # 과목
+    │   └── lessons/{ko,en}/{과목}/week-01.md …  # 주차별 강의안
+    └── pages/
+        ├── 404.astro
+        └── [lang]/            # lang = ko | en
+            ├── index.astro
+            ├── academics/index.astro · [slug].astro
+            ├── teaching/index.astro · [course].astro · [course]/[week].astro
+            ├── research.astro · blog.astro · lab.astro
+```
+
+---
+
+## 3. 콘텐츠 추가·수정 (개발자 없이)
+
+### 3-1. 다음 주 강의안 추가 — 가장 자주 하는 일
+
+1. 옵시디언에서 강의안 노트를 작성합니다.
+2. 아래 경로에 `.md` 파일로 저장합니다. **파일 이름이 곧 주소**가 됩니다.
+
+   ```
+   src/content/lessons/ko/2026-spring-sample/week-04.md
+   → https://unxlab.org/ko/teaching/2026-spring-sample/week-04/
+   ```
+
+3. 파일 맨 위에 아래 머리말(frontmatter)을 붙입니다. **`week` 숫자만 바꾸면 순서가 자동 정렬**됩니다.
+
+```markdown
+---
+lang: ko
+course: 2026-spring-sample
+week: 4
+title: 실험 결과 공유와 다음 학기 과제 연결
+summary: 한 줄 요약 — 목록과 검색 결과에 표시됩니다.
+objectives:
+  - 학습목표 1
+  - 학습목표 2
+materials:
+  - label: 4주차 강의안 (PDF)
+    note: 대학 LMS 강의자료실에서 내려받기
+  - label: 공공데이터포털
+    href: https://www.data.go.kr
+    note: 공개 데이터
+activities:
+  - 수업 중 활동 1
+submission: LMS 과제함에 제출 (일요일 23:59)
+reading:
+  - 읽기 자료 (LMS 게시판 링크)
+---
+
+## 수업 개요
+
+본문은 평범한 Markdown으로 씁니다. 표·목록·인용 모두 그대로 변환됩니다.
+```
+
+4. 영어판이 필요하면 같은 내용을 `src/content/lessons/en/2026-spring-sample/week-04.md`에 `lang: en`으로 저장합니다.
+5. `npm run dev`로 확인 → `git push` → Cloudflare Pages가 자동 배포합니다.
+
+> **PDF 파일은 저장소에 넣지 마세요.** 강의안 PDF·논문·도서는 대학 LMS나 도서관 링크로 안내합니다(`materials`의 `href` 또는 `note`).
+
+### 3-2. 새 과목 추가 (다음 학기 실제 과목)
+
+1. `src/content/courses/ko/2027-spring-ax.md` 를 만들고 머리말을 채옵니다.
+
+```markdown
+---
+lang: ko
+title: AI 서비스 설계와 업무자동화
+code: UNX-201
+semester: 2027학년도 1학기
+status: 개설 예정
+instructor: 박상혁
+summary: 한 줄 소개
+isSample: false
+assessment:
+  - label: 수업 참여
+    weight: "20%"
+  - label: 주차 과제
+    weight: "30%"
+  - label: 최종 프로젝트
+    weight: "50%"
+---
+```
+
+2. `src/content/lessons/ko/2027-spring-ax/week-01.md` … 를 추가합니다.
+3. 과목 페이지는 `/ko/teaching/2027-spring-ax/` 로 자동 생성됩니다.
+
+> 현재 `coursesFor()`는 언어별 **첫 번째 과목**을 대표 과목으로 사용합니다. 한 학기에 과목이 여러 개라면 `src/lib/content.ts`의 `coursesFor` 정렬 기준을 학기·과목 코드로 조정하면 됩니다.
+
+### 3-3. 학과·대학원 소개 수정
+
+`src/content/academics/ko/*.md` 의 본문을 고치거나 머리말 값을 바꿉니다.
+
+| 필드 | 설명 |
+| --- | --- |
+| `order` | 목록 순서 (1 = 주 소속) |
+| `role` | `primary`(주 소속) 또는 `affiliate`(겸무) — 배지 색이 달라집니다 |
+| `officialUrl` | 학과 공식 홈페이지 |
+| `focus`, `highlights` | 카드·상세 옆 패널의 목록 |
+
+### 3-4. 이름·연락처·링크 바꾸기
+
+- 소속·연락처·외부 링크: `src/data/site.ts`
+- 화면 문구(버튼·안내문): `src/i18n/ui.ts` (ko/en 두 벌)
+- 색·여백·타이포: `src/styles/global.css` 상단 `:root` 변수
+
+---
+
+## 4. 발행 원칙 (반드시 지킬 것)
+
+- 논문·도서 **PDF 직접 배포 금지** → 도서관·LMS 링크로 안내
+- 과제 제출, 성적, 출결, 공지 → **대학 LMS에서만**
+- 수강생 이름·학번·연락처 등 **개인정보 게시 금지** (예시·익명 처리)
+- 외부 공개가 어려운 기업 자료·계약 정보 → 공개 페이지에 올리지 않음
+- 공개 승인된 Markdown만 이 저장소에 커밋 (옵시디언·드롭박스 원본과 분리)
+
+---
+
+## 5. Cloudflare Pages 배포
+
+### 5-1. Git 연동(권장, 1회 설정 후 자동 배포)
+
+1. GitHub에 저장소를 만들고 이 폴더를 올립니다.
+
+   ```bash
+   git init && git add . && git commit -m "UNXLab.org 1차 골격"
+   git branch -M main
+   git remote add origin git@github.com:<계정>/unxlab-org.git
+   git push -u origin main
+   ```
+
+2. Cloudflare 대시보드 → **Workers & Pages → Create → Pages → Connect to Git** → 저장소 선택
+3. 빌드 설정
+   - Framework preset: **Astro**
+   - Build command: `npm run build`
+   - Build output directory: `dist`
+   - 환경 변수: `NODE_VERSION = 22`
+4. 배포가 끝나면 `https://<project>.pages.dev` 에서 확인합니다.
+5. **Custom domains** → `unxlab.org` 추가 → Cloudflare가 안내하는 DNS 레코드(또는 네임서버 이전)를 적용합니다.
+   `www.unxlab.org`도 함께 추가하면 자동으로 대표 주소로 리다이렉트됩니다.
+6. 이후 `main` 브랜치에 push할 때마다 자동으로 다시 배포됩니다.
+
+### 5-2. 명령줄로 바로 올리기(임시 확인용)
+
+```bash
+npm run build
+npx wrangler pages deploy dist --project-name unxlab-org
+```
+
+### 5-3. 배포 후 확인
+
+- `/` → `/ko/` 로 이동하는지
+- `/ko/`, `/en/`, `/ko/teaching/2026-spring-sample/week-01/` 가 열리는지
+- 휴대폰에서 상단 메뉴(☰)와 언어 전환(KO/EN)이 동작하는지
+- `https://unxlab.org/sitemap-index.xml` 이 생성되는지
+
+---
+
+## 6. 2차 확장 예정
+
+| 섹션 | 상태 | 할 일 |
+| --- | --- | --- |
+| Research & Projects | 한·영 공개 | 필요시 논문·프로젝트별 `research` 컬렉션 추가 |
+| Blog | 준비 중 페이지 | Markdown 컬렉션 + 네이버 블로그 원문 링크 요약 방식 |
+| Lab (`labs.unxlab.org`) | 준비 중 페이지 | Next.js 등 별도 프로젝트로 분리 후 링크 연결 |
+
+`astro.config.mjs`의 `sitemap.filter`와 `public/robots.txt`는 준비 중 페이지를 색인에서 제외하고 있습니다. 공개로 전환할 때 두 곳을 함께 고쳐 주세요.
+
+---
+
+## 7. 문제 해결
+
+| 증상 | 확인 |
+| --- | --- |
+| 빌드 오류 `InvalidContentEntryDataError` | `.md` 머리말의 필수 필드(`lang`, `title`, `summary` 등) 누락 |
+| 주차가 순서대로 안 보임 | `week`가 숫자인지 확인 (문자열 `"4"` 금지) |
+| 언어 전환이 404 | 해당 언어의 `.md`가 없음 — ko/en 두 벌을 맞춰 주세요 |
+| 스타일이 안 먹음 | `src/styles/global.css` 저장 후 개발 서버 재시작 |
+| 한글 폰트가 다르게 보임 | Pretendard CDN 차단 환경이면 시스템 폰트로 자동 대체됩니다 |

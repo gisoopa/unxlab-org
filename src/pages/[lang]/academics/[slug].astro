@@ -1,0 +1,119 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHead from '../../../components/PageHead.astro';
+import { type Lang } from '../../../data/site';
+import { t, localePath } from '../../../i18n/ui';
+import { academicHref, slugOf } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('academics');
+  return entries.map((entry) => {
+    const parts = entry.id.split('/');
+    const lang = parts[0] as Lang;
+    return {
+      params: { lang, slug: slugOf(entry.id) },
+      props: { entry, lang },
+    };
+  });
+}
+
+const { entry, lang } = Astro.props;
+const T = t(lang);
+const { Content } = await render(entry);
+const data = entry.data;
+
+const roleLabel = data.role === 'primary' ? T.common.primary : T.common.affiliate;
+
+const facts = [
+  { label: T.academics.role, value: roleLabel },
+  { label: T.academics.program, value: data.program },
+  { label: T.academics.location, value: data.location },
+  ...(data.contact ? [{ label: T.academics.contact, value: data.contact }] : []),
+];
+
+const title = `${data.title} · ${lang === 'ko' ? 'UNXLab 박상혁 연구실' : 'UNXLab'}`;
+---
+
+<BaseLayout lang={lang} title={title} description={data.summary}>
+  <PageHead
+    title={data.title}
+    lede={data.summary}
+    eyebrow={data.titleEn}
+    crumbs={[
+      { label: lang === 'ko' ? '홈' : 'Home', href: localePath(lang) },
+      { label: T.academics.title, href: localePath(lang, 'academics') },
+      { label: data.title },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <p class="card__kicker" style="margin-bottom:1.25rem">
+          <span class:list={['tag', data.role === 'primary' ? 'tag--primary' : 'tag--teal']}>
+            {roleLabel}
+          </span>
+          <span>{data.subtitle}</span>
+        </p>
+
+        <div class="prose">
+          <Content />
+        </div>
+
+        <p style="margin-top:2rem">
+          <a class="btn btn--primary" href={data.officialUrl} rel="noopener">
+            {T.common.openSite} ↗
+          </a>
+          <a class="btn btn--text" href={localePath(lang, 'academics')} style="margin-left:0.75rem">
+            ← {T.common.backTo}
+          </a>
+        </p>
+      </div>
+
+      <aside class="split__aside">
+        <h2 class="panel__title">{T.academics.factsTitle}</h2>
+        <dl class="facts">
+          {
+            facts.map((fact) => (
+              <div>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+
+        <div class="panel" style="margin-top:1rem">
+          <p class="panel__title">{T.academics.focusTitle}</p>
+          <ul class="objectives">
+            {data.focus.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+
+        {
+          data.highlights.length > 0 && (
+            <div class="panel">
+              <p class="panel__title">{lang === 'ko' ? '특징' : 'Highlights'}</p>
+              <ul class="objectives">
+                {data.highlights.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          )
+        }
+
+        <div class="panel">
+          <p class="panel__title">{T.academics.official}</p>
+          <p class="small" style="margin:0 0 0.5rem">
+            {data.officialUrl.replace(/^https?:\/\//, '')}
+          </p>
+          <a class="small" href={data.officialUrl} rel="noopener">{T.common.openSite} ↗</a>
+        </div>
+
+        <p class="small muted" style="margin-top:0.9rem">
+          <a href={localePath(lang, 'teaching')}>{T.nav.teaching} →</a>
+        </p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

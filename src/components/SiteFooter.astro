@@ -1,0 +1,90 @@
+---
+import { site, type Lang } from '../data/site';
+import { t, localePath } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const T = t(lang);
+const year = new Date().getFullYear();
+
+const siteLinks = [
+  { label: T.nav.home, href: localePath(lang) },
+  { label: T.nav.academics, href: localePath(lang, 'academics') },
+  { label: T.nav.teaching, href: localePath(lang, 'teaching') },
+  { label: T.nav.research, href: localePath(lang, 'research') },
+  { label: T.nav.blog, href: localePath(lang, 'blog') },
+  { label: T.nav.lab, href: localePath(lang, 'lab') },
+];
+
+const universityLinks = [
+  { label: lang === 'ko' ? '산업경영학과' : 'Dept. of Industrial Management', href: site.schools.industry[lang] },
+  { label: lang === 'ko' ? '창업대학원' : 'Graduate School of Entrepreneurship', href: site.schools.entrepreneurship[lang] },
+  { label: lang === 'ko' ? '기술경영학과' : 'Management of Technology', href: site.schools.mot[lang] },
+];
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="site-footer__separation">
+      <strong>{lang === 'ko' ? '운영 주체 안내' : 'Operating entities'}</strong><br />
+      {T.footer.separation}
+    </p>
+
+    <div class="footer-grid">
+      <div class="footer-col footer-brand">
+        <a class="brand" href={localePath(lang)} style="padding:0">
+          <span class="brand__mark">UNX<span>Lab</span></span>
+        </a>
+        <p>
+          {site.fullName[lang]}<br />
+          {lang === 'ko'
+            ? '경상국립대학교 산업경영학과 · 창업대학원 · 기술경영학과'
+            : 'Gyeongsang National University · Industrial Management, Entrepreneurship, MOT'}
+        </p>
+        <p>
+          <a href={`mailto:${site.email}`}>{site.email}</a><br />
+          {site.office[lang]}<br />
+          {site.phone}
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h2>{T.footer.siteMap}</h2>
+        <ul>
+          {siteLinks.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>{T.footer.ecosystem}</h2>
+        <ul>
+          <li><a href={site.url}>unxlab.org · {lang === 'ko' ? '생태계 허브' : 'ecosystem hub'}</a></li>
+          <li>
+            <a href={site.company.urls[0]} rel="noopener">{site.company.name} · unxlab.kr</a>
+          </li>
+          <li>
+            <a href={site.company.urls[1]} rel="noopener">unxlab.co.kr</a>
+          </li>
+          <li><a href={site.lab.url} rel="noopener">labs.unxlab.org</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>{T.footer.university}</h2>
+        <ul>
+          {universityLinks.map((link) => (
+            <li><a href={link.href} rel="noopener">{link.label}</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {year} UNXLab · {lang === 'ko' ? '박상혁 연구실 (Sang Hyeok Park Lab)' : 'Sang Hyeok Park Lab'}</p>
+      <p>{T.footer.principle}</p>
+    </div>
+  </div>
+</footer>

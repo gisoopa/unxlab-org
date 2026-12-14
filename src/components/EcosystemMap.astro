@@ -1,0 +1,56 @@
+---
+import type { Lang } from '../data/site';
+import { t } from '../i18n/ui';
+import { site } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const T = t(lang);
+
+const hubPoints =
+  lang === 'ko'
+    ? ['연구·학술 활동과 논문', '대학 수업 플랫폼과 강의안', '지역혁신·공공 프로젝트', '철학·기록 아카이브와 블로그']
+    : ['Research and academic work', 'University teaching and lesson plans', 'Regional innovation projects', 'Philosophy, archive and blog'];
+
+const companyPoints =
+  lang === 'ko'
+    ? ['기술창업과 사업화', 'AX(업무 전환) 프로젝트', 'PoC·실증·협력 문의', '별도 홈페이지·계정으로 운영']
+    : ['Technology venturing and commercialisation', 'AX (work transformation) projects', 'PoC and partnering enquiries', 'Separate website and accounts'];
+
+const bridgeLabel = lang === 'ko' ? '분리 운영' : 'separate';
+---
+
+<div class="ecosystem">
+  <section class="eco-panel eco-panel--hub" aria-labelledby="eco-hub">
+    <p class="eco-panel__kind">{lang === 'ko' ? '생태계 허브 · 비영리' : 'Ecosystem hub · non-commercial'}</p>
+    <h3 class="eco-panel__title" id="eco-hub">UNXLab.org</h3>
+    <p class="eco-panel__domain">{site.url.replace('https://', '')}</p>
+    <ul>
+      {hubPoints.map((point) => <li>{point}</li>)}
+    </ul>
+    <p class="small muted" style="margin:0.35rem 0 0">
+      {lang === 'ko'
+        ? '가치관·철학·교육·연구·지역 프로젝트·기록을 담는 공개 학술 공간'
+        : 'An open academic space for philosophy, teaching, research, regional projects and records'}
+    </p>
+  </section>
+
+  <div class="eco-bridge" aria-hidden="true">{bridgeLabel}</div>
+
+  <section class="eco-panel eco-panel--company" aria-labelledby="eco-company">
+    <p class="eco-panel__kind">{lang === 'ko' ? '영리 법인' : 'Commercial entity'}</p>
+    <h3 class="eco-panel__title" id="eco-company">{site.company.name}</h3>
+    <p class="eco-panel__domain">unxlab.kr · unxlab.co.kr</p>
+    <ul>
+      {companyPoints.map((point) => <li>{point}</li>)}
+    </ul>
+    <p class="small muted" style="margin:0.35rem 0 0">
+      {lang === 'ko'
+        ? '생태계에서 나온 기술을 사업으로 옮기는 별도 법인 — 인력·계정·문의 창구를 분리합니다'
+        : 'A separate company carrying ecosystem technology into business — people, accounts and enquiries are kept apart'}
+    </p>
+  </section>
+</div>

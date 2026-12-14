@@ -1,0 +1,21 @@
+{
+  "name": "unxlab-org",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "UNXLab.org — 박상혁 연구실 (Sang Hyeok Park Lab) 연구·교육·지역혁신 생태계 허브",
+  "engines": {
+    "node": ">=20.3.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^4.3.14",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^5.18.2"
+  }
+}
