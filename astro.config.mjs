@@ -37,6 +37,9 @@ export default defineConfig({
     '/': '/ko/',
     '/academics': '/ko/academics/',
     '/teaching': '/ko/teaching/',
+    // 2026-2 실제 과목으로 교체하며 과목 주소(slug)를 바꿈 — 예전 주소로 들어오는 링크를 살림
+    '/ko/teaching/2026-spring-sample': '/ko/teaching/2026-fall-consulting-research',
+    '/en/teaching/2026-spring-sample': '/en/teaching/2026-fall-consulting-research',
   },
 
   markdown: {
