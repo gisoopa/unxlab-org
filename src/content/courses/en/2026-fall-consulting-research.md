@@ -69,7 +69,7 @@ Experience notes are never replaced by invented cases. Evidence is gathered in P
 | 10 | Writing and reviewing the proposal from evidence | Proposal v1 and v2, citation check table, review report |
 | 11 | Presenting results and keeping the system running | Final personal wiki, proposal, operating plan |
 
-Session 11 was run separately as an online, assignment-based session.
+Online and assignment-based sessions are scheduled separately between the core sessions.
 
 ## Assessment
 
