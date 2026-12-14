@@ -209,8 +209,8 @@ npx wrangler pages deploy dist --project-name unxlab-org
 
 | 섹션 | 상태 | 할 일 |
 | --- | --- | --- |
-| Research & Projects | 준비 중 페이지 | `src/pages/[lang]/research.astro`를 논문·프로젝트 목록으로 교체, `research` 컬렉션 추가 |
-| Blog | 준비 중 페이지 | Markdown 컬렉션 + 네이버 블로그 원문 링크 요약 방식 |
+| Research & Projects | 한·영 공개 | 필요시 논문·프로젝트별 `research` 컬렉션 추가 |
+| Blog | 한·영 공개 (대표글 1편 + 네이버 원문 연결) | Markdown 컬렉션으로 글 추가 |
 | Lab (`labs.unxlab.org`) | 준비 중 페이지 | Next.js 등 별도 프로젝트로 분리 후 링크 연결 |
 
 `astro.config.mjs`의 `sitemap.filter`와 `public/robots.txt`는 준비 중 페이지를 색인에서 제외하고 있습니다. 공개로 전환할 때 두 곳을 함께 고쳐 주세요.

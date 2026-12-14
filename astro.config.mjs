@@ -13,7 +13,7 @@ export default defineConfig({
     mdx(),
     sitemap({
       // 준비 중 페이지·404는 검색엔진 색인 대상에서 제외
-      filter: (page) => !page.includes('/404') && !page.includes('/research') && !page.includes('/lab'),
+      filter: (page) => !page.includes('/404') && !page.includes('/lab'),
       i18n: {
         defaultLocale: 'ko',
         locales: { ko: 'ko-KR', en: 'en-US' },
