@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ComingSoonLabel from '../../components/ComingSoonLabel.astro';
 import PageHead from '../../components/PageHead.astro';
 import { site, type Lang } from '../../data/site';
 import { t, localePath } from '../../i18n/ui';
@@ -50,7 +51,11 @@ const T = t(lang);
             <li>{lang === 'ko' ? '수강생 데이터는 실험 서비스에 저장하지 않습니다.' : 'Student data is not stored in the experimental service.'}</li>
           </ul>
           <p class="small" style="margin-top:0.8rem">
-            <a href={site.lab.url} rel="noopener">labs.unxlab.org ↗</a>
+            <ComingSoonLabel
+              emoji={site.lab.badge.emoji}
+              label={site.lab.badge.label[lang]}
+              meta={`${site.lab.domain} · ${site.lab.badge.note[lang]} ${site.lab.badge.tail}`}
+            />
           </p>
         </div>
       </div>

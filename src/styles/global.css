@@ -627,6 +627,56 @@ a.card:hover {
   font-weight: 600;
 }
 
+/* 아직 열리지 않은 사이트의 카드 — 링크가 아니므로 hover 반등 없이 조용히 둡니다. */
+.card--disabled {
+  background: var(--paper-2);
+  border-style: dashed;
+  border-color: var(--line-strong);
+  cursor: default;
+}
+
+.card--disabled .card__title {
+  color: var(--ink-2);
+}
+
+.card--disabled .card__meta {
+  color: var(--amber);
+}
+
+/* 미오픈 도메인 배지 — 링크 대신 쓰는 클릭 불가 텍스트 (ComingSoonLabel) */
+.soon-link {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+  max-width: 100%;
+  padding: 0.22rem 0.65rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 999px;
+  background: var(--amber-weak);
+  color: var(--amber);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: default;
+}
+
+.soon-link__emoji {
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+
+.soon-link__label {
+  font-weight: 700;
+  color: var(--amber);
+}
+
+.soon-link__meta {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
 .tag {
   display: inline-flex;
   align-items: center;
@@ -720,6 +770,10 @@ a.card:hover {
   color: var(--muted);
   letter-spacing: 0;
   word-break: break-all;
+}
+
+.eco-panel__soon {
+  margin: 0.55rem 0 0;
 }
 
 .eco-panel ul {
@@ -1539,6 +1593,19 @@ a.card:hover {
   color: #fff;
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+
+.site-footer .soon-link {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.site-footer .soon-link__label {
+  color: #fff;
+}
+
+.site-footer .soon-link__meta {
+  color: #aebdcc;
 }
 
 .site-footer__separation {

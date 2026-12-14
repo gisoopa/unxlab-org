@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ComingSoonLabel from '../../components/ComingSoonLabel.astro';
 import EcosystemMap from '../../components/EcosystemMap.astro';
 import GsbRecruitBanner from '../../components/GsbRecruitBanner.astro';
 import { site, type Lang } from '../../data/site';
@@ -197,9 +198,8 @@ const quickCards = [
       lang === 'ko'
         ? '영리 기술창업·AX 사업화는 별도 법인에서 수행합니다.'
         : 'For-profit venturing and AX commercialisation run through the separate company.',
-    href: site.company.urls[0],
-    meta: 'unxlab.kr ↗',
-    external: true,
+    soon: T.common.comingSoon,
+    meta: `${site.company.badge.emoji} ${site.company.badge.label[lang]} · ${site.company.domains[0]} ${site.company.badge.note[lang]} ${site.company.badge.tail}`,
   },
 ];
 
@@ -382,17 +382,28 @@ const profileFacts =
       </div>
       <div class="grid grid--3">
         {
-          quickCards.map((card) => (
-            <a class="card" href={card.href} rel={card.external ? 'noopener' : undefined}>
-              <p class="card__kicker">
-                {card.kicker}
-                {card.soon && <span class="tag tag--amber">{card.soon}</span>}
-              </p>
-              <h3 class="card__title">{card.title}</h3>
-              <p class="card__text">{card.text}</p>
-              <p class="card__meta">{card.meta ?? (card.soon ? T.common.comingSoon : T.common.readMore)}{card.external ? '' : ' →'}</p>
-            </a>
-          ))
+          quickCards.map((card) => {
+            const Tag = card.href ? 'a' : 'div';
+            return (
+              <Tag
+                class={`card${card.href ? '' : ' card--disabled'}`}
+                href={card.href}
+                rel={card.external ? 'noopener' : undefined}
+                aria-disabled={card.href ? undefined : 'true'}
+              >
+                <p class="card__kicker">
+                  {card.kicker}
+                  {card.soon && <span class="tag tag--amber">{card.soon}</span>}
+                </p>
+                <h3 class="card__title">{card.title}</h3>
+                <p class="card__text">{card.text}</p>
+                <p class="card__meta">
+                  {card.meta ?? (card.soon ? T.common.comingSoon : T.common.readMore)}
+                  {card.href ? ' →' : ''}
+                </p>
+              </Tag>
+            );
+          })
         }
       </div>
     </div>
@@ -417,7 +428,12 @@ const profileFacts =
               </p>
               <p>
                 연구 성과가 지역의 사업과 일자리로 이어지는 경로에도 관심이 많습니다. 다만 영리 활동은 이 사이트가
-                아니라 별도 법인 <a href={site.company.urls[0]} rel="noopener">{site.company.name}</a>에서 다룹니다.
+                아니라 별도 법인 <strong>{site.company.name}</strong>에서 다룹니다.{' '}
+                <ComingSoonLabel
+                  emoji={site.company.badge.emoji}
+                  label={site.company.badge.label[lang]}
+                  meta={`${site.company.domains[0]} · ${site.company.badge.note[lang]} ${site.company.badge.tail}`}
+                />
               </p>
               <p>
                 연구의 두 축은 창업과 정보기술입니다. 로컬창업 생태계가 어떻게 연결되어 있는지, 그 안에서 대학과
@@ -444,7 +460,12 @@ const profileFacts =
               <p>
                 He is also interested in the path from research output to regional business and jobs. Commercial work,
                 however, is handled not here but by the separate company{' '}
-                <a href={site.company.urls[0]} rel="noopener">{site.company.nameEn}</a>.
+                <strong>{site.company.nameEn}</strong>.{' '}
+                <ComingSoonLabel
+                  emoji={site.company.badge.emoji}
+                  label={site.company.badge.label[lang]}
+                  meta={`${site.company.domains[0]} · ${site.company.badge.note[lang]} ${site.company.badge.tail}`}
+                />
               </p>
               <p>
                 His research runs on two axes: entrepreneurship and information technology. For two decades he has

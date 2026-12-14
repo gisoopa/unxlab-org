@@ -1,0 +1,19 @@
+---
+/**
+ * 미오픈 도메인 배지 — 아직 사이트가 열리지 않은 주소를 보여 줍니다.
+ * 링크가 아니라 클릭되지 않는 텍스트이므로 <a> 대신 <span> 으로만 그립니다.
+ */
+interface Props {
+  emoji: string;
+  label: string;
+  meta?: string;
+}
+
+const { emoji, label, meta } = Astro.props;
+---
+
+<span class="soon-link">
+  <span class="soon-link__emoji" aria-hidden="true">{emoji}</span>
+  <span class="soon-link__label">{label}</span>
+  {meta && <span class="soon-link__meta">{meta}</span>}
+</span>

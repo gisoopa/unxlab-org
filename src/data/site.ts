@@ -70,14 +70,34 @@ export const site = {
     en: 'Gyeongsang National University',
   },
   // 이중 구조: 생태계(.org) ↔ 영리 법인(.kr)
+  // 아직 사이트가 열리지 않은 도메인은 링크(href)로 두지 않고,
+  // 클릭되지 않는 텍스트 + 이모티콘 배지로만 표기합니다.
   company: {
     name: '주식회사 언엑스랩',
     nameEn: 'UNXLab Co., Ltd.',
-    urls: ['https://unxlab.kr', 'https://unxlab.co.kr'],
+    domains: ['unxlab.kr', 'unxlab.co.kr'],
+    badge: {
+      emoji: '🏢',
+      label: { ko: '간판 다는 중!', en: 'Building the storefront!' },
+      note: { ko: '준비 중', en: 'Coming soon' },
+      tail: '🚧',
+    },
+    badgeAlias: {
+      emoji: '🚪',
+      label: { ko: '같은 집, 다른 문', en: 'Same house, second door' },
+      note: { ko: '준비 중', en: 'Coming soon' },
+      tail: '🚧',
+    },
   },
   lab: {
     name: 'labs.unxlab.org',
-    url: 'https://labs.unxlab.org',
+    domain: 'labs.unxlab.org',
+    badge: {
+      emoji: '🧪',
+      label: { ko: '비커 닦는 중!', en: 'Warming up the beakers!' },
+      note: { ko: '오픈 준비', en: 'Coming soon' },
+      tail: '🔬',
+    },
   },
   // 지역 연구 네트워크 — 공동 연구·학술 교류로 이어진 기관
   network: {

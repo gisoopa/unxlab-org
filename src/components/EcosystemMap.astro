@@ -1,4 +1,5 @@
 ---
+import ComingSoonLabel from './ComingSoonLabel.astro';
 import type { Lang } from '../data/site';
 import { t } from '../i18n/ui';
 import { site } from '../data/site';
@@ -43,7 +44,14 @@ const bridgeLabel = lang === 'ko' ? '분리 운영' : 'separate';
   <section class="eco-panel eco-panel--company" aria-labelledby="eco-company">
     <p class="eco-panel__kind">{lang === 'ko' ? '영리 법인' : 'Commercial entity'}</p>
     <h3 class="eco-panel__title" id="eco-company">{site.company.name}</h3>
-    <p class="eco-panel__domain">unxlab.kr · unxlab.co.kr</p>
+    <p class="eco-panel__domain">{site.company.domains.join(' · ')}</p>
+    <p class="eco-panel__soon">
+      <ComingSoonLabel
+        emoji={site.company.badge.emoji}
+        label={site.company.badge.label[lang]}
+        meta={`${site.company.badge.note[lang]} ${site.company.badge.tail}`}
+      />
+    </p>
     <ul>
       {companyPoints.map((point) => <li>{point}</li>)}
     </ul>

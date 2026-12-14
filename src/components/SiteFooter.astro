@@ -1,4 +1,5 @@
 ---
+import ComingSoonLabel from './ComingSoonLabel.astro';
 import { site, type Lang } from '../data/site';
 import { t, localePath } from '../i18n/ui';
 
@@ -63,12 +64,26 @@ const universityLinks = [
         <ul>
           <li><a href={site.url}>unxlab.org · {lang === 'ko' ? '생태계 허브' : 'ecosystem hub'}</a></li>
           <li>
-            <a href={site.company.urls[0]} rel="noopener">{site.company.name} · unxlab.kr</a>
+            <ComingSoonLabel
+              emoji={site.company.badge.emoji}
+              label={site.company.badge.label[lang]}
+              meta={`${site.company.name} · ${site.company.domains[0]} · ${site.company.badge.note[lang]} ${site.company.badge.tail}`}
+            />
           </li>
           <li>
-            <a href={site.company.urls[1]} rel="noopener">unxlab.co.kr</a>
+            <ComingSoonLabel
+              emoji={site.company.badgeAlias.emoji}
+              label={site.company.badgeAlias.label[lang]}
+              meta={`${site.company.domains[1]} · ${site.company.badgeAlias.note[lang]} ${site.company.badgeAlias.tail}`}
+            />
           </li>
-          <li><a href={site.lab.url} rel="noopener">labs.unxlab.org</a></li>
+          <li>
+            <ComingSoonLabel
+              emoji={site.lab.badge.emoji}
+              label={site.lab.badge.label[lang]}
+              meta={`${site.lab.domain} · ${site.lab.badge.note[lang]} ${site.lab.badge.tail}`}
+            />
+          </li>
           <li>
             <a href={site.profiles.naverBlog.url[lang]} rel="noopener">
               {lang === 'ko' ? '네이버 블로그' : 'Naver Blog'} · blog.naver.com/gisoopa
