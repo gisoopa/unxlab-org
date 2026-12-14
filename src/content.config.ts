@@ -23,12 +23,13 @@ const academics = defineCollection({
   }),
 });
 
-/** 과목: ko/2026-spring-sample.md → /ko/teaching/2026-spring-sample/ */
+/** 과목: ko/2026-fall-consulting-research.md → /ko/teaching/2026-fall-consulting-research/ */
 const courses = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/courses' }),
   schema: z.object({
     lang,
     title: z.string(),
+    /** 수업 시간·강의실 또는 과목 코드 */
     code: z.string(),
     semester: z.string(),
     status: z.string(),

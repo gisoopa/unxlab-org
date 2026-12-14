@@ -93,10 +93,8 @@ const ui = {
     },
     teaching: {
       title: '수업',
-      lead: '주차별 강의안·학습목표·활동·자료 링크를 공개합니다. 다음 학기 과목이 확정되기 전까지는 샘플 과목으로 형식을 보여 드립니다.',
+      lead: '2026학년도 2학기 대학원 창업컨설팅연구의 주차별 강의안·학습목표·활동·자료 링크를 공개합니다. 과제 제출과 성적은 대학 LMS에서만 다룹니다.',
       current: '현재 공개된 과목',
-      sampleNote:
-        '아직 다음 학기 담당 과목이 확정되지 않아, 아래 과목은 형식을 보여 주는 시범(샘플) 과목입니다. 새 과목은 Markdown 파일 하나로 추가할 수 있습니다.',
       weeks: '주차별 강의안',
       objectives: '학습목표',
       materials: '강의자료',
@@ -106,7 +104,7 @@ const ui = {
       prevWeek: '이전 주',
       courseInfo: '과목 정보',
       semester: '학기',
-      code: '과목 코드',
+      code: '수업 시간·강의실',
       status: '상태',
       instructor: '담당',
       lmsTitle: '대학 LMS 안내',
@@ -241,10 +239,8 @@ const ui = {
     },
     teaching: {
       title: 'Teaching',
-      lead: 'Weekly lesson plans, learning objectives, activities and material links. Until next semester’s course is fixed, a sample course shows the format.',
+      lead: 'Weekly lesson plans, objectives, activities and material links for Entrepreneurship Consulting Research, a graduate course taught in fall 2026. Submission and grades stay on the university LMS.',
       current: 'Published course',
-      sampleNote:
-        'Next semester’s course is not yet assigned, so the course below is a sample showing the format. A new course can be added with a single Markdown file.',
       weeks: 'Weekly lesson plans',
       objectives: 'Learning objectives',
       materials: 'Materials',
@@ -254,7 +250,7 @@ const ui = {
       prevWeek: 'Previous week',
       courseInfo: 'Course information',
       semester: 'Semester',
-      code: 'Course code',
+      code: 'Class time & room',
       status: 'Status',
       instructor: 'Instructor',
       lmsTitle: 'University LMS',

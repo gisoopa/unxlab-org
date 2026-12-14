@@ -68,8 +68,8 @@ unxlab-org/
 2. 아래 경로에 `.md` 파일로 저장합니다. **파일 이름이 곧 주소**가 됩니다.
 
    ```
-   src/content/lessons/ko/2026-spring-sample/week-04.md
-   → https://unxlab.org/ko/teaching/2026-spring-sample/week-04/
+   src/content/lessons/ko/2026-fall-consulting-research/week-04.md
+   → https://unxlab.org/ko/teaching/2026-fall-consulting-research/week-04/
    ```
 
 3. 파일 맨 위에 아래 머리말(frontmatter)을 붙입니다. **`week` 숫자만 바꾸면 순서가 자동 정렬**됩니다.
@@ -77,7 +77,7 @@ unxlab-org/
 ```markdown
 ---
 lang: ko
-course: 2026-spring-sample
+course: 2026-fall-consulting-research
 week: 4
 title: 실험 결과 공유와 다음 학기 과제 연결
 summary: 한 줄 요약 — 목록과 검색 결과에 표시됩니다.
@@ -102,7 +102,7 @@ reading:
 본문은 평범한 Markdown으로 씁니다. 표·목록·인용 모두 그대로 변환됩니다.
 ```
 
-4. 영어판이 필요하면 같은 내용을 `src/content/lessons/en/2026-spring-sample/week-04.md`에 `lang: en`으로 저장합니다.
+4. 영어판이 필요하면 같은 내용을 `src/content/lessons/en/2026-fall-consulting-research/week-04.md`에 `lang: en`으로 저장합니다.
 5. `npm run dev`로 확인 → `git push` → Cloudflare Pages가 자동 배포합니다.
 
 > **PDF 파일은 저장소에 넣지 마세요.** 강의안 PDF·논문·도서는 대학 LMS나 도서관 링크로 안내합니다(`materials`의 `href` 또는 `note`).
@@ -199,7 +199,7 @@ npx wrangler pages deploy dist --project-name unxlab-org
 ### 5-3. 배포 후 확인
 
 - `/` → `/ko/` 로 이동하는지
-- `/ko/`, `/en/`, `/ko/teaching/2026-spring-sample/week-01/` 가 열리는지
+- `/ko/`, `/en/`, `/ko/teaching/2026-fall-consulting-research/week-01/` 가 열리는지
 - 휴대폰에서 상단 메뉴(☰)와 언어 전환(KO/EN)이 동작하는지
 - `https://unxlab.org/sitemap-index.xml` 이 생성되는지
 

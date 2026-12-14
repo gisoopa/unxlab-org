@@ -5,11 +5,11 @@ role: affiliate
 title: Graduate School of Entrepreneurship
 titleEn: 창업대학원
 subtitle: Dept. of Entrepreneurship · Dept. of the 6th Industry
-program: Professional master's programme
-location: Room 301, 3F, Engineering Bldg. 3
+program: Special Graduate School master's programme
+location: 5F, Naedong Campus
 contact: Dept. of Entrepreneurship +82-55-772-3600
 officialUrl: https://www.gnu.ac.kr/engsb/main.do
-summary: A professional graduate school that gives founders and early-stage entrepreneurs the knowledge and information they need, builds entrepreneurial mindset and raises the odds that a venture survives.
+summary: A special graduate school that gives founders and early-stage entrepreneurs the knowledge and information they need, builds entrepreneurial mindset and raises the odds that a venture survives.
 highlights:
   - "Runs two departments: Entrepreneurship and the 6th Industry."
   - Teaching combines case studies, team projects and field practice.
@@ -33,6 +33,10 @@ The Graduate School of Entrepreneurship does not pour information over founders.
 ## Prof. Park's role
 
 Prof. Park holds an affiliated appointment here. His teaching and projects deal with the path from a university's research results to a regional business, and with how people grow along that path.
+
+## Where it is
+
+The Department of Entrepreneurship and the Department of the 6th Industry are on Naedong Campus. The Department of Entrepreneurship office is on the 5th floor (Room 513) of Naedong Campus, and the graduate school's administrative office is in Building 23 on Chilam Campus.
 
 ## Learn more
 
