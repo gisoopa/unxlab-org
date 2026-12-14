@@ -48,8 +48,9 @@ const description =
             <h3 class="card__title">{course.data.title}</h3>
             <p class="card__text">{course.data.summary}</p>
             <p class="card__meta">
-              {lessons.length}
-              {lang === 'ko' ? '개 주차 공개 · 과목 열기' : ' weekly plans · open course'} →
+              {lang === 'ko'
+                ? `${lessons.length}개 주차 공개 · 과목 열기 →`
+                : `${lessons.length} weekly plans · open course →`}
             </p>
           </a>
         ) : (
