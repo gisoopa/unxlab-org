@@ -1,0 +1,72 @@
+---
+import type { Lang } from '../data/site';
+import { gsb2027 } from '../data/gsb2027';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ko = lang === 'ko';
+const href = `/${lang}/academics/entrepreneurship/#${gsb2027.anchor}`;
+---
+
+<section class="section section--tight section--tinted" aria-labelledby="gsb-2027-title">
+  <div class="container">
+    <div class="recruit">
+      <a class="recruit__poster" href={href}>
+        <img
+          src={gsb2027.poster}
+          width={gsb2027.posterWidth}
+          height={gsb2027.posterHeight}
+          alt={ko
+            ? '2027학년도 경상국립대학교 창업대학원 신입생 추가모집 포스터'
+            : 'Poster for the 2027 additional admission round, Graduate School of Entrepreneurship, Gyeongsang National University'}
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+
+      <div class="recruit__body">
+        <p class="recruit__kicker">
+          <span class="tag tag--amber">{gsb2027.tag[lang]}</span>
+          <span>{ko ? '창업대학원 · 겸무' : 'Graduate School of Entrepreneurship · affiliated'}</span>
+        </p>
+
+        <h2 class="recruit__title" id="gsb-2027-title">{gsb2027.title[lang]}</h2>
+        <p class="recruit__lead">{gsb2027.shortLead[lang]}</p>
+
+        <dl class="recruit__dates">
+          {
+            gsb2027.schedule.map((row) => (
+              <div>
+                <dt>{row.label[lang]}</dt>
+                <dd>{row.period[lang]}</dd>
+              </div>
+            ))
+          }
+        </dl>
+
+        <div class="recruit__actions">
+          <a class="btn btn--primary" href={href}>{gsb2027.actions.detail[lang]} →</a>
+          <a
+            class="btn btn--ghost"
+            href={gsb2027.officialNoticeUrl}
+            rel="noopener"
+            target="_blank"
+          >
+            {gsb2027.actions.notice[lang]} ↗
+          </a>
+        </div>
+
+        <p class="recruit__note small muted">
+          {
+            ko
+              ? '경상국립대학교 창업대학원의 공식 안내와 원서접수로 연결합니다. 이 페이지는 학교 공식 안내를 대신하지 않습니다.'
+              : 'Links to the official notice and application system of the graduate school. This page does not replace the official notice.'
+          }
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

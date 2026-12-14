@@ -248,11 +248,23 @@ hr {
 
 .brand {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 0.6rem;
   text-decoration: none;
   color: var(--navy);
   padding-block: 0.55rem;
+}
+
+.brand__logo {
+  display: block;
+  height: 23px;
+  width: auto;
+}
+
+@media (min-width: 720px) {
+  .brand__logo {
+    height: 25px;
+  }
 }
 
 .brand__mark {
@@ -557,6 +569,10 @@ hr {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
 }
 
+.grid--4 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+
 .card {
   display: flex;
   flex-direction: column;
@@ -857,6 +873,285 @@ a.card:hover {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
+}
+
+/* --------------------------------------------------------------------------
+   모집 공지 — 창업대학원 2027학년도 신입생 추가모집
+   -------------------------------------------------------------------------- */
+.recruit {
+  display: grid;
+  gap: 1.15rem;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: clamp(1.1rem, 2.6vw, 1.6rem);
+  box-shadow: var(--shadow);
+}
+
+.recruit__poster {
+  display: block;
+  width: min(112px, 100%);
+}
+
+.recruit__poster img {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+}
+
+@media (min-width: 720px) {
+  .recruit {
+    grid-template-columns: minmax(0, 150px) minmax(0, 1fr);
+    align-items: start;
+    gap: 1.6rem;
+  }
+
+  .recruit__poster {
+    width: 150px;
+  }
+}
+
+.recruit__kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.55rem;
+  font-size: 0.74rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.recruit__title {
+  font-size: clamp(1.15rem, 1rem + 0.9vw, 1.5rem);
+  margin: 0 0 0.5rem;
+}
+
+.recruit__lead {
+  margin: 0 0 0.9rem;
+  color: var(--ink-2);
+  font-size: 0.97rem;
+  line-height: 1.7;
+}
+
+.recruit__dates {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0 0 1.1rem;
+}
+
+.recruit__dates > div {
+  display: grid;
+  grid-template-columns: 4.2rem minmax(0, 1fr);
+  gap: 0.6rem;
+  align-items: baseline;
+}
+
+.recruit__dates dt {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.recruit__dates dd {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.recruit__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.recruit__note {
+  margin: 0.85rem 0 0;
+  max-width: 60ch;
+}
+
+/* 상세 카드 — 창업대학원 페이지 */
+.recruit-detail {
+  margin: 0 0 2.4rem;
+  padding: clamp(1.15rem, 2.6vw, 1.8rem);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.recruit-detail__head {
+  margin-bottom: 1.3rem;
+}
+
+.recruit-detail__head .card__kicker {
+  margin: 0 0 0.55rem;
+}
+
+.recruit-detail__head h2 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.25rem, 1.05rem + 1vw, 1.65rem);
+}
+
+.recruit-detail__head .lede {
+  font-size: 0.97rem;
+}
+
+.recruit-detail__grid {
+  display: grid;
+  gap: 1.4rem;
+}
+
+@media (min-width: 760px) {
+  .recruit-detail__grid {
+    grid-template-columns: minmax(0, 210px) minmax(0, 1fr);
+    align-items: start;
+    gap: 1.8rem;
+  }
+}
+
+.recruit-detail__poster {
+  margin: 0;
+}
+
+.recruit-detail__poster img {
+  width: 100%;
+  max-width: 210px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+}
+
+.recruit-detail__poster figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.recruit-detail__body h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1.02rem;
+  letter-spacing: -0.01em;
+}
+
+.schedule {
+  display: grid;
+  margin: 0 0 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.schedule__row {
+  display: grid;
+  grid-template-columns: 4.6rem minmax(0, 1fr);
+  gap: 0.15rem 0.7rem;
+  padding: 0.7rem 0.85rem;
+  background: var(--surface);
+}
+
+.schedule__row + .schedule__row {
+  border-top: 1px solid var(--line);
+}
+
+.schedule__row dt {
+  align-self: center;
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: var(--teal);
+}
+
+.schedule__row .schedule__date {
+  margin: 0;
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.schedule__note {
+  grid-column: 2;
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+@media (min-width: 640px) {
+  .schedule__row {
+    grid-template-columns: 4.6rem minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .schedule__note {
+    grid-column: 3;
+  }
+}
+
+.recruit-detail__cols {
+  display: grid;
+  gap: 1.2rem;
+  margin-bottom: 1.4rem;
+}
+
+@media (min-width: 600px) {
+  .recruit-detail__cols {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.recruit-detail__list {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.92rem;
+  color: var(--ink-2);
+}
+
+.recruit-detail__list li {
+  position: relative;
+  margin: 0;
+  padding-left: 0.9rem;
+}
+
+.recruit-detail__list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.recruit-detail__list--contact li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.5rem;
+  padding-left: 0;
+}
+
+.recruit-detail__list--contact li::before {
+  content: none;
+}
+
+.recruit-detail__list--contact span {
+  color: var(--muted);
+}
+
+.recruit-detail__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.recruit-detail__note {
+  margin: 0.9rem 0 0;
+  max-width: 62ch;
 }
 
 /* --------------------------------------------------------------------------
@@ -1299,6 +1594,10 @@ a.card:hover {
   font-size: 1.05rem;
 }
 
+.footer-brand .brand__logo--footer {
+  height: 22px;
+}
+
 .footer-brand p {
   font-size: 0.85rem;
   color: #a9b6c3;
@@ -1418,4 +1717,125 @@ a.card:hover {
   a {
     color: #000;
   }
+}
+
+/* --------------------------------------------------------------------------
+   브랜드 슬로건 · 철학(변혁의 세 축·DINO)
+   -------------------------------------------------------------------------- */
+.slogan-panel {
+  background: var(--navy);
+  color: #d7e1ea;
+  border-radius: var(--radius);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  display: grid;
+  gap: 0.7rem;
+  margin-bottom: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+.slogan-panel__logo {
+  height: 28px;
+  width: auto;
+}
+
+.slogan-panel__en {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 3.2vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: #fff;
+  margin: 0;
+}
+
+.slogan-panel__ko {
+  margin: 0;
+  max-width: 58ch;
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.slogan-panel__lab {
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8fd3ca;
+}
+
+.phil-sub {
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+  margin: clamp(2rem, 4vw, 2.75rem) 0 0.4rem;
+}
+
+.phil-sub__note {
+  margin: 0 0 1.1rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+.dino-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.05rem 1.1rem;
+}
+
+.dino-card__letter {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  color: var(--teal);
+}
+
+.dino-card h4 {
+  margin: 0.3rem 0 0.45rem;
+  font-size: 1rem;
+  color: var(--navy);
+}
+
+.dino-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+/* --------------------------------------------------------------------------
+   블로그 — 공개 글
+   -------------------------------------------------------------------------- */
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  align-items: baseline;
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: 0 0 1rem;
+}
+
+.post-figure {
+  margin: 1.4rem 0 1.8rem;
+}
+
+.post-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #fff;
+}
+
+.post-figure figcaption {
+  margin-top: 0.55rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.post-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.6rem 0 0;
 }

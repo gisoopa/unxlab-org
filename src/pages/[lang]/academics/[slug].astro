@@ -2,7 +2,9 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHead from '../../../components/PageHead.astro';
+import GsbRecruitDetail from '../../../components/GsbRecruitDetail.astro';
 import { type Lang } from '../../../data/site';
+import { gsb2027 } from '../../../data/gsb2027';
 import { t, localePath } from '../../../i18n/ui';
 import { academicHref, slugOf } from '../../../lib/content';
 
@@ -24,6 +26,9 @@ const { Content } = await render(entry);
 const data = entry.data;
 
 const roleLabel = data.role === 'primary' ? T.common.primary : T.common.affiliate;
+
+/** 창업대학원 페이지에는 2027학년도 추가모집 공지를 함께 보여 줍니다. */
+const isEntrepreneurship = slugOf(entry.id) === 'entrepreneurship';
 
 const facts = [
   { label: T.academics.role, value: roleLabel },
@@ -55,7 +60,10 @@ const title = `${data.title} · ${lang === 'ko' ? 'UNXLab 박상혁 연구실' :
             {roleLabel}
           </span>
           <span>{data.subtitle}</span>
+          {isEntrepreneurship && <span class="tag tag--amber">{gsb2027.tag[lang]}</span>}
         </p>
+
+        {isEntrepreneurship && <GsbRecruitDetail lang={lang} />}
 
         <div class="prose">
           <Content />

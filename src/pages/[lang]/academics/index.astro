@@ -3,7 +3,8 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHead from '../../../components/PageHead.astro';
 import { type Lang } from '../../../data/site';
 import { t, localePath } from '../../../i18n/ui';
-import { academicsFor, academicHref, langPaths } from '../../../lib/content';
+import { academicsFor, academicHref, langPaths, slugOf } from '../../../lib/content';
+import { gsb2027 } from '../../../data/gsb2027';
 
 export const getStaticPaths = langPaths;
 
@@ -47,6 +48,11 @@ const description =
                   {entry.data.role === 'primary' ? T.common.primary : T.common.affiliate}
                 </span>
                 <span>{entry.data.titleEn}</span>
+                {
+                  slugOf(entry.id) === 'entrepreneurship' && (
+                    <span class="tag tag--amber">{gsb2027.tag[lang]}</span>
+                  )
+                }
               </p>
               <h2 class="card__title">{entry.data.title}</h2>
               <p class="card__text">{entry.data.summary}</p>

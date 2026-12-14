@@ -36,7 +36,7 @@ const universityLinks = [
     <div class="footer-grid">
       <div class="footer-col footer-brand">
         <a class="brand" href={localePath(lang)} style="padding:0">
-          <span class="brand__mark">UNX<span>Lab</span></span>
+          <img class="brand__logo brand__logo--footer" src={site.brand.logoWhite} alt="UNXLab" width="119" height="23" />
         </a>
         <p>
           {site.fullName[lang]}<br />
@@ -69,6 +69,11 @@ const universityLinks = [
             <a href={site.company.urls[1]} rel="noopener">unxlab.co.kr</a>
           </li>
           <li><a href={site.lab.url} rel="noopener">labs.unxlab.org</a></li>
+          <li>
+            <a href={site.profiles.naverBlog.url[lang]} rel="noopener">
+              {lang === 'ko' ? '네이버 블로그' : 'Naver Blog'} · blog.naver.com/gisoopa
+            </a>
+          </li>
         </ul>
       </div>
 

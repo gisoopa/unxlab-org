@@ -66,8 +66,9 @@ const ui = {
       ecosystemTitle: '하나의 생태계, 두 개의 운영 주체',
       ecosystemLead:
         '연구·교육·철학은 개방된 학술 허브(unxlab.org)에서, 영리 사업화는 별도 법인에서 운영합니다. 두 영역은 사람·계정·문의 창구를 분리해 기록의 성격이 섞이지 않게 합니다.',
-      philosophyTitle: '세 가지 원칙',
-      philosophyLead: '교육과 연구, 창업을 관통하는 기준입니다.',
+      philosophyTitle: '철학 — 변혁의 세 축',
+      philosophyLead:
+        'Your Next Transformation. 데이터 기술로 기업 사이에 신뢰의 징검다리를 놓고, 한 사람과 AI 에이전트가 함께 일하는 방식을 설계합니다.',
       quickTitle: '바로가기',
       quickLead: '이번 학기에 실제로 쓰는 화면부터 엽니다.',
       teachingNow: '이번 주 수업',
@@ -139,8 +140,15 @@ const ui = {
     },
     blog: {
       title: '블로그',
-      lead: '연구 노트와 지역 기록을 짧은 에세이로 남깁니다.',
-      soon: '2차 오픈에서 공개합니다',
+      lead: 'AX 엔지니어와 DINO Engineering, 지역에서 배운 것을 글로 남깁니다. 전문은 네이버 블로그에 있고, 여기에는 골자와 원문 링크를 둡니다.',
+      featured: '공개한 글',
+      original: '네이버 블로그 원문 보기',
+      allPosts: '네이버 블로그 전체 글',
+      published: '발행',
+      summaryTitle: '이 글의 골자',
+      channelTitle: '글을 쓰는 곳',
+      channelBody:
+        '새 글은 네이버 블로그(blog.naver.com/gisoopa)에 먼저 올립니다. 이 페이지는 골자와 원문 링크만 남기고, 전문을 복제하지 않습니다.',
       policyTitle: '발행 방식',
       policyBody:
         '네이버 블로그와 드롭박스 원고는 요약과 원문 링크로 연결합니다. 공개 승인된 글만 이 사이트에 실립니다.',
@@ -206,8 +214,9 @@ const ui = {
       ecosystemTitle: 'One ecosystem, two operating entities',
       ecosystemLead:
         'Research, teaching and philosophy live in the open academic hub (unxlab.org); commercial work is run by a separate company. People, accounts and contact channels are kept apart so the two records never blur.',
-      philosophyTitle: 'Three principles',
-      philosophyLead: 'The criteria running through teaching, research and venturing.',
+      philosophyTitle: 'Philosophy — three transformations',
+      philosophyLead:
+        'Your Next Transformation: a stepping-stone path of trust between companies, and a way of working where one person and a team of AI agents act together.',
       quickTitle: 'Quick access',
       quickLead: 'The pages actually used this semester come first.',
       teachingNow: 'This week in class',
@@ -279,8 +288,15 @@ const ui = {
     },
     blog: {
       title: 'Blog',
-      lead: 'Short essays and research notes on local places and working practice.',
-      soon: 'Opening in phase 2',
+      lead: 'Essays on AX engineers, DINO Engineering and what the region teaches — summarised here, published in full on Naver Blog.',
+      featured: 'Published writing',
+      original: 'Read the original on Naver Blog',
+      allPosts: 'All posts on Naver Blog',
+      published: 'Published',
+      summaryTitle: 'In short',
+      channelTitle: 'Where the writing lives',
+      channelBody:
+        'New essays go up on Naver Blog (blog.naver.com/gisoopa) first. This page keeps the summary and the link to the original rather than copying the full text.',
       policyTitle: 'Publishing policy',
       policyBody:
         'Naver Blog and Dropbox drafts are linked as summaries plus the original text. Only approved, public pieces appear on this site.',

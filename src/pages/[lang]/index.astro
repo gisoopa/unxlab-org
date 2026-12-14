@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EcosystemMap from '../../components/EcosystemMap.astro';
+import GsbRecruitBanner from '../../components/GsbRecruitBanner.astro';
 import { site, type Lang } from '../../data/site';
 import { scholar, featuredPublications } from '../../data/scholar';
 import { t, localePath } from '../../i18n/ui';
@@ -37,42 +38,106 @@ const description =
     ? '경상국립대학교 박상혁 교수의 연구·교육·지역혁신 생태계 허브. 수업 자료, 학과 안내, 연구 기록을 한곳에서. 영리 사업화는 별도 법인 주식회사 언엑스랩(unxlab.kr)에서 수행합니다.'
     : 'The research, teaching and regional-innovation hub of Prof. Sang Hyeok Park at Gyeongsang National University. Commercialisation is carried out by the separate company UNXLab Co., Ltd. (unxlab.kr).';
 
-const principles =
+const philosophy =
   lang === 'ko'
-    ? [
-        {
-          num: '01',
-          title: '지역에서 시작한다',
-          body: '연구와 수업의 문제를 지역의 실제 현장에서 가져옵니다. 지역의 기회를 보는 일은 대도시의 축소판을 만드는 것이 아니라, 이곳에만 있는 조건을 읽는 일입니다.',
-        },
-        {
-          num: '02',
-          title: '도구보다 절차',
-          body: 'AI는 빠르게 만들지만, 확인하지 않으면 그럴듯한 오류를 남깁니다. 도구를 쓰는 능력보다 무엇을 확인하고 무엇을 버릴지 정하는 절차를 가르칩니다.',
-        },
-        {
-          num: '03',
-          title: '기록하고, 공개한다',
-          body: '강의와 연구의 기록을 남기고 공개할 수 있는 것만 공개합니다. 성적·개인정보·저작권은 대학 LMS의 경계 안에 둡니다.',
-        },
-      ]
-    : [
-        {
-          num: '01',
-          title: 'Start from the region',
-          body: 'The problems in our research and classes come from real places. Seeing regional opportunity is not building a smaller copy of the capital; it is reading the conditions that exist only here.',
-        },
-        {
-          num: '02',
-          title: 'Process before tools',
-          body: 'AI produces things quickly, and leaves plausible errors behind when nobody checks. More than tool skill, we teach the procedure of deciding what to verify and what to drop.',
-        },
-        {
-          num: '03',
-          title: 'Record, then publish',
-          body: 'We keep a record of teaching and research and publish only what may be public. Grades, personal data and copyright stay inside the boundary of the university LMS.',
-        },
-      ];
+    ? {
+        sloganNote: '당신의 변혁을 돕는 실험실',
+        transformations: [
+          {
+            num: '01',
+            title: '기업의 변혁',
+            body: '현장 기록을 수집·봉인·축적해 AI가 쓰게 합니다. 항공우주·방산 공급망에서 통하는 ‘검증 가능한 기록’ 인프라(3-Layer Trust Chain)를 만듭니다.',
+          },
+          {
+            num: '02',
+            title: 'Lab의 변혁',
+            body: '한 사람이 AI 에이전트 팀과 함께 일하는 작업 체계를 설계합니다. 사람은 질문하고 판단하고 확인하며, 에이전트는 조사하고 정리하고 실행합니다.',
+          },
+          {
+            num: '03',
+            title: '사람의 변혁',
+            body: '현장에서 D·I·N·O를 묶어 끝까지 푸는 AX 엔지니어를 기르고, 혼자 일하되 고립되지 않는 연대로 잇습니다.',
+          },
+        ],
+        dinoTitle: 'DINO Engineering — 네 역량과 하나의 원리',
+        dinoNote:
+          '현장 프로젝트는 D에서 O로 흐르지만 일방통행이 아닙니다. 검증 단계에서 근거가 어긋나면 언제든 발견으로 돌아갑니다. 네 역량 모두에 검증력이 걸리고, 최종 확인은 사람이 합니다.',
+        dinoLink: 'DINO Engineering 전문 읽기',
+        principlesTitle: '일하는 원칙',
+        principlesNote: '교육과 연구, 창업을 관통하는 기준입니다.',
+        dino: [
+          { letter: 'D', title: '발견력', body: '현장 인터뷰와 공공데이터를 AI로 엮어, ‘내 생각에는’이 아니라 근거로 문제를 정의합니다.' },
+          { letter: 'I', title: '혁신력', body: '가치 제안과 UX를 세우고 바이브 코딩으로 작동하는 MVP를 먼저 내놓습니다.' },
+          { letter: 'N', title: '연결력', body: '실험의 기록을 지식지도와 LLM 위키로 잇습니다. 기록되지 않은 항해는 다음의 지도가 되지 못합니다.' },
+          { letter: 'O', title: '최적화력', body: '업무 도구와 AI를 API·워크플로우로 묶고, 현장이 스스로 굴릴 때까지 인계합니다.' },
+        ],
+        principles: [
+          {
+            num: '01',
+            title: '지역에서 시작한다',
+            body: '연구와 수업의 문제를 지역의 실제 현장에서 가져옵니다. 지역의 기회를 보는 일은 대도시의 축소판을 만드는 것이 아니라, 이곳에만 있는 조건을 읽는 일입니다.',
+          },
+          {
+            num: '02',
+            title: '도구보다 절차',
+            body: 'AI는 빠르게 만들지만, 확인하지 않으면 그럴듯한 오류를 남깁니다. 도구를 쓰는 능력보다 무엇을 확인하고 무엇을 버릴지 정하는 절차를 가르칩니다.',
+          },
+          {
+            num: '03',
+            title: '기록하고, 공개한다',
+            body: '강의와 연구의 기록을 남기고 공개할 수 있는 것만 공개합니다. 성적·개인정보·저작권은 대학 LMS의 경계 안에 둡니다.',
+          },
+        ],
+      }
+    : {
+        sloganNote: 'A lab for your next transformation',
+        transformations: [
+          {
+            num: '01',
+            title: 'Transforming companies',
+            body: 'Field records are collected, sealed and accumulated so that AI can use them: the verifiable-record infrastructure (3-Layer Trust Chain) that supply chains in aerospace and defence depend on.',
+          },
+          {
+            num: '02',
+            title: 'Transforming the lab',
+            body: 'One person working with a team of AI agents. The person asks, judges and verifies; the agents research, organise and execute.',
+          },
+          {
+            num: '03',
+            title: 'Transforming people',
+            body: 'We train AX engineers who combine D, I, N and O in the field and carry a problem to the end — and connect them in a network where working alone does not mean being isolated.',
+          },
+        ],
+        dinoTitle: 'DINO Engineering — four capabilities, one operating principle',
+        dinoNote:
+          'A field project runs from D to O, but never one way: when the evidence fails at verification, it returns to discovery. Verification runs through all four capabilities, and the final check stays with the person.',
+        dinoLink: 'Read the full DINO Engineering essay',
+        principlesTitle: 'Working principles',
+        principlesNote: 'The criteria running through teaching, research and venturing.',
+        dino: [
+          { letter: 'D', title: 'Discovery', body: 'Field interviews and public data, joined by AI, define the problem by evidence rather than by opinion.' },
+          { letter: 'I', title: 'Innovation', body: 'Value proposition and UX first, then a working MVP built by vibe coding — shipped before it is perfect.' },
+          { letter: 'N', title: 'Network', body: 'Records of the experiment become a knowledge map and an LLM wiki. A voyage that is not recorded charts no next voyage.' },
+          { letter: 'O', title: 'Optimization', body: 'Work tools and AI are wired into workflows, and the work is handed over until the field can run it without us.' },
+        ],
+        principles: [
+          {
+            num: '01',
+            title: 'Start from the region',
+            body: 'The problems in our research and classes come from real places. Seeing regional opportunity is not building a smaller copy of the capital; it is reading the conditions that exist only here.',
+          },
+          {
+            num: '02',
+            title: 'Process before tools',
+            body: 'AI produces things quickly, and leaves plausible errors behind when nobody checks. More than tool skill, we teach the procedure of deciding what to verify and what to drop.',
+          },
+          {
+            num: '03',
+            title: 'Record, then publish',
+            body: 'We keep a record of teaching and research and publish only what may be public. Grades, personal data and copyright stay inside the boundary of the university LMS.',
+          },
+        ],
+      };
 
 const quickCards = [
   {
@@ -107,13 +172,13 @@ const quickCards = [
   },
   {
     kicker: T.nav.blog,
-    title: lang === 'ko' ? '블로그' : 'Blog',
+    title: lang === 'ko' ? '블로그 · 글' : 'Blog · writing',
     text:
       lang === 'ko'
-        ? '연구 노트와 지역 기록을 짧은 에세이로 남깁니다.'
-        : 'Short essays and research notes on places and practice.',
+        ? 'AX 엔지니어와 DINO Engineering, 지역 기록을 글로 남깁니다. 전문은 네이버 블로그에 있습니다.'
+        : 'Essays on AX engineers, DINO Engineering and the region. Full texts live on Naver Blog.',
     href: localePath(lang, 'blog'),
-    soon: T.common.preparing,
+    meta: lang === 'ko' ? '글 읽기' : 'Read the essays',
   },
   {
     kicker: T.nav.lab,
@@ -199,6 +264,8 @@ const profileFacts =
     </div>
   </section>
 
+  <GsbRecruitBanner lang={lang} />
+
   {
     course && latest && (
       <section class="section section--tight" aria-labelledby="now-title">
@@ -249,13 +316,52 @@ const profileFacts =
   <section class="section section--tinted" aria-labelledby="principles-title">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">{lang === 'ko' ? 'Philosophy' : 'Philosophy'}</p>
+        <p class="eyebrow">Philosophy</p>
         <h2 id="principles-title">{home.philosophyTitle}</h2>
         <p class="lede">{home.philosophyLead}</p>
       </div>
+
+      <div class="slogan-panel">
+        <img class="slogan-panel__logo" src={site.brand.logoWhite} alt="UNXLab" width="158" height="30" />
+        <p class="slogan-panel__en">{site.brand.slogan}</p>
+        <p class="slogan-panel__ko">{lang === 'ko' ? site.brand.sloganKo : site.brand.sloganEn}</p>
+        <p class="slogan-panel__lab">{philosophy.sloganNote}</p>
+      </div>
+
       <div class="grid grid--3">
         {
-          principles.map((item) => (
+          philosophy.transformations.map((item) => (
+            <article class="principle">
+              <span class="principle__num">{item.num}</span>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <h3 class="phil-sub">{philosophy.dinoTitle}</h3>
+      <p class="phil-sub__note">{philosophy.dinoNote}</p>
+      <div class="grid grid--4">
+        {
+          philosophy.dino.map((item) => (
+            <article class="dino-card">
+              <span class="dino-card__letter">{item.letter}</span>
+              <h4>{item.title}</h4>
+              <p>{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+      <p class="small muted" style="margin-top:1rem">
+        <a href={localePath(lang, 'blog')}>{philosophy.dinoLink} →</a>
+      </p>
+
+      <h3 class="phil-sub">{philosophy.principlesTitle}</h3>
+      <p class="phil-sub__note">{philosophy.principlesNote}</p>
+      <div class="grid grid--3">
+        {
+          philosophy.principles.map((item) => (
             <article class="principle">
               <span class="principle__num">{item.num}</span>
               <h3>{item.title}</h3>
@@ -319,7 +425,8 @@ const profileFacts =
                 공공기관의 일을 바꾸는 과정(AX)을 현장 기록과 함께 다룹니다.
               </p>
               <p class="small muted">
-                논문 목록과 인용 지표는 Google Scholar에, 현장의 기록과 지역 활동은 Facebook에 남깁니다.
+                논문 목록과 인용 지표는 Google Scholar에, 글과 현장의 기록·지역 활동은 네이버 블로그와
+                Facebook에 남깁니다.
               </p>
             </>
           ) : (
@@ -346,8 +453,8 @@ const profileFacts =
                 and public institutions (AX), alongside field notes from the places themselves.
               </p>
               <p class="small muted">
-                The full publication list and citation metrics live on Google Scholar; field notes and regional activity
-                live on Facebook.
+                The full publication list and citation metrics live on Google Scholar; essays, field notes and
+                regional activity live on Naver Blog and Facebook.
               </p>
             </>
           )
@@ -361,6 +468,9 @@ const profileFacts =
           </a>
           <a class="btn btn--ghost" href={site.profiles.youtube.url[lang]} rel="noopener" target="_blank">
             YouTube ↗
+          </a>
+          <a class="btn btn--ghost" href={site.profiles.naverBlog.url[lang]} rel="noopener" target="_blank">
+            {lang === 'ko' ? '네이버 블로그' : 'Naver Blog'} ↗
           </a>
           <a class="btn btn--text" href={localePath(lang, 'research')}>{T.nav.research} →</a>
         </div>

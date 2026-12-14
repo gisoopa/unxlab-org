@@ -17,7 +17,7 @@ const navItems = [
   { key: 'academics', label: T.nav.academics, href: localePath(lang, 'academics'), soon: false },
   { key: 'teaching', label: T.nav.teaching, href: localePath(lang, 'teaching'), soon: false },
   { key: 'research', label: T.nav.research, href: localePath(lang, 'research'), soon: false },
-  { key: 'blog', label: T.nav.blog, href: localePath(lang, 'blog'), soon: true },
+  { key: 'blog', label: T.nav.blog, href: localePath(lang, 'blog'), soon: false },
   { key: 'lab', label: T.nav.lab, href: localePath(lang, 'lab'), soon: true },
 ];
 
@@ -30,7 +30,7 @@ const menuLabel = lang === 'ko' ? '메뉴 열기' : 'Open menu';
 <header class="site-header">
   <div class="container site-header__inner">
     <a class="brand" href={homeHref} aria-label={site.fullName[lang]}>
-      <span class="brand__mark">UNX<span>Lab</span></span>
+      <img class="brand__logo" src={site.brand.logo} alt="UNXLab" width="132" height="25" />
       <span class="brand__sub">{lang === 'ko' ? '박상혁 연구실 · Sang Hyeok Park Lab' : 'Sang Hyeok Park Lab'}</span>
     </a>
 

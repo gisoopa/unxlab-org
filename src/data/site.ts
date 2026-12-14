@@ -38,6 +38,25 @@ export const site = {
       },
       note: { ko: '강의·모임 기록', en: 'Lectures and archive' },
     },
+    naverBlog: {
+      label: '네이버 블로그',
+      labelEn: 'Naver Blog',
+      url: {
+        ko: 'https://blog.naver.com/gisoopa',
+        en: 'https://blog.naver.com/gisoopa',
+      },
+      note: { ko: '글 원문·지역 기록', en: 'Original essays and field notes' },
+    },
+  },
+  // 브랜드 — 로고 파일과 슬로건 원문 (주식회사 언엑스랩 사업계획서 v1.0·IR 2026)
+  brand: {
+    slogan: 'Your Next Transformation',
+    sloganKo: '데이터 기술로 기업 사이에 신뢰의 징검다리를 놓는 UnXLab입니다.',
+    sloganEn: 'UnXLab lays a stepping-stone path of trust between companies with data technology.',
+    lab: { ko: '당신의 변혁을 돕는 실험실', en: 'A lab for your next transformation' },
+    logo: '/images/unxlab-logo.png',
+    logoWhite: '/images/unxlab-logo-white.png',
+    mark: '/images/unxlab-mark.png',
   },
   url: 'https://unxlab.org',
   email: 'spark@gnu.ac.kr',

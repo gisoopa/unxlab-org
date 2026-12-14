@@ -40,6 +40,7 @@ const personSchema = {
     site.profiles.scholar.url.en,
     site.profiles.facebook.url.ko,
     site.profiles.youtube.url.ko,
+    site.profiles.naverBlog.url.ko,
   ],
   knowsAbout: scholar.interests[lang],
 };
@@ -52,17 +53,14 @@ const personSchema = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {!noindex && (
-      <>
-        <link rel="canonical" href={canonical} />
-        <link rel="alternate" hreflang="ko" href={koHref} />
-        <link rel="alternate" hreflang="en" href={enHref} />
-        <link rel="alternate" hreflang="x-default" href={koHref} />
-      </>
-    )}
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="ko" href={koHref} />
+    <link rel="alternate" hreflang="en" href={enHref} />
+    <link rel="alternate" hreflang="x-default" href={koHref} />
     {noindex && <meta name="robots" content="noindex, follow" />}
 
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/images/unxlab-mark.png" />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link
       rel="stylesheet"

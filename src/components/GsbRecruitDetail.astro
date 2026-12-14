@@ -1,0 +1,88 @@
+---
+import type { Lang } from '../data/site';
+import { gsb2027 } from '../data/gsb2027';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ko = lang === 'ko';
+---
+
+<article class="recruit-detail" id={gsb2027.anchor} aria-labelledby="gsb-2027-detail-title">
+  <header class="recruit-detail__head">
+    <p class="card__kicker">
+      <span>{ko ? '2027학년도 신입생 추가모집' : '2027 additional admission'}</span>
+    </p>
+    <h2 id="gsb-2027-detail-title">{gsb2027.title[lang]}</h2>
+    <p class="lede">{gsb2027.lead[lang]}</p>
+  </header>
+
+  <div class="recruit-detail__grid">
+    <figure class="recruit-detail__poster">
+      <img
+        src={gsb2027.poster}
+        width={gsb2027.posterWidth}
+        height={gsb2027.posterHeight}
+        alt={ko
+          ? '2027학년도 경상국립대학교 창업대학원 신입생 추가모집 포스터'
+          : 'Poster for the 2027 additional admission round, Graduate School of Entrepreneurship, Gyeongsang National University'}
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>
+        {ko ? '경상국립대학교 창업대학원 공식 모집 포스터' : 'Official recruitment poster'}
+      </figcaption>
+    </figure>
+
+    <div class="recruit-detail__body">
+      <h3>{gsb2027.scheduleTitle[lang]}</h3>
+      <dl class="schedule">
+        {
+          gsb2027.schedule.map((row) => (
+            <div class="schedule__row">
+              <dt>{row.label[lang]}</dt>
+              <dd class="schedule__date">{row.period[lang]}</dd>
+              <dd class="schedule__note">{row.note[lang]}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <div class="recruit-detail__cols">
+        <div>
+          <h3>{gsb2027.documentsTitle[lang]}</h3>
+          <ul class="recruit-detail__list">
+            {gsb2027.documents.map((doc) => <li>{doc[lang]}</li>)}
+          </ul>
+        </div>
+
+        <div>
+          <h3>{gsb2027.contactsTitle[lang]}</h3>
+          <ul class="recruit-detail__list recruit-detail__list--contact">
+            {
+              gsb2027.contacts.map((contact) => (
+                <li>
+                  <span>{contact.label[lang]}</span>
+                  <a href={contact.href}>{contact.value}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+
+      <div class="recruit-detail__actions">
+        <a class="btn btn--primary" href={gsb2027.applyUrl} rel="noopener" target="_blank">
+          {gsb2027.actions.apply[lang]} ↗
+        </a>
+        <a class="btn btn--ghost" href={gsb2027.officialNoticeUrl} rel="noopener" target="_blank">
+          {gsb2027.actions.notice[lang]} ↗
+        </a>
+      </div>
+
+      <p class="small muted recruit-detail__note">{gsb2027.note[lang]}</p>
+    </div>
+  </div>
+</article>
