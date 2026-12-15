@@ -33,7 +33,11 @@ const dateLabel = formatIssueDate(issue.date, lang);
       <span>{D.readingTime}</span>
     </p>
 
-    <h1 class="paper__headline">{edition.headline}</h1>
+    {preview ? (
+      <h2 class="paper__headline paper__headline--preview">{edition.headline}</h2>
+    ) : (
+      <h1 class="paper__headline">{edition.headline}</h1>
+    )}
     <p class="paper__deck">{edition.deck}</p>
   </header>
 
@@ -238,6 +242,10 @@ const dateLabel = formatIssueDate(issue.date, lang);
     letter-spacing: -0.025em;
     margin-bottom: 0.7rem;
     text-wrap: balance;
+  }
+
+  .paper__headline--preview {
+    font-size: clamp(1.45rem, 1.3rem + 1.2vw, 2rem);
   }
 
   .paper__deck {
