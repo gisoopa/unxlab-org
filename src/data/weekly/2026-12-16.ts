@@ -188,7 +188,7 @@ export const issue20261216: WeeklyIssue = {
             views: [
               '기업 AX와 개인 PKM은 같은 문제를 다룬다. 자료를 검증 가능한 지식으로 바꾸는 규율이 없으면 AI는 일을 빠르게 하되 신뢰는 느리게 만든다.',
               '수업에서 가르친 것은 도구가 아니라 승인 구조다. 무엇을 AI가 쓰고 무엇을 사람이 확인하는지 정하지 않으면, 기록은 자산이 아니라 부채가 된다.',
-              '3부는 이 수업의 C노트를 신문 독자에게 풀어 놓은 지면이다. 개념을 한 단위씩 남기는 습관이 왜 실무에서 곧바로 쓰이는지 이어진다.',
+              '3부는 상혁 님이 논문을 읽어 볼트에 쌓아 둔 C노트를 신문 독자에게 풀어 놓은 지면이다. 개념을 한 단위씩 남기는 습관이 왜 실무에서 곧바로 쓰이는지 이어진다.',
             ],
           },
           {
@@ -791,7 +791,7 @@ export const issue20261216: WeeklyIssue = {
             views: [
               'Corporate AX and personal knowledge management face the same problem. Without the discipline of turning material into checkable knowledge, AI makes work faster and trust slower.',
               'What the course taught was an approval structure, not a tool. Without deciding what AI writes and what a person confirms, a record becomes a liability rather than an asset.',
-              'Part 3 is that course’s C note, unpacked for readers: why keeping one concept at a time becomes a working tool immediately.',
+              'Part 3 unpacks for readers the C notes Prof. Park built from papers in his vault: why keeping one concept at a time becomes a working tool immediately.',
             ],
           },
           {
