@@ -89,6 +89,36 @@ const programmeLinks = [
     </section>
   </div>
 
+  <section class="recruit-video" aria-labelledby="gsb-2027-video-title">
+    <figure class="recruit-video__figure">
+      <div class="recruit-video__frame">
+        <iframe
+          src={gsb2027.promoVideo.embedUrl}
+          title={ko
+            ? '경상국립대 창업대학원 2027 추가모집 안내 유튜브 쇼츠'
+            : 'YouTube Short: 2027 additional intake, Graduate School of Entrepreneurship'}
+          loading="lazy"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
+      </div>
+      <figcaption>{gsb2027.promoVideo.caption[lang]}</figcaption>
+    </figure>
+    <div class="recruit-video__text">
+      <p class="card__kicker">
+        <span>{gsb2027.promoVideo.sectionTitle[lang]}</span>
+        <span>{ko ? '23초' : '23 sec'}</span>
+      </p>
+      <h3 id="gsb-2027-video-title">{gsb2027.promoVideo.heading[lang]}</h3>
+      <p>{gsb2027.promoVideo.lead[lang]}</p>
+      <p class="recruit-video__link">
+        <a href={gsb2027.promoVideo.watchUrl} rel="noopener" target="_blank">
+          {gsb2027.promoVideo.linkLabel[lang]} ↗
+        </a>
+      </p>
+    </div>
+  </section>
+
   <div>
     <div class="recruit-detail__body">
       <h3>{gsb2027.scheduleTitle[lang]}</h3>
@@ -184,6 +214,56 @@ const programmeLinks = [
   .recruit-guide__links a, .recruit-sample__links a { text-decoration: underline; text-underline-offset: .18em; }
   .recruit-guide__links span { display: block; margin-top: .15rem; font-size: .875rem; }
   .recruit-sample__links { display: flex; flex-wrap: wrap; gap: .5rem 1.15rem; }
+
+  /* 모집 홍보 쇼츠 — 세로형(9:16) 임베드: 모바일은 폭 360px까지 가운데, 데스크톱은 왼쪽 열에 고정 */
+  .recruit-video {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem 1.25rem;
+    margin: 0 0 1.5rem;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    align-items: start;
+  }
+  .recruit-video__figure {
+    margin: 0;
+    width: 100%;
+    max-width: 360px;
+    justify-self: center;
+  }
+  .recruit-video__frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: #102338;
+  }
+  .recruit-video__frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .recruit-video__figure figcaption {
+    margin-top: .45rem;
+    font-size: .75rem;
+    color: var(--muted);
+    text-align: center;
+  }
+  .recruit-video__text h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
+  .recruit-video__text p { margin: 0 0 .6rem; }
+  .recruit-video__link a { text-decoration: underline; text-underline-offset: .18em; font-weight: 600; }
+  @media (min-width: 40rem) {
+    .recruit-video { grid-template-columns: minmax(0, 240px) minmax(0, 1fr); }
+    .recruit-video__figure { justify-self: start; }
+    .recruit-video__figure figcaption { text-align: left; }
+  }
+  @media (min-width: 52rem) {
+    .recruit-video { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); }
+  }
   .recruit-sample {
     margin: 1.5rem 0 0;
     padding: 1rem;

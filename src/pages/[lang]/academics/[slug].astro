@@ -91,7 +91,32 @@ const faqSchema = {
   })),
 };
 
-const extraSchemas = isEntrepreneurship ? [programSchema, faqSchema] : undefined;
+/**
+ * 홍보 쇼츠 구조화 데이터 — 화면 임베드와 같은 영상(gsb2027.promoVideo).
+ * 제목은 유튜브에 실제로 올라간 제목을 그대로 쓰고, 설명만 국·영문으로 나눕니다.
+ */
+const videoSchema = {
+  '@type': 'VideoObject',
+  '@id': `${canonical}#${gsb2027.anchor}-video`,
+  name: gsb2027.promoVideo.title,
+  description: gsb2027.promoVideo.description[lang],
+  thumbnailUrl: gsb2027.promoVideo.thumbnailUrl,
+  uploadDate: gsb2027.promoVideo.uploadDate,
+  duration: gsb2027.promoVideo.duration,
+  embedUrl: gsb2027.promoVideo.schemaEmbedUrl,
+  contentUrl: gsb2027.promoVideo.watchUrl,
+  url: gsb2027.promoVideo.watchUrl,
+  inLanguage: 'ko-KR',
+  creator: {
+    '@type': 'Person',
+    name: site.professor[lang],
+    alternateName: lang === 'ko' ? site.professor.en : site.professor.ko,
+    sameAs: 'https://www.youtube.com/@ParkSangHyeok',
+  },
+  mainEntityOfPage: canonical,
+};
+
+const extraSchemas = isEntrepreneurship ? [programSchema, faqSchema, videoSchema] : undefined;
 ---
 
 <BaseLayout lang={lang} title={title} description={description} shareImage={shareImage} extraSchemas={extraSchemas}>

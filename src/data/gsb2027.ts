@@ -33,6 +33,35 @@ export const gsb2027 = {
     en: 'Study entrepreneurship cases and develop an idea into a business model through a team project. Apply through the university’s official system.',
   },
 
+  /**
+   * 홍보 쇼츠 — 2026-12-16 01:43 게시, 유튜브 채널 @ParkSangHyeok.
+   * 확인: 2026-12-16 oEmbed(제목·작성자) + 영상 페이지(lengthSeconds 23).
+   * 화면 임베드와 VideoObject JSON-LD가 이 값을 함께 씁니다.
+   */
+  promoVideo: {
+    id: 'lKJJv_T1XMM',
+    watchUrl: 'https://youtube.com/shorts/lKJJv_T1XMM',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/lKJJv_T1XMM',
+    schemaEmbedUrl: 'https://www.youtube.com/embed/lKJJv_T1XMM',
+    thumbnailUrl: 'https://i.ytimg.com/vi/lKJJv_T1XMM/hqdefault.jpg',
+    uploadDate: '2026-12-16T01:43:00+09:00',
+    duration: 'PT23S',
+    /** 유튜브에 올린 실제 영상 제목 (구조화 데이터 name에 그대로 씁니다). */
+    title: '경상국립대 창업대학원 2027 추가모집 안내 (1.4~1.8 접수)',
+    description: {
+      ko: '2027학년도 경상국립대학교 창업대학원 창업학과 석사과정 추가모집을 23초로 알리는 홍보 쇼츠입니다. 원서접수는 2027년 1월 4일 09:00부터 1월 8일 16:00까지 인터넷으로 받고, 서류심사는 1월 19일이며 면접심사는 없습니다.',
+      en: 'A 23-second Short announcing the 2027 additional master’s intake in the Department of Entrepreneurship, Graduate School of Entrepreneurship, Gyeongsang National University. Applications are accepted online from 09:00 on 4 January to 16:00 on 8 January 2027; documents are reviewed on 19 January and there is no interview.',
+    },
+    sectionTitle: { ko: '모집 홍보 영상', en: 'Admissions video' },
+    heading: { ko: '23초로 보는 2027 추가모집', en: 'The 2027 intake in 23 seconds' },
+    lead: {
+      ko: '2027학년도 추가모집을 알리는 23초 쇼츠입니다. 접수 일정과 문의처는 아래 표에서 다시 확인하세요.',
+      en: 'A 23-second Short announcing the 2027 additional intake. The table below repeats the dates and contact numbers.',
+    },
+    caption: { ko: '박상혁 유튜브 채널의 공식 홍보 쇼츠', en: 'Official Short on Prof. Park’s YouTube channel' },
+    linkLabel: { ko: '유튜브에서 보기', en: 'Watch on YouTube' },
+  },
+
   scheduleTitle: { ko: '전형 일정', en: 'Schedule' },
   schedule: [
     {
