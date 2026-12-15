@@ -17,25 +17,19 @@ const ko = lang === 'ko';
     </p>
     <h2 id="gsb-2027-detail-title">{gsb2027.title[lang]}</h2>
     <p class="lede">{gsb2027.lead[lang]}</p>
+    <p><strong>{gsb2027.schedule[0].label[lang]}:</strong> {gsb2027.schedule[0].period[lang]} (KST)</p>
+    <div class="recruit-detail__actions" data-recruit-actions data-opens-at={gsb2027.opensAt} data-closes-at={gsb2027.closesAt}>
+      <a class="btn btn--primary" data-recruit-notice href={gsb2027.officialNoticeUrl} rel="noopener" target="_blank">
+        {gsb2027.actions.notice[lang]} ↗
+      </a>
+      <a class="btn btn--ghost" data-recruit-apply href={gsb2027.applyUrl} rel="noopener" target="_blank">
+        {gsb2027.actions.apply[lang]} ↗
+      </a>
+    </div>
+
   </header>
 
-  <div class="recruit-detail__grid">
-    <figure class="recruit-detail__poster">
-      <img
-        src={gsb2027.poster}
-        width={gsb2027.posterWidth}
-        height={gsb2027.posterHeight}
-        alt={ko
-          ? '2027학년도 경상국립대학교 창업대학원 신입생 추가모집 포스터'
-          : 'Poster for the 2027 additional admission round, Graduate School of Entrepreneurship, Gyeongsang National University'}
-        loading="lazy"
-        decoding="async"
-      />
-      <figcaption>
-        {ko ? '경상국립대학교 창업대학원 공식 모집 포스터' : 'Official recruitment poster'}
-      </figcaption>
-    </figure>
-
+  <div>
     <div class="recruit-detail__body">
       <h3>{gsb2027.scheduleTitle[lang]}</h3>
       <dl class="schedule">
@@ -73,16 +67,25 @@ const ko = lang === 'ko';
         </div>
       </div>
 
-      <div class="recruit-detail__actions">
-        <a class="btn btn--primary" href={gsb2027.applyUrl} rel="noopener" target="_blank">
-          {gsb2027.actions.apply[lang]} ↗
-        </a>
-        <a class="btn btn--ghost" href={gsb2027.officialNoticeUrl} rel="noopener" target="_blank">
-          {gsb2027.actions.notice[lang]} ↗
-        </a>
-      </div>
-
       <p class="small muted recruit-detail__note">{gsb2027.note[lang]}</p>
     </div>
   </div>
 </article>
+
+<script>
+  for (const actions of document.querySelectorAll<HTMLElement>('[data-recruit-actions]')) {
+    const opens = Date.parse(actions.dataset.opensAt ?? '');
+    const closes = Date.parse(actions.dataset.closesAt ?? '');
+    const now = Date.now();
+    const notice = actions.querySelector('[data-recruit-notice]');
+    const apply = actions.querySelector('[data-recruit-apply]');
+    if (!notice || !apply || !Number.isFinite(opens) || !Number.isFinite(closes)) continue;
+    if (now >= opens && now < closes) {
+      notice.classList.replace('btn--primary', 'btn--ghost');
+      apply.classList.replace('btn--ghost', 'btn--primary');
+      actions.prepend(apply);
+    } else {
+      apply.remove();
+    }
+  }
+</script>

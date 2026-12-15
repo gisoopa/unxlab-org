@@ -3,37 +3,26 @@
  * 확인: 2026-12-15 · 포스터(첨부) + 창업대학원 공식 공지(2026.12.11 등록)
  *
  * 일정·문의를 고칠 때는 이 파일만 고치면 됩니다.
- * (홈 배너 · 창업대학원 페이지 · 미리보기 미니앱은 각자 값을 따로 갖고 있습니다.)
+ * 홈 배너와 창업대학원 상세는 이 데이터를 공유합니다.
  */
 export const gsb2027 = {
   anchor: 'gsb-2027',
-  poster: '/images/gsb-2027-recruit.png',
-  posterWidth: 891,
-  posterHeight: 1260,
+  opensAt: '2027-01-04T09:00:00+09:00',
+  closesAt: '2027-01-08T16:00:00+09:00',
   officialNoticeUrl:
     'https://www.gnu.ac.kr/gsb/na/ntt/selectNttInfo.do?mi=2679&bbsId=1283&nttSn=9651585',
   applyUrl:
     'https://ais.gnu.ac.kr/nxui/launch.html?screenid=screen_simple&pgm=ege_0208_u01',
 
-  tag: { ko: '모집 중 · 1. 4.~1. 8.', en: 'Now open · Jan 4–8, 2027' },
+  tag: { ko: '원서접수 1. 4.~1. 8.', en: 'Applications: 4–8 January 2027 (KST)' },
 
   title: {
-    ko: '2027학년도 창업대학원(창업학과 석사과정) 신입생 추가모집',
-    en: "2027 additional admission — Graduate School of Entrepreneurship (master's, Dept. of Entrepreneurship)",
+    ko: '경상국립대 창업대학원 창업학과 석사 추가모집',
+    en: "Additional master’s intake · Graduate School of Entrepreneurship, Gyeongsang National University",
   },
-  titleFull: {
-    ko: '2027학년도 경상국립대학교 창업대학원(창업학과 석사과정) 신입생 추가모집',
-    en: '2027 Additional Admission to the Graduate School of Entrepreneurship, Gyeongsang National University — Master’s programme, Dept. of Entrepreneurship',
-  },
-
   lead: {
-    ko: '박상혁 교수가 겸무하는 창업대학원이 2027학년도 석사과정 신입생을 추가 모집합니다. 원서접수는 2027년 1월 4일(월) 09:00부터 1월 8일(금) 16:00까지이며, 접수와 전형은 모두 경상국립대학교 공식 시스템에서 진행됩니다.',
-    en: 'The Graduate School of Entrepreneurship, where Prof. Park holds an affiliated appointment, is taking a second round of applications for its 2027 master’s intake. Applications run from Monday 4 January 2027, 09:00, to Friday 8 January, 16:00, and every step is handled on the university’s official system.',
-  },
-
-  shortLead: {
-    ko: '박상혁 교수가 겸무하는 창업대학원이 2027학년도 석사과정 신입생을 추가 모집합니다. 원서접수 2027. 1. 4.(월) 09:00 ~ 1. 8.(금) 16:00.',
-    en: 'The Graduate School of Entrepreneurship, where Prof. Park holds an affiliated appointment, is taking additional applications for 2027: 4 Jan (Mon) 09:00 – 8 Jan (Fri) 16:00.',
+    ko: '창업사례를 읽고, 팀 프로젝트로 아이디어를 사업모델로 구체화합니다. 접수와 전형은 경상국립대학교 공식 시스템에서 진행합니다.',
+    en: 'Study entrepreneurship cases and develop an idea into a business model through a team project. Apply through the university’s official system.',
   },
 
   scheduleTitle: { ko: '전형 일정', en: 'Schedule' },
@@ -52,11 +41,11 @@ export const gsb2027 = {
         ko: '2027. 1. 4.(월) 09:00 ~ 1. 8.(금) 18:00',
         en: '4 Jan (Mon) 09:00 – 8 Jan (Fri) 18:00, 2027',
       },
-      note: { ko: '방문 또는 우편', en: 'In person or by post' },
+      note: { ko: '제출 방법은 공식 공지 확인', en: 'See the official notice for submission instructions' },
     },
     {
       label: { ko: '서류심사', en: 'Document review' },
-      period: { ko: '2027. 1. 12.(화)', en: '12 Jan 2027 (Tue)' },
+      period: { ko: '2027. 1. 19.(화)', en: '19 Jan 2027 (Tue)' },
       note: { ko: '면접심사 없음', en: 'No interview' },
     },
   ],
@@ -91,8 +80,8 @@ export const gsb2027 = {
 
   actions: {
     detail: { ko: '모집 안내 자세히', en: 'Admission details' },
-    apply: { ko: '원서접수 사이트', en: 'Application system' },
-    notice: { ko: '공식 공지', en: 'Official notice' },
+    apply: { ko: '원서접수 바로가기', en: 'Apply on the university website' },
+    notice: { ko: '공식 모집요강 보기', en: 'Official admissions notice' },
     intro: { ko: '창업대학원 소개', en: 'About the school' },
   },
 } as const;
