@@ -36,6 +36,8 @@ const koHref = lang === 'ko' ? canonical : new URL(altPath, site.url).href;
 const enHref = lang === 'en' ? canonical : new URL(altPath, site.url).href;
 const htmlLang = lang === 'ko' ? 'ko-KR' : 'en';
 const skipLabel = lang === 'ko' ? '본문으로 건너뛰기' : 'Skip to content';
+/** 데일리 웹신문은 신문 지면 느낌을 위해 한글 명조(Noto Serif KR)를 함께 불러옵니다. */
+const isDaily = /^\/[a-z]{2}\/daily(\/|$)/.test(pathname);
 
 const personSchema = {
   '@context': 'https://schema.org',
@@ -80,6 +82,18 @@ const personSchema = {
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
     />
+    {
+      isDaily && (
+        <>
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+          <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap"
+          />
+        </>
+      )
+    }
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="UNXLab" />
