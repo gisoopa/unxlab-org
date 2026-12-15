@@ -1,173 +1,45 @@
 ---
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import DailyEdition from '../../../components/DailyEdition.astro';
-import GsbRecruitBanner from '../../../components/GsbRecruitBanner.astro';
-import { issues, formatIssueDate, neighbours, dailyHref } from '../../../data/daily';
-import type { DailyIssue } from '../../../data/daily';
+/**
+ * 옛 주소 살리기 — `/{lang}/daily/YYYY-MM-DD/` 로 들어오는 링크를
+ * 같은 호의 주간 웹신문 `/{lang}/weekly/YYYY-MM-DD/` 으로 넘깁니다.
+ * 발행된 호 날짜만 페이지가 생깁니다.
+ */
+import { issues } from '../../../data/weekly';
 import { site, type Lang } from '../../../data/site';
-import { t, localePath } from '../../../i18n/ui';
 
 export function getStaticPaths() {
   return issues.flatMap((issue) =>
     (['ko', 'en'] as const).map((lang) => ({
       params: { lang, date: issue.date },
-      props: { issue, lang },
+      props: { date: issue.date, lang },
     })),
   );
 }
 
 interface Props {
-  issue: DailyIssue;
+  date: string;
   lang: Lang;
 }
 
-const { issue, lang } = Astro.props;
-const edition = issue[lang];
-const T = t(lang);
-const D = T.daily;
+const { date, lang } = Astro.props as Props;
 const ko = lang === 'ko';
-const { newer, older } = neighbours(issue.date);
-const dateLabel = formatIssueDate(issue.date, lang);
-
-const title = `${edition.headline} · ${D.masthead}`;
-const description = edition.deck;
-
-const articleSchema = {
-  '@type': 'NewsArticle',
-  headline: edition.headline,
-  description: edition.deck,
-  datePublished: issue.publishedAt,
-  dateModified: issue.publishedAt,
-  inLanguage: ko ? 'ko-KR' : 'en',
-  isPartOf: { '@type': 'Periodical', name: D.masthead, url: new URL(dailyHref(lang), site.url).href },
-  author: {
-    '@type': 'Person',
-    name: ko ? `${site.professor.ko} 교수` : `Prof. ${site.professor.en}`,
-    affiliation: { '@type': 'CollegeOrUniversity', name: site.university.en },
-    url: new URL(localePath(lang), site.url).href,
-  },
-  publisher: { '@type': 'Organization', name: 'UNXLab', url: site.url },
-  mainEntityOfPage: new URL(`/${lang}/daily/${issue.date}/`, site.url).href,
-};
+const target = `/${lang}/weekly/${date}/`;
+const canonical = new URL(target, site.url).href;
 ---
 
-<BaseLayout lang={lang} title={title} description={description} extraSchemas={[articleSchema]}>
-  <section class="section section--tight">
-    <div class="container">
-      <nav class="issue-crumbs" aria-label="breadcrumb">
-        <a href={localePath(lang)}>{T.nav.home}</a>
-        <span aria-hidden="true">/</span>
-        <a href={dailyHref(lang)}>{D.title}</a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">{dateLabel}</span>
-      </nav>
-
-      <DailyEdition issue={issue} lang={lang} />
-
-      <nav class="issue-nav" aria-label={D.allIssues}>
-        <a class="issue-nav__all" href={dailyHref(lang)}>← {D.allIssues}</a>
-        <div class="issue-nav__pair">
-          {
-            older && (
-              <a class="issue-nav__link" href={dailyHref(lang, older.date)}>
-                <span>{D.older}</span>
-                <strong>{formatIssueDate(older.date, lang)} · {older[lang].headline}</strong>
-              </a>
-            )
-          }
-          {
-            newer && (
-              <a class="issue-nav__link issue-nav__link--end" href={dailyHref(lang, newer.date)}>
-                <span>{D.newer}</span>
-                <strong>{formatIssueDate(newer.date, lang)} · {newer[lang].headline}</strong>
-              </a>
-            )
-          }
-        </div>
-      </nav>
-    </div>
-  </section>
-
-  <GsbRecruitBanner lang={lang} />
-</BaseLayout>
-
-<style>
-  .issue-crumbs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    align-items: center;
-    font-size: 0.8rem;
-    color: var(--muted);
-    margin-bottom: 1.1rem;
-  }
-
-  .issue-crumbs a {
-    color: var(--muted);
-    text-decoration: none;
-  }
-
-  .issue-crumbs a:hover {
-    color: var(--teal);
-    text-decoration: underline;
-  }
-
-  .issue-crumbs [aria-current='page'] {
-    color: var(--ink-2);
-    font-weight: 650;
-  }
-
-  .issue-nav {
-    max-width: 62rem;
-    margin: 1.6rem auto 0;
-    display: grid;
-    gap: 0.9rem;
-  }
-
-  .issue-nav__all {
-    font-size: 0.85rem;
-    font-weight: 650;
-    text-decoration: none;
-    color: var(--teal);
-  }
-
-  .issue-nav__pair {
-    display: grid;
-    gap: 0.6rem;
-  }
-
-  @media (min-width: 720px) {
-    .issue-nav__pair {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  .issue-nav__link {
-    display: grid;
-    gap: 0.2rem;
-    padding: 0.8rem 0.95rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    text-decoration: none;
-    background: var(--surface);
-  }
-
-  .issue-nav__link--end {
-    text-align: right;
-  }
-
-  .issue-nav__link span {
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .issue-nav__link strong {
-    font-size: 0.86rem;
-    font-weight: 650;
-    color: var(--ink);
-    line-height: 1.45;
-  }
-</style>
+<!doctype html>
+<html lang={ko ? 'ko-KR' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <title>{ko ? '주간 웹신문으로 이동합니다' : 'Moved to the weekly paper'}</title>
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="noindex, follow" />
+  </head>
+  <body>
+    <p>
+      {ko ? '이 호는 주간 웹신문으로 옮겨졌습니다.' : 'This issue has moved to the weekly paper.'}
+      <a href={target}>{ko ? '이 호 읽기' : 'Read this issue'}</a>
+    </p>
+  </body>
+</html>

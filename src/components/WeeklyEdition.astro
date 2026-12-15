@@ -1,20 +1,20 @@
 ---
-import type { DailyEdition, DailyIssue } from '../data/daily';
+import type { WeeklyEdition as WeeklyEditionType, WeeklyIssue } from '../data/weekly';
 import type { Lang } from '../data/site';
 import { t } from '../i18n/ui';
-import { formatIssueDate } from '../data/daily';
+import { formatIssueDate } from '../data/weekly';
 
 interface Props {
-  issue: DailyIssue;
+  issue: WeeklyIssue;
   lang: Lang;
   /** 목록 페이지에서 최신호 미리보기로 쓸 때 요약·숫자까지만 보여줍니다. */
   preview?: boolean;
 }
 
 const { issue, lang, preview = false } = Astro.props;
-const edition: DailyEdition = issue[lang];
+const edition: WeeklyEditionType = issue[lang];
 const T = t(lang);
-const D = T.daily;
+const D = T.weekly;
 const ko = lang === 'ko';
 const dateLabel = formatIssueDate(issue.date, lang);
 ---
@@ -129,7 +129,7 @@ const dateLabel = formatIssueDate(issue.date, lang);
         ))}
 
         <section class="insight" aria-labelledby={`insight-${issue.date}`}>
-          <p class="insight__label">{ko ? '오늘의 한 줄' : 'One line today'}</p>
+          <p class="insight__label">{ko ? '이번 주의 한 줄' : 'One line this week'}</p>
           <p class="insight__line">{edition.insight.line}</p>
           {edition.insight.body.map((paragraph) => <p>{paragraph}</p>)}
           <ul class="insight__links">

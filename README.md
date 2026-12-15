@@ -39,12 +39,14 @@ unxlab-org/
 ├── scripts/make-og-image.py  # 공유 이미지를 다시 만들 때만 사용
 └── src/
     ├── data/site.ts          # 이름·소속·연락처·외부 링크 (한 곳에서 관리)
+    ├── data/weekly/          # 주간 웹신문 호 데이터(YYYY-MM-DD.ts) · types.ts · index.ts
     ├── i18n/ui.ts            # 화면에 나오는 모든 문구 (ko/en)
     ├── styles/global.css     # 디자인 시스템 (색·타이포·레이아웃)
     ├── layouts/BaseLayout.astro
     ├── components/
     │   ├── SiteHeader.astro / SiteFooter.astro
     │   ├── EcosystemMap.astro   # .org ↔ .kr 관계도
+    │   ├── WeeklyEdition.astro   # 주간 웹신문 지면
     │   └── PageHead.astro
     ├── lib/content.ts        # 콘텐츠 조회·경로 생성 도우미
     ├── content.config.ts     # 컬렉션 스키마(검증 규칙)
@@ -58,6 +60,8 @@ unxlab-org/
             ├── index.astro
             ├── academics/index.astro · [slug].astro
             ├── teaching/index.astro · [course].astro · [course]/[week].astro
+            ├── weekly/index.astro · [date].astro   # 주간 웹신문 (매주 수요일)
+            ├── daily/index.astro · [date].astro    # 옛 데일리 주소 → /weekly/ 로 넘김
             ├── research.astro · blog.astro · lab.astro
 ```
 
@@ -155,6 +159,16 @@ assessment:
 - 소속·연락처·외부 링크: `src/data/site.ts`
 - 화면 문구(버튼·안내문): `src/i18n/ui.ts` (ko/en 두 벌)
 - 색·여백·타이포: `src/styles/global.css` 상단 `:root` 변수
+
+### 3-5. 주간 웹신문 새 호 내기 (매주 수요일)
+
+1. `src/data/weekly/2026-12-23.ts` 처럼 발행일(수요일) 이름으로 파일을 만듭니다. `2026-12-16.ts`를 복사해 내용만 바꾸는 것이 가장 빠릅니다.
+2. 고정 4부 구조를 지킵니다. ① AI·AX & 개인지식관리(+ 지원사업·R&D 레이더) ② 지역창업 & 『AI 창업 퍼실리테이터』 ③ 논문 그래픽뷰 — C 단위로 읽기 ④ 이번 주의 인사이트·수업/사업 연결점.
+3. `npm run build`로 확인하고 커밋·푸시하면 Cloudflare Pages가 자동 배포합니다.
+
+목록·아카이브·이전/다음 호·옛 `/daily/` 리다이렉트는 자동으로 따라옵니다. 더 자세한 규칙은 `src/data/weekly/README.md`에 있습니다.
+
+> **발행 원칙 — 2부의 근거는 두 곳뿐입니다.** 상혁 님이 직접 쓰고 네이버 블로그에 공개한 글 원문, 그리고 이명관 박사와 함께 쓴 『AI 창업 퍼실리테이터』(커뮤니케이션북스, 2026)와 그 근거 논문입니다. 고객 컨설팅·멘토링 사례는 비밀유지 대상이므로 고객사명·과업·계약·장부 수치를 싣지 않습니다.
 
 ---
 

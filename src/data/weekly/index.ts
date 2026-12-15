@@ -1,25 +1,26 @@
-import type { DailyIssue, Lang } from './types';
+import type { WeeklyIssue, Lang } from './types';
 
 /**
- * 발행된 호 목록 — `src/data/daily/YYYY-MM-DD.ts` 파일을 자동으로 모읍니다.
+ * 발행된 호 목록 — `src/data/weekly/YYYY-MM-DD.ts` 파일을 자동으로 모읍니다.
  * 새 호를 낼 때는 파일 하나만 추가하면 목록·최신호·아카이브가 함께 갱신됩니다.
+ * 발행일은 수요일입니다.
  */
-const modules = import.meta.glob<{ default: DailyIssue }>('./20*.ts', { eager: true });
+const modules = import.meta.glob<{ default: WeeklyIssue }>('./20*.ts', { eager: true });
 
-export type { DailyIssue, DailyEdition, DailySection, DailyCase, DailyFigure, DailyFact } from './types';
+export type { WeeklyIssue, WeeklyEdition, WeeklySection, WeeklyCase, WeeklyFigure, WeeklyFact } from './types';
 
-export const issues: DailyIssue[] = Object.values(modules)
+export const issues: WeeklyIssue[] = Object.values(modules)
   .map((mod) => mod.default)
-  .filter((issue): issue is DailyIssue => Boolean(issue?.date))
+  .filter((issue): issue is WeeklyIssue => Boolean(issue?.date))
   .sort((a, b) => b.date.localeCompare(a.date));
 
-export const latestIssue: DailyIssue | undefined = issues[0];
+export const latestIssue: WeeklyIssue | undefined = issues[0];
 
-export const issueByDate = (date: string): DailyIssue | undefined =>
+export const issueByDate = (date: string): WeeklyIssue | undefined =>
   issues.find((issue) => issue.date === date);
 
 /** 목록에서 바로 앞(더 최근)·뒤(더 오래된) 호 */
-export function neighbours(date: string): { newer?: DailyIssue; older?: DailyIssue } {
+export function neighbours(date: string): { newer?: WeeklyIssue; older?: WeeklyIssue } {
   const index = issues.findIndex((issue) => issue.date === date);
   if (index === -1) return {};
   return { newer: issues[index - 1], older: issues[index + 1] };
@@ -47,5 +48,5 @@ export function formatIssueDate(date: string, lang: Lang): string {
 /** '2026-12-16' → '12.16' (아카이브 목록용) */
 export const shortDate = (date: string) => date.slice(5).replace('-', '.');
 
-export const dailyHref = (lang: Lang, date?: string) =>
-  date ? `/${lang}/daily/${date}/` : `/${lang}/daily/`;
+export const weeklyHref = (lang: Lang, date?: string) =>
+  date ? `/${lang}/weekly/${date}/` : `/${lang}/weekly/`;

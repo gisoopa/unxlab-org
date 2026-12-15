@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import WeeklyEdition from '../../../components/WeeklyEdition.astro';
+import GsbRecruitBanner from '../../../components/GsbRecruitBanner.astro';
+import { issues, formatIssueDate, neighbours, weeklyHref } from '../../../data/weekly';
+import type { WeeklyIssue } from '../../../data/weekly';
+import { site, type Lang } from '../../../data/site';
+import { t, localePath } from '../../../i18n/ui';
+
+export function getStaticPaths() {
+  return issues.flatMap((issue) =>
+    (['ko', 'en'] as const).map((lang) => ({
+      params: { lang, date: issue.date },
+      props: { issue, lang },
+    })),
+  );
+}
+
+interface Props {
+  issue: WeeklyIssue;
+  lang: Lang;
+}
+
+const { issue, lang } = Astro.props;
+const edition = issue[lang];
+const T = t(lang);
+const W = T.weekly;
+const ko = lang === 'ko';
+const { newer, older } = neighbours(issue.date);
+const dateLabel = formatIssueDate(issue.date, lang);
+
+const title = `${edition.headline} · ${W.masthead}`;
+const description = edition.deck;
+
+const articleSchema = {
+  '@type': 'NewsArticle',
+  headline: edition.headline,
+  description: edition.deck,
+  datePublished: issue.publishedAt,
+  dateModified: issue.publishedAt,
+  inLanguage: ko ? 'ko-KR' : 'en',
+  isPartOf: { '@type': 'Periodical', name: W.masthead, url: new URL(weeklyHref(lang), site.url).href },
+  author: {
+    '@type': 'Person',
+    name: ko ? `${site.professor.ko} 교수` : `Prof. ${site.professor.en}`,
+    affiliation: { '@type': 'CollegeOrUniversity', name: site.university.en },
+    url: new URL(localePath(lang), site.url).href,
+  },
+  publisher: { '@type': 'Organization', name: 'UNXLab', url: site.url },
+  mainEntityOfPage: new URL(weeklyHref(lang, issue.date), site.url).href,
+};
+---
+
+<BaseLayout lang={lang} title={title} description={description} extraSchemas={[articleSchema]}>
+  <section class="section section--tight">
+    <div class="container">
+      <nav class="issue-crumbs" aria-label="breadcrumb">
+        <a href={localePath(lang)}>{T.nav.home}</a>
+        <span aria-hidden="true">/</span>
+        <a href={weeklyHref(lang)}>{W.title}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{dateLabel}</span>
+      </nav>
+
+      <WeeklyEdition issue={issue} lang={lang} />
+
+      <nav class="issue-nav" aria-label={W.allIssues}>
+        <a class="issue-nav__all" href={weeklyHref(lang)}>← {W.allIssues}</a>
+        <div class="issue-nav__pair">
+          {
+            older && (
+              <a class="issue-nav__link" href={weeklyHref(lang, older.date)}>
+                <span>{W.older}</span>
+                <strong>{formatIssueDate(older.date, lang)} · {older[lang].headline}</strong>
+              </a>
+            )
+          }
+          {
+            newer && (
+              <a class="issue-nav__link issue-nav__link--end" href={weeklyHref(lang, newer.date)}>
+                <span>{W.newer}</span>
+                <strong>{formatIssueDate(newer.date, lang)} · {newer[lang].headline}</strong>
+              </a>
+            )
+          }
+        </div>
+      </nav>
+    </div>
+  </section>
+
+  <GsbRecruitBanner lang={lang} />
+</BaseLayout>
+
+<style>
+  .issue-crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 1.1rem;
+  }
+
+  .issue-crumbs a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .issue-crumbs a:hover {
+    color: var(--teal);
+    text-decoration: underline;
+  }
+
+  .issue-crumbs [aria-current='page'] {
+    color: var(--ink-2);
+    font-weight: 650;
+  }
+
+  .issue-nav {
+    max-width: 62rem;
+    margin: 1.6rem auto 0;
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .issue-nav__all {
+    font-size: 0.85rem;
+    font-weight: 650;
+    text-decoration: none;
+    color: var(--teal);
+  }
+
+  .issue-nav__pair {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  @media (min-width: 720px) {
+    .issue-nav__pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .issue-nav__link {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.8rem 0.95rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    background: var(--surface);
+  }
+
+  .issue-nav__link--end {
+    text-align: right;
+  }
+
+  .issue-nav__link span {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .issue-nav__link strong {
+    font-size: 0.86rem;
+    font-weight: 650;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+</style>
