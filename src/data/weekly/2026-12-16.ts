@@ -498,7 +498,7 @@ export const issue20261216: WeeklyIssue = {
         '확인된 사실에는 출처와 연도를 붙였습니다. 해석은 “해석·관점”으로 표시하고, 누가 해석했는지(현장에서 나온 진술인지, 이 신문의 판단인지)를 문장 안에서 구분했습니다.',
         '2부의 근거는 두 곳입니다. 상혁 님이 직접 쓰고 네이버 블로그에 공개한 글 원문, 그리고 이명관 박사와 함께 쓴 『AI 창업 퍼실리테이터』(커뮤니케이션북스, 2026) 원고와 그 근거 논문입니다. 인터뷰에서 대표가 한 진술은 장부 확인을 뜻하지 않으므로, 진술과 확인된 기록을 문장에서 구분했습니다.',
         '고객 컨설팅·멘토링 사례는 비밀유지 대상이므로 고객사명·과업·계약·장부 수치를 싣지 않았습니다. 확인되지 않은 수치와 출처는 쓰지 않았고, 비율·합계 가운데 계산으로 얻은 값은 “계산값”이라고 표시했습니다.',
-        '이 신문은 2026-12-16부터 매주 수요일 한 호씩 발행합니다. 지난 호는 주소가 `/weekly/`로 바뀌었고, 옛 `/daily/` 주소는 자동으로 넘어갑니다.',
+        '이 신문은 2026-12-16부터 매주 수요일 한 호씩 발행합니다. 지난 호는 주소가 /weekly/로 바뀌었고, 옛 /daily/ 주소는 자동으로 넘어갑니다.',
       ],
     },
 
@@ -1070,7 +1070,7 @@ export const issue20261216: WeeklyIssue = {
         'Confirmed facts carry a source and a year. Interpretation is marked as such, and the text distinguishes what was said in the field from this paper’s own judgement.',
         'Part 2 rests on two sources: the text of posts Prof. Park wrote and published on his Naver blog, and “The AI Startup Facilitator” (CommunicationBooks, 2026), written with Dr Lee Myeong-gwan, together with the research behind it. A statement made by a founder in an interview is not a confirmed ledger figure, so the text marks which is which.',
         'Client consulting and mentoring cases are confidential: no client names, scopes, contracts or ledger figures appear. Unverified figures and sources are not used; ratios and totals obtained by calculation are marked as calculations.',
-        'This paper has been published every Wednesday since 16 December 2026. Past issues moved to `/weekly/`, and old `/daily/` addresses redirect automatically.',
+        'This paper has been published every Wednesday since 16 December 2026. Past issues moved to /weekly/, and old /daily/ addresses redirect automatically.',
       ],
     },
 
