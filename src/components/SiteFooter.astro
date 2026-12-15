@@ -65,20 +65,6 @@ const universityLinks = [
           <li><a href={site.url}>unxlab.org · {lang === 'ko' ? '생태계 허브' : 'ecosystem hub'}</a></li>
           <li>
             <ComingSoonLabel
-              emoji={site.company.badge.emoji}
-              label={site.company.badge.label[lang]}
-              meta={`${site.company.name} · ${site.company.domains[0]} · ${site.company.badge.note[lang]} ${site.company.badge.tail}`}
-            />
-          </li>
-          <li>
-            <ComingSoonLabel
-              emoji={site.company.badgeAlias.emoji}
-              label={site.company.badgeAlias.label[lang]}
-              meta={`${site.company.domains[1]} · ${site.company.badgeAlias.note[lang]} ${site.company.badgeAlias.tail}`}
-            />
-          </li>
-          <li>
-            <ComingSoonLabel
               emoji={site.lab.badge.emoji}
               label={site.lab.badge.label[lang]}
               meta={`${site.lab.domain} · ${site.lab.badge.note[lang]} ${site.lab.badge.tail}`}

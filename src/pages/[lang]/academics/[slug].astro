@@ -37,13 +37,20 @@ const facts = [
   ...(data.contact ? [{ label: T.academics.contact, value: data.contact }] : []),
 ];
 
-const title = `${data.title} · ${lang === 'ko' ? 'UNXLab 박상혁 연구실' : 'UNXLab'}`;
+const title = isEntrepreneurship
+  ? gsb2027.title[lang]
+  : `${data.title} · ${lang === 'ko' ? 'UNXLab 박상혁 연구실' : 'UNXLab'}`;
+const description = isEntrepreneurship ? gsb2027.shareDescription[lang] : data.summary;
+const shareImage = isEntrepreneurship ? {
+  path: `/images/gsb-2027-share-${lang}.png`,
+  alt: `${gsb2027.title[lang]} · ${gsb2027.tag[lang]}`,
+} : undefined;
 ---
 
-<BaseLayout lang={lang} title={title} description={data.summary}>
+<BaseLayout lang={lang} title={title} description={description} shareImage={shareImage}>
   <PageHead
     title={data.title}
-    lede={data.summary}
+    lede={isEntrepreneurship ? gsb2027.programSummary[lang] : data.summary}
     eyebrow={data.titleEn}
     crumbs={[
       { label: lang === 'ko' ? '홈' : 'Home', href: localePath(lang) },

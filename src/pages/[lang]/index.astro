@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ComingSoonLabel from '../../components/ComingSoonLabel.astro';
 import EcosystemMap from '../../components/EcosystemMap.astro';
 import GsbRecruitBanner from '../../components/GsbRecruitBanner.astro';
 import { site, type Lang } from '../../data/site';
@@ -191,17 +190,9 @@ const quickCards = [
     href: localePath(lang, 'lab'),
     soon: T.common.preparing,
   },
-  {
-    kicker: lang === 'ko' ? '법인' : 'Company',
-    title: site.company.name,
-    text:
-      lang === 'ko'
-        ? '영리 기술창업·AX 사업화는 별도 법인에서 수행합니다.'
-        : 'For-profit venturing and AX commercialisation run through the separate company.',
-    soon: T.common.comingSoon,
-    meta: `${site.company.badge.emoji} ${site.company.badge.label[lang]} · ${site.company.domains[0]} ${site.company.badge.note[lang]} ${site.company.badge.tail}`,
-  },
 ];
+
+const admissionsHref = `/${lang}/academics/entrepreneurship/#gsb-2027`;
 
 const profileFacts =
   lang === 'ko'
@@ -233,7 +224,7 @@ const profileFacts =
             {home.ctaTeaching} →
           </a>
           <a class="btn btn--ghost" href={localePath(lang, 'academics')}>{home.ctaAcademics}</a>
-          <a class="btn btn--ghost" href="#ecosystem">{home.ctaEcosystem}</a>
+          <a class="btn btn--ghost" href={admissionsHref} data-admission-metric="detail">{lang === 'ko' ? '창업대학원 입학안내' : 'Entrepreneurship admissions'}</a>
         </div>
       </div>
 
@@ -283,7 +274,7 @@ const profileFacts =
             </div>
             <div class="now-card__actions">
               <a class="btn btn--primary" href={lessonHref(lang, course.id, latest.id)}>
-                {lang === 'ko' ? '이번 주 강의안 열기' : "Open this week's plan"}
+                {lang === 'ko' ? '공개 강의안 열기' : 'Open public lesson plan'}
               </a>
               <a class="btn btn--ghost" href={`${courseHref(lang, course.id)}#lms`}>
                 {lang === 'ko' ? 'LMS 제출 안내' : 'LMS submission'}
@@ -428,12 +419,7 @@ const profileFacts =
               </p>
               <p>
                 연구 성과가 지역의 사업과 일자리로 이어지는 경로에도 관심이 많습니다. 다만 영리 활동은 이 사이트가
-                아니라 별도 법인 <strong>{site.company.name}</strong>에서 다룹니다.{' '}
-                <ComingSoonLabel
-                  emoji={site.company.badge.emoji}
-                  label={site.company.badge.label[lang]}
-                  meta={`${site.company.domains[0]} · ${site.company.badge.note[lang]} ${site.company.badge.tail}`}
-                />
+                아니라 별도 법인 <strong>{site.company.name}</strong>에서 다룹니다.
               </p>
               <p>
                 연구의 두 축은 창업과 정보기술입니다. 로컬창업 생태계가 어떻게 연결되어 있는지, 그 안에서 대학과
@@ -460,12 +446,7 @@ const profileFacts =
               <p>
                 He is also interested in the path from research output to regional business and jobs. Commercial work,
                 however, is handled not here but by the separate company{' '}
-                <strong>{site.company.nameEn}</strong>{' '}
-                <ComingSoonLabel
-                  emoji={site.company.badge.emoji}
-                  label={site.company.badge.label[lang]}
-                  meta={`${site.company.domains[0]} · ${site.company.badge.note[lang]} ${site.company.badge.tail}`}
-                />
+                <strong>{site.company.nameEn}</strong>.
               </p>
               <p>
                 His research runs on two axes: entrepreneurship and information technology. For two decades he has

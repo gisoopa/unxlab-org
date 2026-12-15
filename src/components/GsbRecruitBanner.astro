@@ -34,9 +34,10 @@ const href = `/${lang}/academics/entrepreneurship/#${gsb2027.anchor}`;
         </dl>
 
         <div class="recruit__actions">
-          <a class="btn btn--primary" href={href}>{gsb2027.actions.detail[lang]} →</a>
+          <a class="btn btn--primary" data-admission-metric="detail" href={href}>{gsb2027.actions.detail[lang]} →</a>
           <a
             class="btn btn--ghost"
+            data-admission-metric="notice"
             href={gsb2027.officialNoticeUrl}
             rel="noopener"
             target="_blank"
