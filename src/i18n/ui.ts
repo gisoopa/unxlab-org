@@ -133,7 +133,7 @@ const ui = {
       openScholar: 'Google Scholar에서 전체 보기',
       networkTitle: '지역 연구 네트워크',
       networkBody:
-        '지역혁신·로컬창업 생태계 연구는 경상국립대학교 아름다운마을연구소와 함께 합니다. 공동 연구원으로 참여하며, 신협 거버넌스 연구·네팔 창업교육·문화진주 연구를 같이 했습니다.',
+        '지역혁신·로컬창업 생태계 연구는 경상국립대학교 아름다운마을연구소와 함께 합니다. 공동 연구원으로 참여하며, 신협 거버넌스 연구·네팔 창업교육을 같이 했습니다.',
       openNetwork: '연구소 홈페이지',
       testbedTitle: '진행 중인 일',
     },
@@ -306,7 +306,7 @@ const ui = {
       openScholar: 'Open the full list on Google Scholar',
       networkTitle: 'Regional research network',
       networkBody:
-        'Regional innovation and local startup ecosystem research is done with the Beautiful Village Institute at Gyeongsang National University, where Prof. Park is a co-researcher — credit-union governance, entrepreneurship education in Nepal, and the Culture Jinju study.',
+        'Regional innovation and local startup ecosystem research is done with the Beautiful Village Institute at Gyeongsang National University, where Prof. Park is a co-researcher — credit-union governance and entrepreneurship education in Nepal.',
       openNetwork: 'Institute website',
       testbedTitle: 'Work in progress',
     },

@@ -3,8 +3,8 @@ import type { DailyIssue } from './types';
 /**
  * 창간호 · 2026-12-16
  *
- * 근거: 산업통상부·중소벤처기업부 공고, 언론 보도, 그리고 드롭박스
- * `gisoopa vault/Human Vault/10_Projects`의 상혁 님 프로젝트 문서.
+ * 근거: 산업통상부·중소벤처기업부 공고, 언론 보도, 그리고 상혁 님이 직접
+ * 쓰고 공개한 블로그 글(blog.naver.com/gisoopa).
  * 확인되지 않은 수치는 넣지 않았고, 계산으로 얻은 값은 '계산값'으로 표시했습니다.
  */
 export const issue20261216: DailyIssue = {
@@ -16,12 +16,12 @@ export const issue20261216: DailyIssue = {
     label: '창간호',
     headline: '성과는 42개 공장에서 나왔고, 확산은 4.2%에서 멈춰 있다',
     deck:
-      '제조 AI의 성과는 숫자로 확인됐습니다. 문제는 그 숫자가 옆 공장으로 건너가는 속도입니다. 오늘 호는 성과의 근거, 지역 현장 세 곳의 기록, 그리고 지금 열려 있는 두 개의 문을 한자리에 놓고 읽습니다.',
+      '제조 AI의 성과는 숫자로 확인됐습니다. 문제는 그 숫자가 옆 공장으로 건너가는 속도입니다. 오늘 호는 성과의 근거, 상혁 님이 직접 쓴 지역 글 네 편, 그리고 지금 열려 있는 두 개의 문을 한자리에 놓고 읽습니다.',
 
     summary: [
       '산업통상부가 점검한 AI팩토리 42개 사업장은 생산성 평균 30.1% 향상, 불량률 평균 15.5% 감소를 기록했다(2026-08-04).',
       '같은 산업의 중소 제조기업 AI 활용률은 4.2%다. 대기업은 49.2%였다(대한상공회의소 504개사 조사, 2025-11).',
-      '진주 「문화진주」 플랫폼에서는 상위 3개 브랜드가 온라인 매출의 60.3%를 만들고, 나머지 14개 업체는 7.8%에 머물렀다(2026 컨설팅보고서).',
+      '진주 아름다운동행은 로컬 프로그램 70여 개를 만들고 누적 약 1만 3천 명을 모았다. 코로나로 해외여행이 멈춘 2020년 2월 매출은 1만 원이었다(박상혁 블로그 인터뷰, 2026-07-11).',
       '2027 스마트공장 「제조AI특화」는 500개사 규모로, 접수는 2026-12-07부터 2027-01-06 17시까지다(중기부 공고 제2026-637호).',
     ],
 
@@ -37,9 +37,9 @@ export const issue20261216: DailyIssue = {
         note: '대한상공회의소 504개사 조사(2025-11) · 대기업 49.2%',
       },
       {
-        value: '60.3%',
-        label: '문화진주 온라인 매출에서 상위 3개 브랜드가 만든 비중',
-        note: '「문화진주 플랫폼 성장전략」 3장, 2026 · 상위 10곳은 92.2%',
+        value: '70여 개',
+        label: '진주 아름다운동행이 만든 로컬 프로그램',
+        note: '박상혁 블로그 「로컬 창업은 꿰는 일이다」(2026-07-11) · 대표 진술, 누적 향유 약 1만 3천 명',
       },
       {
         value: '2,696억원',
@@ -189,150 +189,164 @@ export const issue20261216: DailyIssue = {
       {
         no: '2부',
         title: '지역창업 & 로컬혁신',
-        strap: '드롭박스에 남은 2026년 현장 기록에서 — 확인된 사실과 해석을 나눠서',
+        strap: '상혁 님이 직접 쓰고 공개한 글 네 편에서 — 현장의 말과 해석을 나눠서',
         lead:
-          '이번 2부는 상혁 님이 2026년에 직접 수행하거나 멘토한 기록에서 가져왔습니다. 근거는 드롭박스 `gisoopa vault`의 프로젝트 문서입니다. 회의에서 들은 진술과 장부로 확인된 수치를 구분했고, 확인되지 않은 것은 확인되지 않았다고 적었습니다.',
+          '이번 2부는 상혁 님이 2025~2026년에 직접 쓰고 네이버 블로그(blog.naver.com/gisoopa)에 공개한 글 네 편에서 가져왔습니다. 글마다 다룬 현장과 시점이 다르고, 인터뷰에서 나온 진술은 진술이라고 밝혔습니다.',
         body: [
-          '세 건은 업종이 다르지만 같은 질문을 남깁니다. “지역”이라는 이름이 사업의 값이 되려면 무엇이 있어야 하는가. 답은 매번 같은 자리에서 나왔습니다. 거래 기록, 원료 구매, 반복 주문, 그리고 그 기록을 읽는 사람입니다.',
+          '네 편은 층이 다릅니다. 한 편은 정책이 쓰는 언어를 의심하고, 한 편은 진주에서 실제로 사업을 하는 사람의 말을 기록했고, 한 편은 소멸을 묻는 질문 자체를 바꾸고, 마지막 한 편은 개인과 지역이 설 자리를 다시 그립니다.',
+          '네 편을 겹쳐 놓으면 같은 문장이 남습니다. 지역은 이름이나 이미지가 아니라 관계와 거래의 흔적이고, 그 흔적을 남기는 일은 결국 사람이 합니다.',
         ],
         cases: [
           {
-            kicker: '진주 · 플랫폼 컨설팅',
-            title: '문화진주 — 상위 3개 브랜드가 60.3%, 나머지 14곳이 7.8%',
+            kicker: '지역 정책 · 비판',
+            title: '힙한 거리 처방전이 독이 되는 이유 — 상징자본과 경제·사회자본',
             meta:
-              '진주문화관광재단·㈜유니드 재용역, ㈜언엑스랩 수행 · 2026 · 오늘(12-16) 성과공유회 50분 발표',
+              '상혁 님 블로그 「힙하다는 말이 어떻게 지역을 죽이는가」(2025-09-25) · blog.naver.com/gisoopa/224021045756',
             facts: [
               {
                 text:
-                  '과업은 진주문화관광재단의 지역문화상품 플랫폼 「문화진주」 성장전략 컨설팅이고, 계약 상대는 운영사 ㈜유니드와의 재용역 구조다. 제안금액은 1,500만원이며 부가세 포함 여부는 협의 사항으로 남아 있다.',
-                source: '프로젝트 폴더 00_README(2026-11-07 갱신)',
+                  '글은 ‘로컬 핫플’ 조성이 지역소멸의 처방처럼 유행하는 현상을 부르디외의 개념으로 설명한다. 미디어와 정책이 주입한 “힙하다”는 상징자본이고, 지역에 실제로 필요한 것은 임대료 안정과 꾸준한 매출 같은 경제자본, 주민과 상인이 서로 돕는 사회자본이라고 적었다.',
+                source: '「힙하다는 말이 어떻게 지역을 죽이는가」(2025-09-25)',
               },
               {
                 text:
-                  '산출물은 12월 4일 전자파일, 12월 중순 공개용 인쇄보고서, 비공개 기업별 진단서, 성과공유회 2시간 교육이다.',
-                source: '같은 문서',
+                  '상징자본만 부풀고 경제·사회자본이 고갈되면 ‘힙함’이 상징폭력으로 돌변해, 실패한 창업자와 밀려난 주민이 스스로를 탓하게 만들고 그 뒤의 구조적 문제는 아무도 말하지 않게 된다고 진단했다.',
+                source: '같은 글',
               },
               {
                 text:
-                  '재단 제공 업체·상품 목록은 34개 업체·107행, 스마트스토어 화면 정리 자료는 12개 업체·53개 상품이다. 두 자료는 기준일과 채널이 달라 그대로 비교하지 않았다.',
-                source: '같은 문서의 원자료 표',
+                  '카페거리의 몰락을 네 단계로 정리했다. ① 낭만 — 저렴한 임대료를 찾아 젊은 창업가가 연다 ② 유입 — SNS와 미디어로 핫플이 되며 외부 방문객과 자본이 몰린다 ③ 폭등 — 건물주가 바뀌고 임대료가 올라 원조 크리에이터가 떠난다 ④ 소멸 — 프랜차이즈나 공실이 남고 원주민도 생활비 상승에 밀려난다.',
+                source: '같은 글',
               },
               {
                 text:
-                  '세 갈래 조사에서 36개 이슈를 뽑아 과제 26개로 정리했다. 온라인 매출은 상위 3개 브랜드가 60.3%, 상위 10곳이 92.2%, 나머지 14곳이 7.8%였다.',
-                source: '컨설팅보고서 3장',
-              },
-              {
-                text:
-                  '업체 30곳 가운데 17곳은 상품을 한두 개만 올렸다. 매거진 게시물 한 건은 조회 228,045회에 링크 클릭이 6회였고, 콘텐츠 캠페인 9건은 모두 비용 기록이 없었다.',
-                source: '보고서 2·3장',
-              },
-              {
-                text:
-                  '10월 온라인 매출의 53.5%가 11번가에서 나왔고, 7월 21~25일 「문화진주」 검색 클릭 489회는 여덟 달 전체의 21.6%였다. 그때 늘어난 방문 가운데 광고 유입은 0.9%였다.',
-                source: '보고서 3장',
+                  '도시재생과 로컬 크리에이터 지원 사업의 자금이 단기 성과를 포장하고 ‘힙한’ 이미지를 만드는 데 쓰이면, 그 선의가 부동산 투기꾼에게 보내는 투자 신호가 될 수 있다고 지적했다.',
+                source: '같은 글',
               },
             ],
             views: [
-              '플랫폼의 다음 역할은 상품을 올리고 광고를 집행하는 일이 아니라, 상인이 스스로 브랜드를 운영하도록 돕고 성과를 돌려주는 일이다.',
-              '“모두 인플루언서가 되자”는 말은 현장에서 “일이 또 늘어난다”로 들린다. 팔로워가 아니라, 내 상품을 내 목소리로 설명하고 그 글에서 바로 살 수 있게 하는 사람이 되자는 말이어야 한다.',
-              '도시브랜드가 먼저라는 주장에는 반대 근거가 있다. 주민 인지도 64%를 얻고도 온라인몰 7개월 매출이 첫해 목표의 약 17%에 그친 사례, 공예 도시의 전통공예 생산액이 102억엔에서 73억엔으로 줄어든 사례가 보고서 1장에 함께 적혀 있다. 이름만으로는 팔리지 않았다.',
-              '진주에는 문화도시(200억원), 원도심 도시재생(약 670억원), 백년시장·로컬테마상권(70억원)이 같은 시기에 움직인다. 합계 약 940억원은 서로 다른 사업의 계산값이고 플랫폼 예산이 아니다. 새 예산을 달라기보다 이미 움직이는 사업을 한 이름으로 묶자는 제안이 설득력이 크다.',
+              '이 비판은 지역을 팔 이미지로 보는 순간 무엇이 사라지는지 정확히 짚는다. 조명만으로는 무대를 지킬 수 없다.',
+              '대안도 같은 글에 있다. 안정된 임대료와 지역 안에서 도는 자본, 주민과 상인의 연대, 그리고 지역 대학·기업 같은 앵커 기관의 실제 구매력이다.',
+              '그래서 2부의 나머지 세 편은 그 구조가 현장에서 어떻게 세워지는지를 보여주는 순서가 된다.',
             ],
-            line: '“도시가 이름을 만들고, 상인이 이야기를 만들고, 플랫폼이 둘을 판매로 잇는다.”',
+            line: '“지역은 이미지를 팔아 생존하지 않는다. 지역을 살리는 힘은 눈에 보이는 상징이 아니라, 보이지 않는 구조에 있다.”',
           },
           {
-            kicker: '하동 · 전통주',
-            title: '다른파도 — 매장 70%, 온라인 4천만 원, 그리고 “하동”이라는 이름',
-            meta: '2026 경남자원연계형 로컬창업지원사업 멘토링 · 화상면담 분석(2026-11-24)',
+            kicker: '진주 · 로컬 창업 현장',
+            title: '로컬 창업은 꿰는 일이다 — 여행사 대표 양정숙이 만든 70여 개의 프로그램',
+            meta:
+              '상혁 님 블로그 「로컬 창업은 꿰는 일이다 — 진주 아름다운동행 양정숙」(2026-07-11) · 2026-06-25 진주시지식산업센터 인터뷰(면담: 박상혁)',
             facts: [
               {
                 text:
-                  '대표는 작년 자체 술 매출을 약 2억 원으로 설명했고, 사업계획서에는 2025년 261백만 원·2026년 목표 500백만 원이 적혀 있다. 집계 범위가 같다는 확인 전에는 성장률을 계산하지 않았다.',
-                source: '다른파도 화상멘토링 분석 1절',
+                  '㈜아름다운동행 양정숙 대표는 아버지에게 물려받은 아웃바운드 여행업을 25년째 해오고 있고, 코로나로 해외여행이 멈춘 2020년 2월 부가세 신고 매출은 1만 원이었다고 말했다.',
+                source: '인터뷰 기록, 「로컬 창업은 꿰는 일이다」(2026-07-11)',
               },
               {
                 text:
-                  '온라인은 이미 약 4천만 원 매출, 12월까지 7천만 원 목표다. 채널은 매장 약 70%, 마트 약 15%, 나머지 온라인이며 화개장터 비중이 높다.',
-                source: '같은 문서',
+                  '같은 해 관광두레에 선정되며 로컬 관광을 시작했고, 로컬 프로그램을 70여 개 만들었으며 향유 인원은 누적 약 1만 3천 명이라고 밝혔다. 진주성 호롱불 밤마실, 무장애 여행 브랜드 ‘특별한 애인’, 로컬 관광 브랜드 ‘폴링인 진주’, 미식 여행 ‘면식범’, 진주 사투리 세계 선수권 대회 등이 그 목록에 있다.',
+                source: '같은 인터뷰 · 대표 진술',
               },
               {
                 text:
-                  '제품 가격대는 19,000~45,000원이고 정규직은 매장 포함 4명이다. 쌀·배는 하동산, 다른 풍미 원료는 인근 지역도 쓴다.',
-                source: '같은 문서',
+                  '매출이 바닥이던 2020년, 문체부의 국내여행 할인 지원이 열리자 무장애 여행 1박 2일 프로그램으로 단체여행이 허용된 3주 동안 매출 1억 5천만 원을 올렸다고 말했다.',
+                source: '같은 인터뷰 · 대표 진술',
               },
               {
                 text:
-                  '대표가 요청한 것은 지역 이름을 쓰는 브랜드의 역할, 산학협력·인턴십, 기술 활용이었다. 「하동주조」 같은 상위 브랜드는 검토 단계이며 확정되거나 상표가 확보된 것은 아니다.',
-                source: '같은 문서 2·6절',
+                  '협업은 평소 지역 사람들의 이력을 살펴두었다가 프로그램이 생기면 제안하는 방식이라고 설명했다. 50년이 넘은 극단과는 콘텐츠는 극단이, 모객·음향·이동·관광객 운영은 회사가 맡아 진주성을 걷는 야간 도보 공연 ‘스테이지 온 진주’를 만들었다.',
+                source: '같은 인터뷰',
+              },
+              {
+                text:
+                  '아직 꿰지 않은 구슬로 진양호 까꼬실(수자원 보호구역)과 구도심 옥봉을 꼽았고, 미식 여행 ‘면식범’은 로컬 30선에 올랐으며 장옷을 표현한 진주 실크 소품은 인천공항 입점을 목표로 상품 등록을 마쳤다고 밝혔다.',
+                source: '같은 인터뷰 · 대표 진술',
+              },
+              {
+                text:
+                  '목표는 업계 1등이 아니라 3등이라고 말했다. 서울·부산에서 경쟁하지 않고, 5년 뒤에는 직원이 한 달씩 쉬어 갈 해외 거점을 두는 꿈을 이야기했다.',
+                source: '같은 인터뷰',
               },
             ],
             views: [
-              '지역 이름을 쓰는 일은 선언이 아니라 거래 기록이다. 원료 구매금액, 협력 농가에 지급한 금액, 지역 인력의 일과 학습 기회로 설명되어야 한다.',
-              '이름을 바꾸는 것으로 사업 문제가 해결된다고 가정하면 안 된다. 새 이름의 인지 비용과 기존 고객의 혼란을 같은 화면·라벨 수준에서 비교한 뒤에 정할 일이다.',
-              '다음 과제는 매장에서 맛본 고객의 재구매를 겨울 온라인으로 옮기는 것이다. 매장 경험 고객과 처음 접하는 고객을 나눠야 광고가 무엇을 하고 있는지 보인다.',
-              '세트는 매출이 커도 포장·작업비 때문에 남는 금액이 단품과 비슷하다. 판단 기준은 매출이 아니라 주문당 공헌이익이어야 한다.',
+              '이 인터뷰에서 남는 것은 매출 곡선이 아니라 문장이다. “로컬은 하드웨어가 아니라 소프트웨어”, “사람이 로컬이다”.',
+              '무장애를 기본값으로 두는 설계는 비용이 아니라 시장을 넓히는 결정이었다. 3주 1억 5천만 원은 그 결정이 위기의 회사를 일으켜 세운 기록으로 읽힌다.',
+              '혼자 하면 2억짜리 용역이 최대지만 셋이 모이면 20억·30억짜리 일도 지역이 해낼 수 있다는 계산은, 연대를 감성 구호가 아니라 수주 구조의 문제로 놓는다.',
+              '“1등이 아니라 3등”은 성장 서사의 반대편에 서는 선언이다. 지역에서 기업을 한다는 것의 다른 정의가 여기에 있다.',
             ],
-            line: '“매장에서 경험한 고객이 온라인으로 돌아오는 흐름이 보입니다. 겨울에 이 흐름을 얼마나 키울 수 있는지 먼저 확인합시다.”',
+            line: '“로컬은 하드웨어가 아니라 소프트웨어다. 사람이 로컬이다.”',
           },
           {
-            kicker: '진주·산청 · 한방 발효',
-            title: '하니마루 — MOU 농가는 있지만, 실제 조달은 도매다',
-            meta: '같은 지원사업 멘토링 · 화상면담 분석(2026-11-24)',
+            kicker: '질문 다시 세우기',
+            title: '소멸은 정말 나쁜 일인가 — 막는 대신 ‘소멸 이후’를 묻는다',
+            meta:
+              '상혁 님 블로그 「소멸은 정말 나쁜 일인가? — 북새통 이야기」(2025-07-13) · blog.naver.com/gisoopa/223931720469',
             facts: [
               {
                 text:
-                  '현재 매출은 세트당 20만~30만 원의 환 제품에서 나오고, 약 8만 원대 신제품은 출시를 준비 중이다. 미국 한의원 2곳과 지인·소개 구매자 약 100명이 판매 기반이다.',
-                source: '하니마루 화상멘토링 분석 1절',
+                  '글은 모든 지역이 ‘지금 이대로’ 유지되어야 한다는 전제를 의심한다. 역사적으로 기능을 다한 지역은 흥망을 거듭했고 새로운 중심이 끊임없이 형성됐다는 것이다.',
+                source: '「소멸은 정말 나쁜 일인가?」(2025-07-13)',
               },
               {
                 text:
-                  '크리스마스 예정분을 포함해 연간 약 7,700만 원이라고 설명했으나, 현재 실현 매출은 통신 끊김으로 확인되지 않았다. 2026년 목표는 사업계획서 기준 1억 원이다(3억 원은 2027년 목표).',
-                source: '같은 문서',
+                  '맥락을 읽지 못한 창업지원제도·청년유입사업·공간 재생이 지역마다 반복되면, 지역의 실질적 필요는 뒤로 밀리고 형식과 성과 중심의 사업이 주민을 피로하게 해 공동체 내부의 신뢰를 약화시킨다고 진단했다.',
+                source: '같은 글',
               },
               {
                 text:
-                  '인건비 포함 순이익 약 45%, 올해 재구매율 약 68%라고 답했다. 산식과 대상 고객은 검증 전이다.',
-                source: '같은 문서',
-              },
-              {
-                text:
-                  '흡수율 15~25%는 개별 연구자료를 조합한 내부 추정이며 제품 시험성적서는 없다고 확인했다. 지리산·경남 MOU 농가는 있으나 실제 조달은 도매 대량 구매 중심이다.',
-                source: '같은 문서',
+                  '그 질문에서 세 층이 생겼다. 매달 한 권의 책을 함께 읽는 북새통, 쌓은 사유로 지역 문제를 실험하는 북새통플러스, 중심 밖의 사람과 장소를 찾아 기록하는 변방의 북새통이다.',
+                source: '같은 글',
               },
             ],
             views: [
-              'MOU는 계약재배·수매 실적이 아니다. 지역 연계는 실제 구매 자료로만 증명된다.',
-              '효능 수치는 주장·현재 근거·필요한 시험·가능한 표현을 한 표로 만든 뒤에 말해야 한다. 확인되지 않은 효능과 “부작용 제로” 같은 단정은 판매 문구로 확정할 수 없다.',
-              'OEM 비교는 같은 발주 조건에서 해야 한다. 원료 제공 범위, 최소 발주량, 수율, 포장, 검사, 납기를 맞춘 견적이 아니면 “지역 업체가 비싸다”는 진술만으로 원가 문제를 판단할 수 없다.',
-              '기존 환과 신제품은 두 개의 사업 단위다. 기존 제품의 가격·수익률·재구매율을 신제품에 그대로 옮길 근거는 없다.',
+              '생각하고·실험하고·기록하는 느린 순환은 행정과 전문가가 설계한 해법이 아니라, 지역 내부에서 발생하는 대화와 합의를 전제로 한다.',
+              '“소멸을 막자”를 “소멸 이후를 어떻게 살아갈 것인가”로 바꾸면, 성과를 재는 자리도 인구 수에서 사람의 관계로 옮겨간다.',
+              '이 관점은 3부의 결론과 만난다. 지원사업이 있다는 걸 모르는 사람에게 공고문을 더 잘 쓰는 일은 답이 아니다.',
             ],
-            line: '“기존 환 판매에서 확인된 강점을 신제품에도 옮길 수 있는지 먼저 살펴보겠습니다.”',
+            line: '“소멸을 막자는 말 대신, 이제는 이렇게 묻고 싶다. 소멸 이후를 어떻게 살아갈 것인가.”',
           },
           {
-            kicker: '연구 · 창업생태계',
-            title: '집계는 “어디서”만 답한다 — 3쌍의 이탈 사례를 현장으로',
-            meta: '소멸위험·청년유출 지역 로컬창업 이탈사례 질적연구(가제) · 2026-10-22 착수',
+            kicker: '구조 · 세 가지 대안',
+            title: '거대한 균열의 시대, 해답은 로컬에 있다 — 개인·경계·연대',
+            meta:
+              '상혁 님 블로그 「거대한 균열의 시대, 해답은 로컬에 있다」(2025-09-21) · blog.naver.com/gisoopa/224016556100',
             facts: [
               {
                 text:
-                  '선행 연구에서 229개 시군구를 소멸위험과 청년 순이동으로 유형화하고, 같은 유형 안에서 순창업률이 대조 지역보다 높은 3쌍(가평–연천, 음성–제천, 강화–의성)을 골랐다.',
-                source: '프로젝트 문서(2026-10-22)',
+                  '글은 미국의 공장 유치와 인력 부족, 비자 정책의 움직임, 중국의 공급망 재편을 배경으로, 인구 절벽·자본 유출·생산성 저하를 겪는 한국이 과거의 대기업 성장 공식에만 의존할 수 없다고 진단하고 세 가지 대안을 제시한다.',
+                source: '「거대한 균열의 시대, 해답은 로컬에 있다」(2025-09-21)',
               },
               {
                 text:
-                  '출발점은 그 연구의 한계다. “집계 순증과 개인 정착 사례가 어떤 관계인지는 이번 문헌으로 답할 수 없다.”',
-                source: '같은 문서, 문헌검토 종합표 인용',
+                  '첫째는 심플라이프와 솔로프리너다. 솔로프리너를 “조직에 기대기보다 자신의 전문성과 디지털 리터러시로 지역 문제를 풀어내는 작은 창업가”로 정의하고, 이들이 많아질수록 지역 생태계의 체력이 강해진다고 썼다.',
+                source: '같은 글',
+              },
+              {
+                text:
+                  '둘째는 글로벌 로컬이다. 경남의 로컬 창업 모델을 동남아·중동 신흥국 창업 생태계와 연결하는 일, 연구실이 네팔 창업생태계 구축을 이어온 일을 예로 들었다.',
+                source: '같은 글',
+              },
+              {
+                text:
+                  '셋째는 연대다. AI·바이오·전력 인프라 같은 혁신 기술을 로컬 창업가·소상공인·농어민이 활용하고, 반대로 지역이 기술이 뿌리내릴 토양과 데이터를 제공하는 선순환을 말한다.',
+                source: '같은 글',
+              },
+              {
+                text:
+                  '글 말미에 붙은 사후 검토 메모(2026-10-09)는 잠재성장률 수치, H-1B 수수료의 적용 범위, 부채와 국방비의 비교, 중국 제조업 지위에 관한 표현을 원문과 다른 기준으로 정정했다. 이 신문은 정정된 기준을 따랐다.',
+                source: '같은 글 말미 검토 메모',
               },
             ],
             views: [
-              '창업률 표는 어디서 차이가 나는지까지만 말한다. 어떻게 유지되는지는 로컬 창업자·커뮤니티·외부 연결을 현장에서 들어야 알 수 있다.',
-              '이 연구는 오늘 2부의 세 사례와 같은 질문을 공유한다. 지역에서 사업이 버티는 조건은 자금이 아니라 관계와 기록일 수 있다.',
+              '세 대안의 공통 전제는 해답이 중앙에서 내려오지 않는다는 것이다. 개인과 지역이 먼저 서고, 그 위에 연결이 얹힌다.',
+              '1부의 확산 논의와 겹친다. 중소 제조기업의 AI 활용률 4.2%를 움직이는 것도 결국 그 공장의 사람과 지역의 짝이다.',
+              '거시 진단은 그 글의 것이고, 이 신문은 그 진단을 수치로 다시 확인하지 않은 채 사실로 옮기지 않았다. 해석은 해석으로 남긴다.',
             ],
+            line: '“해답은 멀리 있지 않다. 우리 안과, 우리 곁에 있다.”',
           },
         ],
         closing:
-          '세 사례의 공통점은 하나입니다. “지역”은 브랜드가 아니라 거래의 흔적입니다. 원료 구매, 반복 주문, 협력 업체에 남은 돈, 그리고 그 기록을 읽는 사람 — 이 네 가지가 없으면 이름은 마케팅 문구로 남습니다.',
+          '네 편의 공통점은 하나입니다. “지역”은 브랜드나 이미지가 아니라 관계와 거래의 흔적이고, 그 흔적을 남기는 일은 결국 사람입니다. 임대료와 매출, 반복 주문, 협력 업체에 남은 돈, 그리고 그 기록을 읽는 사람 — 이 네 가지가 없으면 이름은 마케팅 문구로 남습니다.',
       },
 
       {
@@ -384,20 +398,20 @@ export const issue20261216: DailyIssue = {
         lead:
           '성과는 상위 몇 곳에서 먼저 나고, 확산은 기록과 연결에서 막힙니다. 지역의 일은 그 막힌 자리를 함께 여는 일입니다.',
         body: [
-          '오늘 세 재료는 서로 다른 층을 말합니다. 1부는 기술이 어디까지 갔는지, 2부는 지역에서 그 기술과 자본이 어떻게 만나는지, 3부는 그 만남에 어떤 문이 열려 있는지를 보여줍니다.',
-          '겹치는 지점은 “측정”입니다. 불량률·검사시간·주문당 공헌이익·원료 구매액·반복 주문 — 숫자로 남는 것만 다음 판단의 근거가 됩니다. 숫자가 없는 주장은 다음 회의에서 다시 처음부터 시작됩니다.',
+          '오늘 세 재료는 서로 다른 층을 말합니다. 1부는 기술이 어디까지 갔는지, 2부는 지역에서 사업이 버티는 조건이 무엇인지, 3부는 새 사업에 어떤 문이 열려 있는지를 보여줍니다.',
+          '겹치는 지점은 “측정”입니다. 불량률·검사시간·매출과 참여 인원·재구매율·임대료 — 숫자로 남는 것만 다음 판단의 근거가 됩니다. 숫자가 없는 주장은 다음 회의에서 다시 처음부터 시작됩니다.',
           '그래서 이 신문의 편집 원칙도 같습니다. 확인된 사실에는 출처와 연도를 붙이고, 해석은 해석이라고 밝힙니다. 확인되지 않은 것은 확인되지 않았다고 씁니다.',
         ],
         closing:
-          '다음 호에서는 오늘 18시 30분 성과공유회에서 나온 질문과, 2027 스마트공장 접수에서 실제로 걸리는 지점을 이어서 다룹니다.',
+          '다음 호에서는 2027 스마트공장 접수에서 실제로 걸리는 지점과, 이번 호에 담지 못한 지역 기록을 이어서 다룹니다.',
       },
     ],
 
     insight: {
       line: '지역의 경쟁력은 브랜드가 아니라 기록이다.',
       body: [
-        '수업은 그 기록을 만드는 훈련입니다. 2026년 2학기 창업컨설팅연구는 원문·해석·산출물을 나누는 3계층 구조로 11회차를 마쳤습니다. 2027학기에는 같은 구조에 지역 현장 사례(문화진주·다른파도·하니마루)를 E노트로 붙여, 학생이 자기 연구문제로 가져가게 할 계획입니다.',
-        '사업은 그 기록을 쓰는 일입니다. 언엑스랩은 문화진주 후속 과업과 제조 AX 실증에서 같은 원칙을 씁니다. 먼저 집계 기준을 맞추고, 그다음 도구를 붙입니다.',
+        '수업은 그 기록을 만드는 훈련입니다. 2026년 2학기 창업컨설팅연구는 원문·해석·산출물을 나누는 3계층 구조로 11회차를 마쳤습니다. 2027학기에는 같은 구조에 지역 현장 기록(변방의 북새통 인터뷰와 로컬 탐방기)을 E노트로 붙여, 학생이 자기 연구문제로 가져가게 할 계획입니다.',
+        '사업은 그 기록을 쓰는 일입니다. 언엑스랩은 제조 AX 실증에서 같은 원칙을 씁니다. 먼저 집계 기준을 맞추고, 그다음 도구를 붙입니다.',
       ],
       links: [
         {
@@ -421,8 +435,8 @@ export const issue20261216: DailyIssue = {
     note: {
       title: '편집자 노트 — 이 신문이 사실과 해석을 나누는 방식',
       body: [
-        '확인된 사실에는 출처와 연도를 붙였습니다. 해석은 “해석·관점”으로 표시하고, 누가 해석했는지(상혁 님의 컨설팅·멘토링 기록인지, 이 신문의 판단인지)를 문장 안에서 구분했습니다.',
-        '드롭박스 `gisoopa vault`의 프로젝트 문서에서 가져온 수치는 그 문서가 밝힌 기준을 함께 적었습니다. 회의에서 들은 진술은 장부 확인을 뜻하지 않습니다.',
+        '확인된 사실에는 출처와 연도를 붙였습니다. 해석은 “해석·관점”으로 표시하고, 누가 해석했는지(현장에서 나온 진술인지, 이 신문의 판단인지)를 문장 안에서 구분했습니다.',
+        '2부의 근거는 상혁 님이 직접 쓰고 네이버 블로그에 공개한 글 원문입니다. 인터뷰에서 대표가 한 진술은 장부 확인을 뜻하지 않으므로, 진술과 확인된 기록을 문장에서 구분했습니다.',
         '확인되지 않은 수치와 출처는 쓰지 않았습니다. 비율·합계 가운데 계산으로 얻은 값은 “계산값”이라고 표시했습니다.',
         '보도와 공고는 발표일 기준입니다. 지원사업 일정·조건은 원문 공고와 주관기관 안내로 다시 확인해야 합니다.',
       ],
@@ -476,11 +490,24 @@ export const issue20261216: DailyIssue = {
         ],
       },
       {
-        group: '자체 기록 (드롭박스 gisoopa vault/Human Vault/10_Projects)',
+        group: '블로그 원문 (blog.naver.com/gisoopa)',
         items: [
-          { label: '「문화진주 플랫폼 성장전략」 컨설팅보고서·발표기획(2026-12-16), 00_README(2026-11-07)' },
-          { label: '2026 경남자원연계형 로컬창업지원사업 — 다른파도·하니마루 화상멘토링 분석(2026-11-24)' },
-          { label: '소멸위험지역 로컬창업 이탈사례 질적연구 프로젝트 문서(2026-10-22)' },
+          {
+            label: '「힙하다는 말이 어떻게 지역을 죽이는가」(2025-09-25)',
+            href: 'https://blog.naver.com/gisoopa/224021045756',
+          },
+          {
+            label: '「로컬 창업은 꿰는 일이다 — 진주 아름다운동행 양정숙」(2026-07-11)',
+            href: 'https://blog.naver.com/gisoopa/224342988713',
+          },
+          {
+            label: '「소멸은 정말 나쁜 일인가? — 북새통 이야기」(2025-07-13)',
+            href: 'https://blog.naver.com/gisoopa/223931720469',
+          },
+          {
+            label: '「거대한 균열의 시대, 해답은 로컬에 있다」(2025-09-21)',
+            href: 'https://blog.naver.com/gisoopa/224016556100',
+          },
         ],
       },
       {
@@ -496,12 +523,12 @@ export const issue20261216: DailyIssue = {
     label: 'Launch issue',
     headline: 'Results came from 42 factories. Diffusion stops at 4.2%.',
     deck:
-      'Manufacturing AI now has measured results. What it does not have is a way over the factory wall. This issue reads the evidence, three regional field records, and the two funding windows that are open right now.',
+      'Manufacturing AI now has measured results. What it does not have is a way over the factory wall. This issue reads the evidence, four regional posts Prof. Park wrote himself, and the two funding windows that are open right now.',
 
     summary: [
       'The 42 AI-factory sites audited by Korea’s Ministry of Trade, Industry and Energy averaged 30.1% higher productivity and 15.5% lower defect rates (4 August 2026).',
       'AI adoption among small and mid-sized manufacturers is 4.2%, against 49.2% at large firms (Korea Chamber of Commerce and Industry survey of 504 manufacturers, Nov 2025).',
-      'On Jinju’s Culture Jinju platform, three brands produced 60.3% of online sales while the remaining 14 sellers shared 7.8% (2026 consulting report).',
+      'Jinju’s Beautiful Companion has built some 70 local programmes drawing about 13,000 participants; its February 2020 revenue was KRW 10,000 (Park Sang-hyeok’s blog interview, 11 Jul 2026).',
       'The 2027 “Manufacturing AI” smart-factory track covers 500 companies; applications run 7 Dec 2026 – 6 Jan 2027, 17:00 KST (MSS Notice 2026-637).',
     ],
 
@@ -517,9 +544,9 @@ export const issue20261216: DailyIssue = {
         note: 'KCCI survey of 504 manufacturers (Nov 2025) · large firms 49.2%',
       },
       {
-        value: '60.3%',
-        label: 'Share of Culture Jinju online sales taken by the top 3 brands',
-        note: 'Culture Jinju growth strategy, ch. 3, 2026 · top 10 = 92.2%',
+        value: '70-odd',
+        label: 'Local programmes built by Jinju’s Beautiful Companion',
+        note: 'Prof. Park’s blog interview, 11 Jul 2026 · founder’s account; about 13,000 participants',
       },
       {
         value: 'KRW 269.6bn',
@@ -669,150 +696,164 @@ export const issue20261216: DailyIssue = {
       {
         no: 'Part 2',
         title: 'Local startups & regional innovation',
-        strap: 'From 2026 field records in Dropbox — facts and interpretation kept apart',
+        strap: 'From four posts Prof. Park wrote and published — field voice and reading kept apart',
         lead:
-          'This part draws on projects Prof. Park ran or mentored in 2026, using the project documents in Dropbox `gisoopa vault`. Statements heard in meetings are distinguished from figures confirmed in records; what was not confirmed is marked as such.',
+          'This part draws on four posts Prof. Park wrote and published on his Naver blog (blog.naver.com/gisoopa) in 2025 and 2026. Each comes from a different field and a different moment, and statements made in interviews are marked as statements.',
         body: [
-          'Three different sectors, one question: what makes the name of a region worth something in a business? The answer came from the same place every time — purchase records, repeat orders, money paid to local partners, and someone who reads those records.',
+          'The four sit at different layers. One distrusts the language policy uses; one records a founder working in Jinju; one changes the question about shrinkage; the last redraws where a person and a region can stand.',
+          'Overlap them and one sentence remains: a region is not a name or an image but a trail of relationships and transactions, and people leave that trail.',
         ],
         cases: [
           {
-            kicker: 'Jinju · platform consulting',
-            title: 'Culture Jinju — three brands at 60.3%, fourteen sellers at 7.8%',
+            kicker: 'Regional policy · critique',
+            title: 'Why the “hip street” prescription poisons the patient — symbolic vs economic and social capital',
             meta:
-              'Jinju Culture & Tourism Foundation · subcontracted by Unid · delivered by UNXLab · 2026 · 50-minute presentation at today’s results-sharing event',
+              'Prof. Park’s blog, “How the word hip kills a region” (25 Sep 2025) · blog.naver.com/gisoopa/224021045756',
             facts: [
               {
                 text:
-                  'The task is a growth strategy for the foundation’s local-product platform Culture Jinju, subcontracted by operator Unid. The proposed fee is KRW 15 million, with VAT treatment still to be agreed.',
-                source: 'project README (updated 7 Nov 2026)',
+                  'The post explains the fashion for building “local hot spots” in Bourdieu’s terms: “hip” is symbolic capital injected by media and policy, while what a region actually needs is rent stability and steady sales (economic capital) and residents and shopkeepers helping each other (social capital).',
+                source: '“How the word hip kills a region” (25 Sep 2025)',
               },
               {
                 text:
-                  'Deliverables: electronic file on 4 December, a public print report in mid-December, confidential per-company diagnostics, and a two-hour training session at the results-sharing event.',
-                source: 'same document',
+                  'When symbolic capital inflates while economic and social capital run dry, “hip” turns into symbolic violence: failed founders and displaced residents blame themselves, and nobody names the structure behind it.',
+                source: 'same post',
               },
               {
                 text:
-                  'The foundation’s product list holds 34 companies and 107 rows; the store-screen compilation holds 12 companies and 53 products. They were not compared directly because their dates and channels differ.',
-                source: 'source-data table in the same document',
+                  'It sets out a four-stage decline of a café street: romance (cheap rent draws young founders), inflow (social media turns it into a hot spot), surge (owners change, rents rise, the originals leave), disappearance (franchises or empty units remain, and residents are pushed out by living costs).',
+                source: 'same post',
               },
               {
                 text:
-                  'Three research strands produced 36 issues, narrowed to 26 tasks. Online sales: the top 3 brands 60.3%, the top 10 92.2%, the remaining 14 sellers 7.8%.',
-                source: 'consulting report, ch. 3',
-              },
-              {
-                text:
-                  '17 of 30 sellers listed only one or two products. One magazine post drew 228,045 views and 6 link clicks; none of the nine content campaigns carried a cost record.',
-                source: 'report, ch. 2–3',
-              },
-              {
-                text:
-                  '53.5% of October online sales came through 11st. The 489 clicks on “Culture Jinju” searches on 21–25 July were 21.6% of the eight-month total, and advertising brought only 0.9% of the extra visits.',
-                source: 'report, ch. 3',
+                  'Urban regeneration and local-creator grants, the post argues, can spend their goodwill on packaging short-term results and a “hip” image, which becomes an investment signal for property speculators.',
+                source: 'same post',
               },
             ],
             views: [
-              'The platform’s next role is not listing products and buying ads, but helping sellers run their own brand and returning the results to them.',
-              '“Everyone should be an influencer” sounds like more work in the field. The point is not followers: it is being able to explain your own product in your own voice, with a way to buy in the same place.',
-              'City branding first has counter-evidence in the report: a district character known to 64% of residents whose online mall reached about 17% of its first-year target in seven months; a craft city whose traditional craft output fell from JPY 10.2bn to 7.3bn. A name alone did not sell.',
-              'Jinju is running a culture-city project (KRW 20bn), original-downtown regeneration (about KRW 67bn) and traditional-market/local-theme districts (KRW 7bn) at the same time. The KRW 94bn total is a calculation across separate projects, not a platform budget. Binding existing work under one name is more persuasive than asking for new money.',
+              'The critique names exactly what disappears when a region is treated as an image to sell. Lighting alone cannot hold a stage.',
+              'The alternative sits in the same post: stable rents, capital circulating inside the region, solidarity between residents and shopkeepers, and the real purchasing power of anchor institutions such as a regional university or a large employer.',
+              'The other three posts in this part show how that structure is built in the field.',
             ],
-            line: '“The city makes the name, the seller makes the story, and the platform joins both to a sale.”',
+            line: '“A region does not survive by selling an image; what keeps it alive is the structure you cannot see.”',
           },
           {
-            kicker: 'Hadong · traditional liquor',
-            title: 'Different Wave — 70% of sales in stores, KRW 40m online, and the name “Hadong”',
-            meta: 'Mentoring under the 2026 Gyeongnam resource-linked local startup programme · video session analysis, 24 Nov 2026',
+            kicker: 'Jinju · local startup in the field',
+            title: 'Local startup is stringing beads — 70-odd programmes from one Jinju travel company',
+            meta:
+              'Prof. Park’s blog, “Local startup is stringing beads — Jinju, Beautiful Companion, Yang Jeong-suk” (11 Jul 2026) · interview at the Jinju Knowledge Industry Centre, 25 Jun 2026 (interviewer: Park Sang-hyeok)',
             facts: [
               {
                 text:
-                  'The founder described last year’s own-liquor sales as about KRW 200m; the business plan states KRW 261m for 2025 and a 2026 target of KRW 500m. No growth rate was calculated until the two figures are confirmed to cover the same scope.',
-                source: 'mentoring analysis, §1',
+                  'Yang Jeong-suk, CEO of Beautiful Companion Co., has run the outbound travel business she inherited from her father for 25 years. In February 2020, with overseas travel stopped, her VAT return showed revenue of KRW 10,000, she said.',
+                source: 'interview record, “Local startup is stringing beads” (11 Jul 2026)',
               },
               {
                 text:
-                  'Online already accounts for about KRW 40m, with a target of KRW 70m by December. Channels: stores about 70%, supermarkets about 15%, the rest online, with Hwagae market a large share.',
-                source: 'same document',
+                  'That year the company was selected for the Gwangdure local-tourism programme and began local tours. It has built some 70 local programmes with about 13,000 participants in total, she said — among them the Jinjuseong lantern night walk, the accessible-travel brand “Special Lover”, the local tourism brand “Falling in Jinju”, the food tour “Myeonsikbeom” and a Jinju dialect championship.',
+                source: 'same interview · founder’s account',
               },
               {
                 text:
-                  'Prices run KRW 19,000–45,000; there are four full-time staff including the store. Rice and pears come from Hadong; other flavour ingredients also from nearby areas.',
-                source: 'same document',
+                  'In 2020, when the culture ministry opened a domestic-travel discount, an accessible two-day trip brought KRW 150 million during the three weeks group travel was allowed, she said.',
+                source: 'same interview · founder’s account',
               },
               {
                 text:
-                  'The founder asked about the role of a region-named brand, industry-academic projects and internships, and technology. An umbrella brand such as “Hadong Brewery” is under review, not decided, and no trademark is secured.',
-                source: 'same document, §2 and §6',
+                  'Collaboration works by watching local people’s histories and proposing something when a programme fits, she explained. With a theatre company running more than 50 years, the company took booking, sound, transport and visitor operations while the theatre kept the content, producing the night walking performance “Stage on Jinju”.',
+                source: 'same interview',
+              },
+              {
+                text:
+                  'As beads not yet strung she named Kkakkosil in Jinyang Lake, a water-source protection zone, and the old downtown neighbourhood of Okbong. The food tour “Myeonsikbeom” made a local top-30 list, and a Jinju silk piece expressing the jangot had completed product registration toward a shop at Incheon Airport, she said.',
+                source: 'same interview · founder’s account',
+              },
+              {
+                text:
+                  'Her goal is third place in the industry, not first: no competing in Seoul or Busan, and in five years a base abroad where staff can each rest for a month.',
+                source: 'same interview',
               },
             ],
             views: [
-              'Using a region’s name is a transaction record, not a declaration: ingredient purchases, payments to partner farms, local jobs and learning opportunities.',
-              'Renaming is not a fix for a business problem. Compare the cost of awareness and the confusion to existing customers at the level of the same label before deciding.',
-              'The next task is moving store-tasting customers into winter online repeat purchase. Splitting store-experienced and first-time customers is what makes advertising measurable.',
-              'A set can raise revenue while leaving about the same contribution as a single bottle after packing and labour. Judge on contribution per order, not revenue.',
+              'What stays from the interview is not the revenue curve but the sentences: “local is not hardware but software”, “people are the local”.',
+              'Making accessibility the default was a decision to widen the market, not a cost. Three weeks and KRW 150 million read as that decision lifting a company off the floor.',
+              'The calculation that one firm can win a KRW 200 million contract at most while three together can take on KRW 2–3 billion treats solidarity as a question of contract structure, not sentiment.',
+              '“Third, not first” is a declaration against the growth story, and it offers a different definition of running a company in a region.',
             ],
-            line: '“Customers who tasted it in the store are coming back online. Let us first see how much that flow can grow this winter.”',
+            line: '“Local is not hardware but software. People are the local.”',
           },
           {
-            kicker: 'Jinju · Sancheong · herbal fermentation',
-            title: 'Hanimaru — the MOU farms exist, the actual sourcing is wholesale',
-            meta: 'Same programme · video session analysis, 24 Nov 2026',
+            kicker: 'Re-framing the question',
+            title: 'Is shrinkage really bad? Asking “what comes after” instead of stopping it',
+            meta:
+              'Prof. Park’s blog, “Is shrinkage really bad? — the Buksaetong story” (13 Jul 2025) · blog.naver.com/gisoopa/223931720469',
             facts: [
               {
                 text:
-                  'Current revenue comes from herbal pill sets at KRW 200,000–300,000; a new product around KRW 80,000 is in preparation. The base is two US oriental-medicine clinics and about 100 acquaintances and referrals.',
-                source: 'mentoring analysis, §1',
+                  'The post questions the premise that every region must be kept exactly as it is, noting that historically places that had served their function rose and fell while new centres kept forming.',
+                source: '“Is shrinkage really bad?” (13 Jul 2025)',
               },
               {
                 text:
-                  'The founder described about KRW 77m for the year including Christmas orders, but realised revenue could not be confirmed because the call dropped. The 2026 target in the plan is KRW 100m (KRW 300m is the 2027 target).',
-                source: 'same document',
+                  'When startup grants, youth-inflow schemes and space regeneration repeat everywhere without reading the context, the region’s real needs are pushed aside, and format- and output-driven projects tire residents and weaken trust inside the community.',
+                source: 'same post',
               },
               {
                 text:
-                  'Net margin including labour was given as about 45% and this year’s repurchase rate as about 68%. Neither formula nor customer base has been verified.',
-                source: 'same document',
-              },
-              {
-                text:
-                  'The 15–25% absorption figure is an internal estimate combining separate studies; there is no product test certificate. Jirisan/Gyeongnam MOU farms exist, but actual sourcing is bulk wholesale.',
-                source: 'same document',
+                  'Three layers grew from that question: Buksaetong, reading one book a month together; Buksaetong Plus, testing regional problems with the thinking built up; and Frontier Buksaetong, visiting and recording people and places outside the centre.',
+                source: 'same post',
               },
             ],
             views: [
-              'An MOU is not a contract-cultivation record. Regional linkage is proven only by purchase documents.',
-              'Efficacy numbers need one table of claim, current evidence, required test and permitted wording. Unverified claims and “zero side effects” cannot be fixed as sales copy.',
-              'OEM quotes must share the same brief: who supplies material, minimum order, yield, packing, inspection, lead time. Otherwise “local suppliers are expensive” cannot diagnose the cost problem.',
-              'The existing pills and the new product are two business units. The old product’s price, margin and repurchase rate cannot simply be transferred.',
+              'Thinking, testing and recording form a slow loop that assumes conversation and agreement inside the region, not a solution designed by administration and experts.',
+              'Turning “stop shrinkage” into “how do we live after shrinkage” moves the measure of success from population counts to people’s relationships.',
+              'That meets Part 3’s conclusion: better-written notices do not reach people who do not know a programme exists.',
             ],
-            line: '“Let us first see whether the strengths proven in the existing product can carry over.”',
+            line: '“Instead of saying we must stop shrinkage, I want to ask: how do we live after it?”',
           },
           {
-            kicker: 'Research · startup ecosystems',
-            title: 'Aggregates answer only “where” — three pairs of departure cases go to the field',
-            meta: 'Qualitative study of local startups in shrinking, youth-outflow regions (working title) · started 22 Oct 2026',
+            kicker: 'Structure · three responses',
+            title: 'In an age of fracture, the answer is local — the individual, the border, the alliance',
+            meta:
+              'Prof. Park’s blog, “In an age of great fracture, the answer is local” (21 Sep 2025) · blog.naver.com/gisoopa/224016556100',
             facts: [
               {
                 text:
-                  'The preceding study classified 229 municipalities by shrinkage risk and net youth migration, then selected three pairs (Gapyeong–Yeoncheon, Eumseong–Jecheon, Ganghwa–Uiseong) where net startup rates were higher than their matched counterparts.',
-                source: 'project document (22 Oct 2026)',
+                  'Against US factory recruitment short of workers, visa policy moves and China’s supply-chain reshuffle, the post argues that Korea — facing a population cliff, capital outflow and weak productivity — cannot rely on the old large-firm growth formula, and offers three responses.',
+                source: '“In an age of great fracture, the answer is local” (21 Sep 2025)',
               },
               {
                 text:
-                  'It starts from that study’s limit: “what relation aggregate net increase has to individual settlement cannot be answered with this literature.”',
-                source: 'same document, citing the literature review table',
+                  'The first is simple life and the solopreneur, defined as “a small founder who solves regional problems with their own expertise and digital literacy rather than depending on an organisation”; the more of them there are, the stronger the region’s ecosystem.',
+                source: 'same post',
+              },
+              {
+                text:
+                  'The second is global local: linking Gyeongnam’s local startup model to emerging ecosystems in Southeast Asia and the Middle East, and the lab’s continuing work building Nepal’s startup ecosystem.',
+                source: 'same post',
+              },
+              {
+                text:
+                  'The third is alliance: local founders, micro-businesses and farmers using AI, bio and power infrastructure, while the region supplies the ground and the data where that technology takes root.',
+                source: 'same post',
+              },
+              {
+                text:
+                  'A post-publication review note (9 Oct 2026) appended to the post corrects its wording on the potential growth rate, the scope of the H-1B fee, the debt-versus-defence comparison and China’s manufacturing position. This paper follows the corrected reading.',
+                source: 'review note appended to the same post',
               },
             ],
             views: [
-              'A startup-rate table says where the difference is. How it is sustained can only be heard in the field, from founders, communities and outside connections.',
-              'This is the same question as the three cases above: what lets a business hold on may be relationships and records rather than money.',
+              'All three assume the answer does not come down from the centre. The individual and the region stand first, and connection is laid on top.',
+              'It meets Part 1: what moves AI adoption beyond 4.2% at SMEs is, in the end, the people in that factory and the partner beside them.',
+              'The macro diagnosis is the post’s own; this paper does not restate it as verified fact, and keeps the reading a reading.',
             ],
+            line: '“The answer is not far away. It is in us and beside us.”',
           },
         ],
         closing:
-          'The common thread: a region is not a brand but a trail of transactions. Ingredient purchases, repeat orders, money left with local partners, and someone who reads the record — without these, the name stays marketing copy.',
+          'The common thread: a region is not a brand or an image but a trail of relationships and transactions, and people leave that trail. Stable rents and sales, repeat orders, money left with local partners, and someone who reads the record — without these, the name stays marketing copy.',
       },
 
       {
@@ -864,20 +905,20 @@ export const issue20261216: DailyIssue = {
         lead:
           'Results appear in a few places first; diffusion stops where records and connections stop. Regional work is opening that blocked place together.',
         body: [
-          'The three materials speak at different layers: how far the technology has come, how technology and capital actually meet in a region, and which doors are open to that meeting.',
-          'The overlap is measurement. Defect rate, inspection time, contribution per order, ingredient purchases, repeat orders — only what is recorded becomes the basis of the next decision. A claim without a number restarts from zero at the next meeting.',
+          'The three materials speak at different layers: how far the technology has come, what lets a business hold on in a region, and which doors are open to a new venture.',
+          'The overlap is measurement. Defect rate, inspection time, revenue and participants, repeat orders, rent — only what is recorded becomes the basis of the next decision. A claim without a number restarts from zero at the next meeting.',
           'So the editorial rule is the same: facts carry a source and a year, interpretation is labelled as interpretation, and what was not confirmed is written as unconfirmed.',
         ],
         closing:
-          'The next issue follows the questions from tonight’s results-sharing event and the points where the 2027 smart-factory application actually catches.',
+          'The next issue follows the points where the 2027 smart-factory application actually catches, and the regional records this issue could not carry.',
       },
     ],
 
     insight: {
       line: 'A region’s competitiveness is not its brand; it is its record.',
       body: [
-        'Teaching is the training that produces that record. The fall 2026 course finished 11 sessions on a three-layer structure of sources, sense and outputs. In 2027 the same structure will carry regional field cases as E-notes, so students can take them into their own research questions.',
-        'Business is where the record is used. UNXLab applies the same rule to the Culture Jinju follow-up and manufacturing AX pilots: fix the counting standard first, then attach the tools.',
+        'Teaching is the training that produces that record. The fall 2026 course finished 11 sessions on a three-layer structure of sources, sense and outputs. In 2027 the same structure will carry regional field records — Frontier Buksaetong interviews and local travel notes — as E-notes, so students can take them into their own research questions.',
+        'Business is where the record is used. UNXLab applies the same rule to its manufacturing AX pilots: fix the counting standard first, then attach the tools.',
       ],
       links: [
         {
@@ -901,8 +942,8 @@ export const issue20261216: DailyIssue = {
     note: {
       title: 'Editor’s note — how this paper separates fact from interpretation',
       body: [
-        'Confirmed facts carry a source and a year. Interpretation is marked as such, and the text distinguishes the professor’s consulting or mentoring record from this paper’s own judgement.',
-        'Figures taken from Dropbox `gisoopa vault` project documents keep the basis those documents state. A statement heard in a meeting is not a confirmed ledger figure.',
+        'Confirmed facts carry a source and a year. Interpretation is marked as such, and the text distinguishes what was said in the field from this paper’s own judgement.',
+        'The basis for Part 2 is the text of posts Prof. Park wrote and published on his Naver blog. A statement made by a founder in an interview is not a confirmed ledger figure, so the text marks which is which.',
         'Unverified figures and sources are not used. Ratios and totals obtained by calculation are marked as calculations.',
         'Press reports and notices are dated by publication. Deadlines and conditions must be re-checked against the original notice and the managing institution.',
       ],
@@ -956,11 +997,24 @@ export const issue20261216: DailyIssue = {
         ],
       },
       {
-        group: 'Internal records (Dropbox gisoopa vault/Human Vault/10_Projects)',
+        group: 'Blog originals (blog.naver.com/gisoopa)',
         items: [
-          { label: 'Culture Jinju platform growth strategy — consulting report and presentation plan (16 Dec 2026); README (7 Nov 2026)' },
-          { label: '2026 Gyeongnam resource-linked local startup programme — Different Wave and Hanimaru mentoring analyses (24 Nov 2026)' },
-          { label: 'Local startups in shrinking regions — qualitative research project document (22 Oct 2026)' },
+          {
+            label: '“How the word hip kills a region” (25 Sep 2025)',
+            href: 'https://blog.naver.com/gisoopa/224021045756',
+          },
+          {
+            label: '“Local startup is stringing beads — Jinju, Beautiful Companion, Yang Jeong-suk” (11 Jul 2026)',
+            href: 'https://blog.naver.com/gisoopa/224342988713',
+          },
+          {
+            label: '“Is shrinkage really bad? — the Buksaetong story” (13 Jul 2025)',
+            href: 'https://blog.naver.com/gisoopa/223931720469',
+          },
+          {
+            label: '“In an age of great fracture, the answer is local” (21 Sep 2025)',
+            href: 'https://blog.naver.com/gisoopa/224016556100',
+          },
         ],
       },
       {
