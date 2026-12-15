@@ -1,0 +1,55 @@
+# UNXLab — 박상혁 연구실 (Sang Hyeok Park Lab)
+
+> UNXLab(unxlab.org)은 경상국립대학교 산업경영학과 박상혁 교수(Sang Hyeok Park)의 연구·교육·철학과 지역혁신 활동을 한곳에 모은 학술 허브입니다. 학과·대학원 안내, 공개 강의안, 연구 목록, 2027학년도 창업대학원 석사과정 추가모집 일정을 담고 있으며, 모든 페이지를 한국어(/ko/)와 영어(/en/)로 제공합니다. UNXLab is the research, teaching and regional-innovation hub of Prof. Sang Hyeok Park at Gyeongsang National University, Korea; every page exists in Korean and English.
+
+이 문서는 2026-12-16 기준 사이트 내용을 정리한 것입니다. 인용할 때는 아래 URL을 그대로 쓰고, 일정·연락처는 원문 페이지와 대학 공식 공지를 함께 확인하세요.
+
+## 인물 (Who)
+
+- [박상혁 교수 · Sang Hyeok Park](https://unxlab.org/ko/): 경상국립대학교 산업경영학과 교수, 창업대학원 겸무. 연구 분야는 창업, 정보기술, 기업가정신, 로컬창업 생태계, 디자인 씽킹·액션러닝.
+- 소속 사무실: 경상국립대학교 가좌캠퍼스 202동 624호 (Room 624, Bldg. 202, Gajwa Campus) · 대표 연락: spark@gnu.ac.kr · 055-772-3664
+- [Google Scholar](https://scholar.google.com/citations?user=43mQTacAAAAJ&hl=ko): 2026년 12월 확인 기준 인용 924회(2021년 이후 341회), h-index 10(최근 7), i10-index 11(최근 6). 프로필 이름 표기는 `박상혁 (Park Sanghyeok)`, 영문 이름은 `Sang Hyeok Park`.
+- [네이버 블로그](https://blog.naver.com/gisoopa) · [유튜브](https://www.youtube.com/c/ParkSangHyeok) · [페이스북](https://www.facebook.com/gisoopa): 글 원문, 강의·모임 기록, 현장 기록.
+
+## 사이트 지도 (Site map)
+
+- [홈 · 한국어](https://unxlab.org/ko/) — 연구·교육·철학·지역혁신 개요, 이번 학기 공개 수업, 2027 창업대학원 모집 배너.
+- [Home · English](https://unxlab.org/en/)
+- [학과·대학원](https://unxlab.org/ko/academics/) — 박상혁 교수가 소속·겸무로 참여하는 경상국립대학교 학부·대학원.
+- [산업경영학과](https://unxlab.org/ko/academics/industry-management/) — 주 소속. 학부(학사), 일반대학원 석사·박사·석박사통합. 가좌캠퍼스 202동(미래혁신관) 601호 학과사무실.
+- [창업대학원](https://unxlab.org/ko/academics/entrepreneurship/) — 겸무. 특수대학원 석사과정, 창업학과·6차산업학과, 내동캠퍼스 5층. 2027학년도 추가모집 안내와 FAQ 포함.
+- [기술경영학과](https://unxlab.org/ko/academics/technology-management/) — 겸무. 석사·박사·석박사통합, 울림관 113호.
+- [수업](https://unxlab.org/ko/teaching/) — 2026학년도 2학기 대학원 과목 「창업컨설팅연구」 주차별 강의안.
+- [창업컨설팅연구 · 과목 소개](https://unxlab.org/ko/teaching/2026-fall-consulting-research/) — 옵시디언(Obsidian)·Claude Code 기반 개인지식관리체계(PKM) 수업. 금 7·8·9교시, 202-627, 11회차 종강.
+- [1주차](https://unxlab.org/ko/teaching/2026-fall-consulting-research/week-01/) · [2주차](https://unxlab.org/ko/teaching/2026-fall-consulting-research/week-02/) · [3주차](https://unxlab.org/ko/teaching/2026-fall-consulting-research/week-03/) — 공개된 강의안(연구목표 설정 → 옵시디언 볼트 → CLAUDE.md·INDEX).
+- [연구·프로젝트](https://unxlab.org/ko/research/) — 지역혁신·공공정책, 기업 AX와 실증(PoC), 국제개발협력(ODA), 데이터로 보는 창업 생태계. 대표 논문과 Scholar 지표.
+- [블로그](https://unxlab.org/ko/blog/) — 「창업 교육의 종말? 이제는 AX 엔지니어를 기른다 — DINO Engineering」(2026-10-25).
+- [English site map](https://unxlab.org/en/academics/) · [English teaching](https://unxlab.org/en/teaching/) · [English research](https://unxlab.org/en/research/)
+- [전체 URL 목록](https://unxlab.org/sitemap-index.xml) · [상세 요약(llms-full.txt)](https://unxlab.org/llms-full.txt)
+
+## 2027학년도 창업대학원 추가모집 (Key dates)
+
+- 대상: 경상국립대학교 창업대학원 창업학과 석사과정 신입생 추가모집 (특수대학원). 박상혁 교수가 겸무로 참여하는 대학원입니다.
+- 원서접수: 2027. 1. 4.(월) 09:00 ~ 1. 8.(금) 16:00, 인터넷 접수만 (대학 입학 시스템 https://ais.gnu.ac.kr/nxui/launch.html?screenid=screen_simple&pgm=ege_0208_u01)
+- 서류제출: 2027. 1. 4.(월) 09:00 ~ 1. 8.(금) 18:00
+- 서류심사: 2027. 1. 19.(화) · 면접심사 없음
+- 제출 서류: 입학원서, 개인정보동의서, 수험표, 졸업증명서 1부, 성적증명서 1부
+- 문의: 창업학과 사무실 055-772-3600 (내동캠퍼스 5층 513호) · 대학원 행정실 055-772-3914 (칠암캠퍼스 23동)
+- 공식 모집요강: https://www.gnu.ac.kr/gsb/na/ntt/selectNttInfo.do?mi=2679&bbsId=1283&nttSn=9651585
+- 일정·전형의 최종 기준은 창업대학원 공식 공지이며, 이 사이트는 공식 안내를 대신하지 않습니다.
+
+## English summary
+
+- UNXLab is the academic hub of Prof. Sang Hyeok Park (박상혁), professor of Industrial and Management Engineering at Gyeongsang National University, Korea, with an affiliated appointment at its Graduate School of Entrepreneurship.
+- 2027 additional master's intake (Dept. of Entrepreneurship, Graduate School of Entrepreneurship): applications 4 Jan 2027 09:00 – 8 Jan 2027 16:00 (KST, online only), documents due 8 Jan 18:00, document review 19 Jan 2027, no interview. Enquiries: +82-55-772-3600 (department), +82-55-772-3914 (graduate school office).
+- Public course: Entrepreneurship Consulting Research, Fall 2026 — personal knowledge management with Obsidian and Claude Code (11 sessions, completed). Weekly lesson plans for weeks 1–3 are public.
+- Research areas: entrepreneurship, information technology, entrepreneurial mindset, local startup ecosystems, design thinking and action learning.
+- The site never publishes papers or book PDFs, student grades, submissions or personal data; those stay in the university LMS.
+
+## 인용·이용 원칙 (Disclaimer)
+
+- 일정·문의처는 바뀔 수 있으므로 인용 시 확인 날짜(2026-12-16)를 함께 밝히고, 지원 전에는 대학 공식 공지를 확인하세요.
+- 이 사이트는 학교의 공식 안내가 아니며, 모집요강·학사 규정의 기준은 경상국립대학교와 창업대학원이 제공하는 원문입니다.
+- 논문·도서 PDF, 수강생 개인정보·성적·과제물은 공개하지 않습니다.
+- `/ko/lab/`·`/en/lab/`은 2차 오픈 준비 중인 페이지로 검색 색인에서 제외되어 있습니다.
+- 연구·교육은 unxlab.org(학술 허브)에서, 영리 사업화는 별도 법인 주식회사 언엑스랩(UNXLab Co., Ltd.)이 수행합니다.

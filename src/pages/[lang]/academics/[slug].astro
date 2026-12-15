@@ -4,7 +4,9 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHead from '../../../components/PageHead.astro';
 import GsbRecruitDetail from '../../../components/GsbRecruitDetail.astro';
 import { type Lang } from '../../../data/site';
+import { site } from '../../../data/site';
 import { gsb2027 } from '../../../data/gsb2027';
+import { gsb2027Faq } from '../../../data/gsb2027Faq';
 import { t, localePath } from '../../../i18n/ui';
 import { academicHref, slugOf } from '../../../lib/content';
 
@@ -45,9 +47,54 @@ const shareImage = isEntrepreneurship ? {
   path: `/images/gsb-2027-share-${lang}.png`,
   alt: `${gsb2027.title[lang]} · ${gsb2027.tag[lang]}`,
 } : undefined;
+
+/**
+ * 창업대학원 페이지의 구조화 데이터 — 화면의 FAQ·일정과 같은 값을 씁니다.
+ * EducationalOccupationalProgram(교육과정) + FAQPage(질문·답변)를 함께 둡니다.
+ */
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const inLanguage = lang === 'ko' ? 'ko-KR' : 'en';
+
+const programSchema = {
+  '@type': 'EducationalOccupationalProgram',
+  '@id': `${canonical}#programme`,
+  name:
+    lang === 'ko'
+      ? '창업대학원 창업학과 석사과정'
+      : "Master's programme, Department of Entrepreneurship, Graduate School of Entrepreneurship",
+  alternateName: gsb2027.title[lang],
+  description: gsb2027.programSummary[lang],
+  url: canonical,
+  inLanguage,
+  educationalCredentialAwarded: lang === 'ko' ? '석사학위' : "Master's degree",
+  applicationStartDate: gsb2027.opensAt,
+  applicationDeadline: gsb2027.closesAt,
+  provider: {
+    '@type': 'CollegeOrUniversity',
+    name: site.university.en,
+    alternateName: site.university.ko,
+    url: 'https://www.gnu.ac.kr',
+  },
+  sameAs: [gsb2027.officialNoticeUrl],
+  mainEntityOfPage: canonical,
+};
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  '@id': `${canonical}#${gsb2027.anchor}-faq`,
+  url: canonical,
+  inLanguage,
+  mainEntity: gsb2027Faq.map((item) => ({
+    '@type': 'Question',
+    name: item.q[lang],
+    acceptedAnswer: { '@type': 'Answer', text: item.a[lang] },
+  })),
+};
+
+const extraSchemas = isEntrepreneurship ? [programSchema, faqSchema] : undefined;
 ---
 
-<BaseLayout lang={lang} title={title} description={description} shareImage={shareImage}>
+<BaseLayout lang={lang} title={title} description={description} shareImage={shareImage} extraSchemas={extraSchemas}>
   <PageHead
     title={data.title}
     lede={isEntrepreneurship ? gsb2027.programSummary[lang] : data.summary}

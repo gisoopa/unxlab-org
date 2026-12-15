@@ -1,0 +1,92 @@
+---
+/**
+ * 창업대학원 2027 추가모집 FAQ 섹션.
+ * 같은 내용을 [lang]/academics/[slug].astro 에서 FAQPage JSON-LD 로도 출력합니다.
+ */
+import type { Lang } from '../data/site';
+import { gsb2027 } from '../data/gsb2027';
+import { gsb2027Faq, gsb2027FaqIntro } from '../data/gsb2027Faq';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ko = lang === 'ko';
+---
+
+<section class="gsb-faq" id="gsb-2027-faq" aria-labelledby="gsb-2027-faq-title">
+  <h3 id="gsb-2027-faq-title">{gsb2027FaqIntro.title[lang]}</h3>
+  <p class="gsb-faq__lead">{gsb2027FaqIntro.lead[lang]}</p>
+
+  <div class="gsb-faq__list">
+    {
+      gsb2027Faq.map((item) => (
+        <details class="gsb-faq__item">
+          <summary>{item.q[lang]}</summary>
+          <p>{item.a[lang]}</p>
+          {item.links && (
+            <p class="gsb-faq__links">
+              <a href={gsb2027.applyUrl} rel="noopener" target="_blank">
+                {gsb2027.actions.apply[lang]} ↗
+              </a>
+              <a href={gsb2027.officialNoticeUrl} rel="noopener" target="_blank">
+                {gsb2027.actions.notice[lang]} ↗
+              </a>
+            </p>
+          )}
+        </details>
+      ))
+    }
+  </div>
+
+  <p class="small muted gsb-faq__note">{gsb2027FaqIntro.note[lang]}</p>
+</section>
+
+<style>
+  .gsb-faq {
+    margin: 1.5rem 0 0;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+  }
+  .gsb-faq h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.05rem;
+  }
+  .gsb-faq__lead {
+    margin: 0 0 0.9rem;
+    font-size: 0.94rem;
+  }
+  .gsb-faq__item {
+    border-top: 1px solid var(--line);
+    padding: 0.65rem 0;
+  }
+  .gsb-faq__item summary {
+    cursor: pointer;
+    font-weight: 650;
+    line-height: 1.55;
+  }
+  .gsb-faq__item summary::marker {
+    color: var(--teal);
+  }
+  .gsb-faq__item p {
+    margin: 0.5rem 0 0;
+    font-size: 0.94rem;
+  }
+  .gsb-faq__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.1rem;
+  }
+  .gsb-faq__links a {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    font-size: 0.9rem;
+  }
+  .gsb-faq__note {
+    margin: 0.75rem 0 0;
+    border-top: 1px solid var(--line);
+    padding-top: 0.6rem;
+  }
+</style>

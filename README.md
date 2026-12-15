@@ -33,7 +33,10 @@ unxlab-org/
 ├── .nvmrc / .gitignore
 ├── public/                   # 그대로 복사되는 정적 파일
 │   ├── favicon.svg
-│   └── robots.txt
+│   ├── robots.txt            # 검색엔진·AI 봇 허용 규칙
+│   ├── llms.txt / llms-full.txt   # AI 검색용 사이트 요약(요약본·상세본)
+│   └── images/og-unxlab.png  # 기본 공유 이미지(1200×630)
+├── scripts/make-og-image.py  # 공유 이미지를 다시 만들 때만 사용
 └── src/
     ├── data/site.ts          # 이름·소속·연락처·외부 링크 (한 곳에서 관리)
     ├── i18n/ui.ts            # 화면에 나오는 모든 문구 (ko/en)
@@ -226,3 +229,19 @@ npx wrangler pages deploy dist --project-name unxlab-org
 | 언어 전환이 404 | 해당 언어의 `.md`가 없음 — ko/en 두 벌을 맞춰 주세요 |
 | 스타일이 안 먹음 | `src/styles/global.css` 저장 후 개발 서버 재시작 |
 | 한글 폰트가 다르게 보임 | Pretendard CDN 차단 환경이면 시스템 폰트로 자동 대체됩니다 |
+
+---
+
+## 8. 검색·AI 노출 (SEO·GEO)
+
+| 파일 | 역할 | 고칠 때 |
+| --- | --- | --- |
+| `public/robots.txt` | 검색엔진(Googlebot·bingbot·Yeti·Daumoa)과 생성형 AI 봇(GPTBot·OAI-SearchBot·ChatGPT-User·ClaudeBot·PerplexityBot·Google-Extended·Applebot-Extended·cohere-ai 등)에게 `Allow: /`, 준비 중인 `/ko/lab/`·`/en/lab/`만 `Disallow` | 봇 목록 추가·삭제, Lab 공개 시 `Disallow` 두 줄 제거 |
+| `public/llms.txt` | AI가 인물·사이트 지도·모집 일정을 한눈에 인용하는 요약본 | 사이트 구조·모집 일정이 바뀌면 함께 갱신 |
+| `public/llms-full.txt` | 같은 내용의 상세본(논문 목록·FAQ·수업 11회차·인용 유의) | 위와 같음 |
+| `public/images/og-unxlab.png` | 페이지가 따로 지정하지 않을 때 쓰는 기본 공유 이미지 | `python3 scripts/make-og-image.py` (PIL 필요) |
+| `src/layouts/BaseLayout.astro` | `og:image`·`twitter:card=summary_large_image` 기본값, `extraSchemas` prop으로 페이지별 JSON-LD 출력 | — |
+| `src/data/gsb2027Faq.ts` | 창업대학원 FAQ 문장(한/영). 화면 본문과 `FAQPage` JSON-LD가 이 파일 하나를 같이 읽음 | 답을 고치면 `gsb2027.ts`의 일정·연락처가 자동 반영됨 |
+
+- 창업대학원 페이지(`/ko|en/academics/entrepreneurship/`)는 `Person` + `EducationalOccupationalProgram` + `FAQPage` 세 가지 구조화 데이터를 함께 냅니다.
+- llms.txt에는 **사이트에 있는 검증된 사실만** 적습니다(학비·장학금처럼 확인되지 않은 값은 쓰지 않음). 일정은 `src/data/gsb2027.ts`와 같은 값이어야 합니다.

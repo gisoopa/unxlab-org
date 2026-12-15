@@ -1,7 +1,93 @@
+# UNXLab.org — robots.txt
+# 연구·교육·지역혁신 공개 페이지는 검색엔진과 AI 검색 모두에게 열어 둡니다.
+# 아직 공개 전인 Lab(2차 오픈 준비)만 제외합니다.
+# AI에게 사이트를 소개하는 요약본: https://unxlab.org/llms.txt
+
 User-agent: *
 Allow: /
+Disallow: /ko/lab/
+Disallow: /en/lab/
 
-# 아직 공개 전인 2차 오픈 페이지 (Lab만 준비 중, Research·Blog는 공개)
+# ── 검색엔진 ─────────────────────────────────────────────
+User-agent: Googlebot
+Allow: /
+Disallow: /ko/lab/
+Disallow: /en/lab/
+
+User-agent: bingbot
+Allow: /
+Disallow: /ko/lab/
+Disallow: /en/lab/
+
+User-agent: Yeti
+Allow: /
+Disallow: /ko/lab/
+Disallow: /en/lab/
+
+User-agent: Daumoa
+Allow: /
+Disallow: /ko/lab/
+Disallow: /en/lab/
+
+# ── 생성형 AI 검색·답변 봇 ───────────────────────────────
+# OpenAI
+User-agent: GPTBot
+Allow: /
+Disallow: /ko/lab/
+Disallow: /en/lab/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /ko/lab/
+Disallow: /en/lab/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /ko/lab/
+Disallow: /en/lab/
+
+# Anthropic
+User-agent: ClaudeBot
+Allow: /
+Disallow: /ko/lab/
+Disallow: /en/lab/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /ko/lab/
+Disallow: /en/lab/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /ko/lab/
+Disallow: /en/lab/
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+Disallow: /ko/lab/
+Disallow: /en/lab/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /ko/lab/
+Disallow: /en/lab/
+
+# Google 생성형 AI(Gemini) 학습·인용
+User-agent: Google-Extended
+Allow: /
+Disallow: /ko/lab/
+Disallow: /en/lab/
+
+# Apple
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /ko/lab/
+Disallow: /en/lab/
+
+# Cohere
+User-agent: cohere-ai
+Allow: /
 Disallow: /ko/lab/
 Disallow: /en/lab/
 

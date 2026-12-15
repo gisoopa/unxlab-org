@@ -1,6 +1,7 @@
 ---
 import type { Lang } from '../data/site';
 import { gsb2027 } from '../data/gsb2027';
+import GsbFaq from './GsbFaq.astro';
 
 interface Props {
   lang: Lang;
@@ -129,6 +130,7 @@ const programmeLinks = [
       <p class="small muted recruit-detail__note">{gsb2027.note[lang]}</p>
     </div>
   </div>
+  <GsbFaq lang={lang} />
   <section class="recruit-sample" aria-labelledby="recruit-sample-title">
     <p class="card__kicker">{ko ? '교수 소개 · 공개 강의' : 'Faculty profile · Public lesson'}</p>
     <h3 id="recruit-sample-title">{ko ? '박상혁 교수' : 'Professor Sang Hyeok Park'}</h3>
