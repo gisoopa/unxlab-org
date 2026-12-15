@@ -24,18 +24,17 @@
 - [1주차](https://unxlab.org/ko/teaching/2026-fall-consulting-research/week-01/) · [2주차](https://unxlab.org/ko/teaching/2026-fall-consulting-research/week-02/) · [3주차](https://unxlab.org/ko/teaching/2026-fall-consulting-research/week-03/) — 공개된 강의안(연구목표 설정 → 옵시디언 볼트 → CLAUDE.md·INDEX).
 - [연구·프로젝트](https://unxlab.org/ko/research/) — 지역혁신·공공정책, 기업 AX와 실증(PoC), 국제개발협력(ODA), 데이터로 보는 창업 생태계. 대표 논문과 Scholar 지표.
 - [블로그](https://unxlab.org/ko/blog/) — 「창업 교육의 종말? 이제는 AX 엔지니어를 기른다 — DINO Engineering」(2026-10-25).
-- [주간 웹신문](https://unxlab.org/ko/weekly/) — 매주 수요일 한 호씩 발행하는 큐레이션 신문(4부: ① AI·AX & 개인지식관리 + 지원사업·R&D 레이더 ② 지역창업 & 『AI 창업 퍼실리테이터』 ③ 논문 그래픽뷰 — 볼트의 C·T 노트로 읽기 ④ 이번 주의 인사이트·수업/사업 연결점). 주간 창간호 2026-12-16: https://unxlab.org/ko/weekly/2026-12-16/ · English: https://unxlab.org/en/weekly/
+- [주간 웹신문](https://unxlab.org/ko/weekly/) — 매주 수요일 한 호씩 발행하는 큐레이션 신문(4부: ① AI·AX & 개인지식관리 + 지원사업·R&D 레이더 ② 지역창업 & 『AI 창업 퍼실리테이터』 ③ 논문에서 건진 개념 ④ 이번 주의 인사이트·수업/사업 연결점). 주간 창간호 2026-12-16: https://unxlab.org/ko/weekly/2026-12-16/ · English: https://unxlab.org/en/weekly/
 - [English site map](https://unxlab.org/en/academics/) · [English teaching](https://unxlab.org/en/teaching/) · [English research](https://unxlab.org/en/research/)
 - [전체 URL 목록](https://unxlab.org/sitemap-index.xml) · [상세 요약(llms-full.txt)](https://unxlab.org/llms-full.txt)
 
 ## 주간 웹신문 (Weekly paper, every Wednesday)
 
-- 성격: 연구실이 **매주 수요일** 한 호씩 발행하는 웹신문. 2026-12-16을 주간 창간호(제1호)로 삼았고, 이전 `/daily/` 주소는 `/weekly/`로 자동 이동합니다.
-- 고정 4부 — ① AI·AX & 개인지식관리(+ 지원사업·R&D 레이더) ② 지역창업 & 『AI 창업 퍼실리테이터』 ③ 논문 그래픽뷰 — 볼트의 C·T 노트로 읽기 ④ 이번 주의 인사이트·수업/사업 연결점.
-- 편집 원칙: 모든 사례를 `확인된 사실`(출처·연도 명시)과 `해석·관점`으로 분리해 적고, 확인되지 않은 수치는 쓰지 않습니다. 2부는 박상혁 교수가 직접 쓰고 네이버 블로그(blog.naver.com/gisoopa)에 공개한 글 원문과, 이명관 박사와 함께 쓴 『AI 창업 퍼실리테이터』(커뮤니케이션북스, 2026)를 근거로 합니다. 고객 컨설팅·멘토링 사례는 비밀유지 대상이므로 싣지 않습니다.
+- 성격: 연구실이 **매주 수요일** 한 호씩 발행하는 웹신문. 2026-12-16이 주간 창간호(제1호)이고, 이전 `/daily/` 주소는 `/weekly/`로 자동 이동합니다.
+- 고정 4부 — ① AI·AX & 개인지식관리(+ 지원사업·R&D 레이더) ② 지역창업 & 『AI 창업 퍼실리테이터』 ③ 논문에서 건진 개념 ④ 이번 주의 인사이트·수업/사업 연결점.
+- 편집 원칙: 모든 사례를 `확인된 사실`(출처·연도 명시)과 `해석·관점`으로 나누어 적고, 확인되지 않은 수치는 쓰지 않습니다. 계산으로 얻은 비율·합계는 '계산값'으로 표시합니다. 2부는 네이버 블로그(blog.naver.com/gisoopa)에 공개한 글 원문과, 이명관 박사와 함께 쓴 『AI 창업 퍼실리테이터』(커뮤니케이션북스, 2026)를 근거로 합니다.
 - 창간호(2026-12-16) 제목: 「기술은 증폭하고, 확산은 사람의 자리에서 결정된다」. 이번 주 숫자 — 30.1%(AI팩토리 42개 사업장 평균 생산성 향상, 산업통상부 2026-08-04) · 4.2%(중소 제조기업 AI 활용률, 대한상공회의소 504개사 조사 2025-11) · 2.607→4.250(세대연합 로컬창업교육 디지털 리터러시, 송인방 외 2024, n=42) · 500개사(2027 스마트공장 제조AI특화 규모, 중기부 공고 제2026-637호).
-- 3부의 소스는 박상혁 교수의 옵시디언 볼트(Human Vault)의 논문 그래프 노트입니다. `30_Resources/Papers/digests/concepts/`의 C 레벨 개념 노트(예: 「정보과부하」·「기업의 AI 도입」·「생성형 AI」)와 `30_Resources/T_*.md` 주제 노트를 그대로 펼치고, 노트가 인용한 논문의 저자·연도·제목·쪽수를 붙입니다. 노트의 `level`(맥락·변수·구성개념)·`papers` 수·근거 상태(verified·partial)도 그대로 전합니다.
-- `C 단위`는 개념(Concept) 하나를 단위로 논문을 뜯어 읽는 방법입니다. 정의 한 줄 + 근거 둘 + 경계조건 한 줄 + 오늘 쓸 자리 한 줄이 기본 카드입니다.
+- 3부는 논문 두 편에서 건진 개념을 정의 한 줄·근거 둘·경계조건 하나로 풀어 씁니다. 창간호는 ① 생성형 AI가 일터에 만드는 정보과부하(Oh & Park 2026, IEEE Access 14, 122620–122631 · 조남재 1994, 경영정보학연구 4(2), 214–246) ② 기업의 AI 도입률을 읽는 법(McElheran 외 2023 NBER WP 31788 / 2024 JEMS 33(2) · 봉강호 2024, 정보화정책 31(3), 34–47)을 다뤘습니다.
 - 주소: https://unxlab.org/ko/weekly/ (목록·아카이브) · https://unxlab.org/ko/weekly/2026-12-16/ (창간호) · English https://unxlab.org/en/weekly/
 
 ## 2027학년도 창업대학원 추가모집 (Key dates)
@@ -55,7 +54,7 @@
 - UNXLab is the academic hub of Prof. Sang Hyeok Park (박상혁), professor of Industrial and Management Engineering at Gyeongsang National University, Korea, with an affiliated appointment at its Graduate School of Entrepreneurship.
 - 2027 additional master's intake (Dept. of Entrepreneurship, Graduate School of Entrepreneurship): applications 4 Jan 2027 09:00 – 8 Jan 2027 16:00 (KST, online only), documents due 8 Jan 18:00, document review 19 Jan 2027, no interview. Enquiries: +82-55-772-3600 (department), +82-55-772-3914 (graduate school office).
 - Public course: Entrepreneurship Consulting Research, Fall 2026 — personal knowledge management with Obsidian and Claude Code (11 sessions, completed). Weekly lesson plans for weeks 1–3 are public.
-- Weekly paper: UNXLab Weekly, published every Wednesday since 16 December 2026. Current issue: https://unxlab.org/en/weekly/2026-12-16/ . Four parts — AI/AX and PKM (with a funding and R&D radar), local startups and “The AI Startup Facilitator” (Park & Lee, CommunicationBooks, 2026), a paper graphic view read in C units, and links to teaching and projects. Facts carry sources; interpretation is labelled; client consulting cases are never published.
+- Weekly paper: UNXLab Weekly, published every Wednesday since 16 December 2026. Current issue: https://unxlab.org/en/weekly/2026-12-16/ . Four parts — AI/AX and personal knowledge management (with a funding and R&D radar), local startups and “The AI Startup Facilitator” (Park & Lee, CommunicationBooks, 2026), concepts taken from recent papers, and links to teaching and projects. Facts carry sources; interpretation is labelled.
 - Research areas: entrepreneurship, information technology, entrepreneurial mindset, local startup ecosystems, design thinking and action learning.
 - The site never publishes papers or book PDFs, student grades, submissions or personal data; those stay in the university LMS.
 

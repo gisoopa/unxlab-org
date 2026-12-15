@@ -3,13 +3,13 @@ import type { WeeklyIssue } from './types';
 /**
  * 주간 창간호 · 2026-12-16 (수)
  *
- * 근거: 산업통상부·중소벤처기업부 공고, 언론 보도, 상혁 님이 직접 쓰고 공개한
+ * 근거: 산업통상부·중소벤처기업부 공고, 언론 보도, 직접 쓰고 공개한
  * 블로그 글(blog.naver.com/gisoopa), 이명관 박사와 함께 쓴
- * 『AI 창업 퍼실리테이터』(커뮤니케이션북스, 2026) 원고와 공저 논문, 그리고
- * 옵시디언 볼트(Human Vault) 30_Resources의 C·T 레벨 개념 노트와 그 노트가
- * 인용한 논문(쪽수까지 노트에 적힌 그대로).
+ * 『AI 창업 퍼실리테이터』(커뮤니케이션북스, 2026) 원고와 공저 논문,
+ * 그리고 논문 원문(저자·연도·쪽수까지 확인한 것)만.
+ * 내부 노트 체계·폴더 구조·분류 표기는 공개 지면에 쓰지 않습니다.
  * 확인되지 않은 수치는 넣지 않았고, 계산으로 얻은 값은 '계산값'으로 표시했습니다.
- * 고객 컨설팅·멘토링 사례는 비밀유지 대상이므로 싣지 않았습니다.
+ * 고객 컨설팅·멘토링 사례는 비밀유지 대상이므로 싣지 않았습니다(자세한 원칙은 README.md).
  */
 export const issue20261216: WeeklyIssue = {
   date: '2026-12-16',
@@ -20,13 +20,13 @@ export const issue20261216: WeeklyIssue = {
     label: '주간 창간호 · 제1호',
     headline: '기술은 증폭하고, 확산은 사람의 자리에서 결정된다',
     deck:
-      '제조 AI의 성과는 숫자로 확인됐지만, 그 숫자는 옆 공장으로 건너가지 않습니다. 이번 주 호는 성과의 근거와 열려 있는 지원사업(1부), 상혁 님이 직접 쓴 지역 글과 이명관 박사와 함께 쓴 『AI 창업 퍼실리테이터』(2부), 그리고 논문을 읽어 쌓은 볼트의 개념 노트(3부)를 한자리에 놓고 읽습니다. 오늘부터 웹신문은 매주 수요일 한 호씩 나옵니다.',
+      '제조 AI의 성과는 숫자로 확인됐지만, 그 숫자는 옆 공장으로 건너가지 않습니다. 창간호는 성과의 근거와 지금 열려 있는 지원사업(1부), 진주에서 사람이 일을 꿰는 방식과 『AI 창업 퍼실리테이터』가 그은 경계(2부), 논문 두 편에서 건진 개념 — 정보과부하와 AI 도입률 읽는 법(3부), 그리고 그 네 재료가 만나는 자리(4부)를 한 지면에 놓습니다. 오늘부터 매주 수요일 한 호씩 나옵니다.',
 
     summary: [
       'AI팩토리 42개 사업장은 생산성 평균 30.1% 향상, 불량률 평균 15.5% 감소를 기록했다(산업통상부, 2026-08-04). 같은 산업의 중소 제조기업 AI 활용률은 4.2%다(대한상공회의소 504개사, 2025-11).',
       '2027 스마트공장 「제조AI특화」는 500개사 규모·9개월·최대 2억 원이고, 접수는 2026-12-07부터 2027-01-06 17시까지다(중기부 공고 제2026-637호). Around X는 600억 원·400개사 내외, 2027년 2월 신청이다.',
       '60대 창업가 20명과 20대 대학생 22명이 AI 퍼실리테이터와 한 책상에 앉은 세대연합형 로컬창업교육에서 디지털 리터러시 평균은 2.607에서 4.250으로 올랐다(송인방 외, 2024 · n=42).',
-      '3부는 상혁 님이 옵시디언 볼트에 논문을 읽어 엮어 둔 개념 노트 「정보과부하」와 「기업의 AI 도입」 두 장을 그대로 펼친다. AI 이용률은 미국 5.8%(2017년, 기업 기준)와 한국 7.2%(2022년)로 조사마다 다르며, 그대로 비교할 수 없다는 경계조건도 노트에 적혀 있다.',
+      '3부는 논문 두 편에서 건진 개념을 펼친다. 생성형 AI 이용자 251명 조사에서 정보과부하는 정보회피를 늘렸고(β=.737), 그 회피는 전략적 사고보다 창의적 문제해결과 적응성에 이어졌다(Oh·Park 2026). 기업 AI 이용률은 미국 5.8%(2017년, 기업 기준)와 한국 7.2%(2022년)로 조사마다 다르며, 그대로 비교할 수 없다는 조건까지 함께 읽는다.',
     ],
 
     figures: [
@@ -55,12 +55,12 @@ export const issue20261216: WeeklyIssue = {
     sections: [
       {
         no: '1부',
-        title: 'AI·AX & 개인지식관리 — 지원사업·R&D 레이더 포함',
-        strap: '성과의 근거, 확산의 병목, 그리고 지금 열려 있는 문을 같은 자리에 놓고 본다',
+        title: 'AI·AX & 개인지식관리 — 성과의 근거, 확산의 병목, 지금 열린 문',
+        strap: '성과는 측정되는 곳에서 나고, 확산은 기록되는 곳에서 시작된다',
         lead:
-          '제조 AI는 “될까”를 넘어 “얼마나”의 단계에 들어섰습니다. 다만 성과가 특정 공장의 담장 안에 머무는 동안, 나머지 공장은 여전히 사람의 눈과 손으로 버팁니다. 이번 주 1부는 세 개의 숫자, 한 개의 표준, 한 학기 수업 기록, 그리고 지금 접수 중인 두 개의 지원사업을 한자리에 놓습니다.',
+          '제조 AI는 “될까”를 넘어 “얼마나”의 단계에 들어섰습니다. 다만 성과가 특정 공장의 담장 안에 머무는 동안, 옆 공장은 여전히 사람의 눈과 손으로 버팁니다. 이번 주 1부는 세 개의 숫자, 하나의 표준, 한 학기 수업의 기록, 그리고 지금 접수 중인 두 개의 지원사업을 한자리에 놓습니다.',
         body: [
-          '1부에서 확인하려는 것은 두 가지입니다. 첫째, 제조 AI의 성과가 실제로 얼마인가. 둘째, 그 성과가 왜 옆 공장으로 건너가지 않는가. 이 두 질문에 답하지 않으면 지원사업은 공고문이 되고, 수업은 도구 소개가 됩니다. 그래서 이번 호부터는 지원사업 소식을 1부 안으로 들여왔습니다. 기술의 성과와 그 성과를 살 돈과 사람이 같은 지면에서 만나야 판단이 서기 때문입니다.',
+          '1부가 확인하려는 것은 두 가지입니다. 제조 AI의 성과가 실제로 얼마인가, 그리고 그 성과가 왜 옆 공장으로 건너가지 않는가. 이 질문에 답하지 않으면 지원사업은 공고문이 되고, 수업은 도구 소개가 됩니다. 그래서 기술의 성과와 그 성과를 살 돈과 사람을 같은 지면에 놓았습니다. 판단은 그 둘이 만날 때 섭니다.',
         ],
         cases: [
           {
@@ -135,7 +135,7 @@ export const issue20261216: WeeklyIssue = {
             ],
             views: [
               '주목할 것은 알고리즘이 아니라 짝이다. 수요기업과 지역 공급기업이 몇 달 붙어 문제를 푸는 구조가 성과를 만들었다.',
-              '지방정부가 공동 인프라와 인력 양성을 대는 방식은 우리가 지역에서 하려는 일과 같은 형태다. 다만 “지원사업이 있다는 걸 모르는 76.2%”를 어떻게 줄일지는 아래 지원사업 카드의 숙제로 남는다.',
+              '지방정부가 공동 인프라와 인력 양성을 대는 방식은 지역에서 하려는 일과 같은 형태다. 다만 “지원사업이 있다는 걸 모르는 76.2%”를 어떻게 줄일지는 아래 지원사업 카드의 숙제로 남는다.',
             ],
           },
           {
@@ -165,30 +165,30 @@ export const issue20261216: WeeklyIssue = {
             ],
           },
           {
-            kicker: '수업 기록 · PKM',
-            title: '한 학기 동안 만든 것 — 원문·해석·산출물의 세 층',
+            kicker: '수업 기록 · 개인지식관리',
+            title: '한 학기 동안 가르친 것 — 원문과 요약과 내 해석을 가르는 훈련',
             meta: '2026학년도 2학기 창업컨설팅연구(대학원) · 11회차 종강',
             facts: [
               {
                 text:
-                  '이 과목은 옵시디언과 Claude Code로 개인 연구공간을 세우고, 원문(_raw_)·지식(_wiki_)·산출물(outputs)의 3계층과 P(문헌)·E(경험)·C(개념) 노트를 쌓아 연구계획서까지 가는 구조로 운영됐다.',
+                  '이 과목은 학생이 자기 연구공간을 직접 세우고, 문헌과 경험과 개념을 나누어 쌓아 연구계획서까지 가는 것을 목표로 했다.',
                 source: 'unxlab.org 수업 페이지, 2026',
               },
               {
                 text:
-                  '교재 코퍼스로는 이명관 박사와 함께 쓴 『AI 창업 퍼실리테이터』(커뮤니케이션북스, 2026)를 공통 원문으로 썼다. 중간고사는 구축한 LLM Wiki와 연구 에이전트, 기말고사는 그 체계로 쓴 연구계획서를 봤다.',
+                  '교재로는 이명관 박사와 함께 쓴 『AI 창업 퍼실리테이터』(커뮤니케이션북스, 2026)를 공통 원문으로 썼다. 중간고사는 학생이 구축한 지식 위키와 연구 에이전트를, 기말고사는 그 체계로 쓴 연구계획서를 봤다.',
                 source: '같은 페이지 · 강의 교안',
               },
               {
                 text:
-                  '인용 원문·AI 생성 요약·본인 해석의 구분과 원문 대조가 평가 기준이었다. 구조와 근거는 ingest·query·lint 세 루틴으로 학기 내내 점검했다.',
+                  '평가의 중심은 인용한 원문, AI가 만든 요약, 본인의 해석을 구분하는 일이었다. 주장마다 원문과 대조했는지, 근거 없이 단정하지 않았는지를 학기 내내 확인했다.',
                 source: '같은 페이지',
               },
             ],
             views: [
-              '기업 AX와 개인 PKM은 같은 문제를 다룬다. 자료를 검증 가능한 지식으로 바꾸는 규율이 없으면 AI는 일을 빠르게 하되 신뢰는 느리게 만든다.',
-              '수업에서 가르친 것은 도구가 아니라 승인 구조다. 무엇을 AI가 쓰고 무엇을 사람이 확인하는지 정하지 않으면, 기록은 자산이 아니라 부채가 된다.',
-              '3부는 상혁 님이 논문을 읽어 볼트에 쌓아 둔 C노트를 신문 독자에게 풀어 놓은 지면이다. 개념을 한 단위씩 남기는 습관이 왜 실무에서 곧바로 쓰이는지 이어진다.',
+              '기업의 AX와 개인의 지식 관리는 같은 문제를 다룬다. 자료를 검증 가능한 지식으로 바꾸는 규율이 없으면, AI는 일을 빠르게 하되 신뢰는 느리게 만든다.',
+              '수업에서 가르친 것은 도구가 아니라 승인 구조였다. 무엇을 AI가 쓰고 무엇을 사람이 확인하는지 정하지 않으면, 기록은 자산이 아니라 부채가 된다.',
+              '한 학기가 남긴 것은 사용법이 아니라 자기 주장의 근거를 스스로 의심하는 습관이다. 그 습관이 3부에서 펼치는 개념 읽기의 바탕이 된다.',
             ],
           },
           {
@@ -238,19 +238,19 @@ export const issue20261216: WeeklyIssue = {
       {
         no: '2부',
         title: '지역창업 & 『AI 창업 퍼실리테이터』',
-        strap: '상혁 님이 직접 쓴 글 두 편, 그리고 이명관 박사와 함께 쓴 책 세 장',
+        strap: '진주에서 사람이 일을 꿰는 방식, 그리고 AI가 그 자리에서 하는 일',
         lead:
-          '이번 2부는 상혁 님이 네이버 블로그(blog.naver.com/gisoopa)에 직접 공개한 글 두 편과, 이명관 박사와 함께 쓴 『AI 창업 퍼실리테이터』(커뮤니케이션북스, 2026 · AI문고)에서 가져왔습니다. 블로그는 지역을 보는 문법을, 책은 그 문법이 교육 현장에서 어떻게 작동하는지를 맡습니다.',
+          '제가 네이버 블로그(blog.naver.com/gisoopa)에 직접 공개한 글 두 편과, 이명관 박사와 함께 쓴 『AI 창업 퍼실리테이터』(커뮤니케이션북스, 2026 · AI문고)에서 가져왔습니다. 블로그는 지역을 보는 문법을, 책은 그 문법이 교육 현장에서 어떻게 작동하는지를 맡습니다.',
         body: [
-          '블로그 두 편은 층이 다릅니다. 한 편은 정책이 쓰는 언어를 의심하고, 한 편은 진주에서 실제로 사업을 하는 사람의 말을 기록했습니다. 책 세 장은 그 두 편 사이에 놓입니다. 교집합에서 창의가 나오는 구조(1장), 결핍을 비용이 아니라 구조로 읽는 법(2장), 그리고 AI가 사람의 자리를 대체하지 않고 증폭한다는 경계(4장)입니다.',
-          '세 재료를 겹쳐 놓으면 같은 문장이 남습니다. 지역은 이름이나 이미지가 아니라 관계와 거래의 흔적이고, AI는 그 흔적을 더 빨리 펼쳐 주는 동료이되 책임의 자리는 넘겨받지 않습니다.',
+          '블로그 두 편은 층이 다릅니다. 한 편은 정책이 쓰는 언어를 의심하고, 한 편은 진주에서 실제로 사업을 하는 사람의 말을 기록했습니다. 책의 세 장은 그 두 편 사이에 놓입니다. 교집합에서 창의가 나오는 구조(1장), 결핍을 비용이 아니라 구조로 읽는 법(2장), 그리고 AI가 사람의 자리를 대체하지 않고 증폭한다는 경계(4장)입니다.',
+          '세 재료를 겹쳐 놓으면 한 문장이 남습니다. 지역은 이름이나 이미지가 아니라 관계와 거래의 흔적이고, AI는 그 흔적을 더 빨리 펼쳐 주는 동료이되 책임의 자리는 넘겨받지 않습니다.',
         ],
         cases: [
           {
             kicker: '지역 정책 · 비판',
             title: '힙한 거리 처방전이 독이 되는 이유 — 상징자본과 경제·사회자본',
             meta:
-              '상혁 님 블로그 「힙하다는 말이 어떻게 지역을 죽이는가」(2025-09-25) · blog.naver.com/gisoopa/224021045756',
+              '블로그 「힙하다는 말이 어떻게 지역을 죽이는가」(2025-09-25) · blog.naver.com/gisoopa/224021045756',
             facts: [
               {
                 text:
@@ -278,7 +278,7 @@ export const issue20261216: WeeklyIssue = {
             kicker: '진주 · 로컬 창업 현장',
             title: '로컬 창업은 꿰는 일이다 — 여행사 대표 양정숙이 만든 70여 개의 프로그램',
             meta:
-              '상혁 님 블로그 「로컬 창업은 꿰는 일이다 — 진주 아름다운동행 양정숙」(2026-07-11) · 2026-06-25 진주시지식산업센터 인터뷰(면담: 박상혁)',
+              '블로그 「로컬 창업은 꿰는 일이다 — 진주 아름다운동행 양정숙」(2026-07-11) · 2026-06-25 진주시지식산업센터 인터뷰',
             facts: [
               {
                 text:
@@ -396,7 +396,7 @@ export const issue20261216: WeeklyIssue = {
             ],
             views: [
               '결과물이 매끄러울수록 퍼실리테이터는 더 조심해야 한다. 말은 좋아졌지만 생각은 깊어졌는가, 문장은 정리됐지만 팀의 합의는 만들어졌는가.',
-              'AI가 좋은 슬로건을 만들았다고 사업 방향이 정해진 것은 아니고, 고객 페르소나를 제시했다고 실제 고객이 검증된 것도 아니다. 이 세 경계가 흐려지면 AI는 파트너가 아니라 핑계가 된다.',
+              'AI가 좋은 슬로건을 만들었다고 사업 방향이 정해진 것은 아니고, 고객 페르소나를 제시했다고 실제 고객이 검증된 것도 아니다. 이 세 경계가 흐려지면 AI는 파트너가 아니라 핑계가 된다.',
               '1부의 4.2%가 움직이지 않는 이유도 여기와 만난다. 도입을 막는 것은 모델이 아니라 “이 팀에 지금 이 말이 맞는가”를 판단할 사람의 부재다.',
             ],
             line: '“AI는 많이, 빨리, 지치지 않고 펼친다. 사람은 지금 이 팀에 필요한 것이 무엇인지 고른다.”',
@@ -408,77 +408,140 @@ export const issue20261216: WeeklyIssue = {
 
       {
         no: '3부',
-        title: '논문 그래픽뷰 · 볼트의 C·T 노트로 읽기',
-        strap: '내가 논문을 읽고 편집해 쌓은 개념 노트 두 장을, 오늘 지면에 그대로 펼친다',
+        title: '논문에서 건진 두 가지 개념 — 정보과부하, 그리고 AI 도입률 읽는 법',
+        strap: '좋은 논문은 결론이 아니라 다음 판단에 쓸 수 있는 개념 하나를 남긴다',
         lead:
-          '이번 3부는 새로 쓴 해설이 아니라 옮겨 온 지면입니다. 상혁 님이 옵시디언 볼트(Human Vault)에서 논문을 읽고 손으로 엮어 둔 개념 노트 가운데 「정보과부하」와 「기업의 AI 도입」 두 장을 그대로 펼치고, 그 위에 「인공지능과 일」이라는 주제 노트를 얹습니다. 노트에 적힌 논문 출처와 쪽수, 표본 수를 그대로 인용했습니다.',
+          '이번 주 3부는 최근 읽은 논문 두 편이 남긴 개념을 지면에 펼칩니다. 하나는 생성형 AI가 일터에 만드는 정보과부하, 다른 하나는 기업의 AI 도입률이라는 숫자를 읽는 법입니다. 두 개념 모두 정의 한 줄, 근거 둘, 경계조건 하나로 정리됩니다. 숫자 뒤에 붙은 조건까지 함께 읽어야 그 개념이 남의 연구가 아니라 내 판단 도구가 됩니다.',
         body: [
-          '볼트의 구조는 세 층입니다. 논문을 읽고 정리한 논문 노트(P)가 Papers/digests 폴더에 200여 개 있고, 그 위에 개념 노트(C)가 Papers/digests/concepts 폴더에 모여 있습니다. 맨 위에 주제 노트(T)가 있습니다. T_인공지능과 일의 첫 줄은 질문 하나입니다. “AI는 어떤 과업을 보조하며, 판단과 책임은 어떻게 나누어야 하는가?” 그 아래에 생성형 AI·AI 리터러시·인간-AI 협업·AI 의존·AI 비사용·메타인지 여섯 개의 개념 허브가 놓입니다.',
-          '개념 노트마다 level이 적혀 있습니다. 「생성형 AI」는 맥락, 「정보과부하」는 변수, 「인간-AI 협업」은 구성개념입니다. 이 표기는 장식이 아니라 “이 개념을 어느 층에서 쓰는가”를 밝히는 표지입니다. 맥락은 여러 변수를 담는 큰 우산이고, 변수는 재서 숫자로 만들 수 있는 것, 구성개념은 여러 변수를 묶어 설명하는 상위 개념입니다. 같은 폴더 안에서도 「기업의 AI 도입」은 level이 아직 ‘미분류’입니다. 확신이 서지 않았다는 뜻이고, 그 사실까지 노트에 남아 있습니다.',
+          '논문을 읽고 결론만 외우면 남는 것이 없습니다. 개념 하나를 손에 쥐면, 다음에 같은 질문을 만났을 때 어디를 봐야 하는지가 정해집니다. 이번 주 펼치는 두 개념이 그런 자리에 서 있습니다. 하나는 사람이 어느 지점에서 자료를 감당하지 못하는지를 재고, 다른 하나는 기업이 AI를 쓴다는 말이 실제로 얼마인지를 잽니다.',
+          '나란히 놓고 보면 두 개념은 한 질문에서 만납니다. “이 숫자는 무엇을 잰 것인가.” 251명의 설문이 잰 것은 정보량이 아니라 사람이 느끼는 부담이고, 5.8%와 18.2%는 같은 조사에서 분모를 바꾼 두 값입니다. 분모와 조건을 밝히지 않은 비율은 주장이 되지 못합니다.',
         ],
-        points: [
+        cases: [
           {
-            title: '비유 — T는 지도의 제목, C는 도시, P는 건물',
-            body:
-              '논문 한 편을 읽고 결론만 외우면 여행기 한 권을 읽고 사진 한 장을 남기는 셈입니다. 이 볼트는 다르게 쌓여 있습니다. 「인공지능과 일」이라는 지도에 도시가 여섯 개 있고, 도시마다 건물이 붙습니다. 「정보과부하」라는 도시에는 논문이 세 채, 「생성형 AI」라는 도시에는 열아홉 채입니다. 세 채는 적은 것이 아니라 아직 좁게 판 것이고, 열아홉 채는 그만큼 논쟁이 많았다는 뜻입니다. 새 논문을 읽으면 어느 도시에 건물을 올릴지가 먼저 보입니다.',
+            kicker: '개념 ① · 정보과부하',
+            title: '정보를 더 준다고 판단이 좋아지지는 않는다',
+            meta: 'Oh·Park(2026), 《IEEE Access》 14, 122620–122631 · 조남재(1994), 《경영정보학연구》 4(2), 214–246',
+            facts: [
+              {
+                text:
+                  '정보과부하는 정보량이 개인의 인지 처리 한계를 넘는 상태를 말한다(Oh·Park, 2026, p. 122621).',
+                source: 'Oh·Park(2026)',
+              },
+              {
+                text:
+                  '생성형 AI 이용자 251명을 설문한 결과, 정보과부하는 정보회피를 늘렸고(β=.737, R²=.543), 그 회피는 창의적 문제해결능력(β=.242)과 적응성(β=.208)에는 정(+)으로 이어졌지만, 전략적 사고능력에는 이어지지 않았다(β=.083, p=.190).',
+                source: '같은 논문',
+              },
+              {
+                text:
+                  '32년 전 실험이 같은 방향을 가리킨다. 미국 경영대학원(MBA) 학생 104명에게 자료 속성 수를 4개·9개·14개로 나누어 준 결과, 분류 결과는 9개에서 가장 좋았고 14개에서는 더 늘지 않았다(조남재, 1994, pp. 234-236).',
+                source: '조남재(1994)',
+              },
+              {
+                text:
+                  '경계조건은 이렇다. 컴퓨터로 계산 능력이 늘어도 사람이 “과부하”라고 느끼는 자료량은 바뀌지 않았다(같은 논문, p. 241).',
+                source: '조남재(1994), p. 241',
+              },
+            ],
+            views: [
+              '정보를 더 준다고 판단이 좋아지지 않는다는 것은 도구의 문제가 아니라 사람의 문제다. 요약과 검색이 아무리 좋아져도 한 사람이 한 번에 붙잡을 수 있는 양은 그대로다.',
+              '회피를 게으름이라 부르면 대화가 끝나지만, 자원 배분이라 부르면 설계가 시작된다. 무엇을 먼저 읽고 무엇을 읽지 않을지 정하는 일은 태만이 아니라 판단이다.',
+              '그래서 AI가 뽑아 준 요약을 “다 읽지 않아도 되는 이유”로 쓰는 일은 합리적이다. 다만 그 요약이 무엇을 버렸는지는 따로 확인해야 한다.',
+            ],
+            line: '“도구가 좋아진다고 사람의 처리 한계가 없어지지는 않는다.”',
           },
           {
-            title: '실제 C 노트 ① 「정보과부하」 — 변수 · 논문 3편',
-            body:
-              '정의 — 정보량이 개인의 인지 처리 한계를 넘는 상태다(Oh·Park, 2026, p. 122621). 근거 — 생성형 AI 이용자 251명 설문에서 정보과부하는 정보회피를 늘렸고(β=.737, R²=.543), 그 회피는 창의적 문제해결능력(β=.242)과 적응성(β=.208)에는 양(+)으로 이어졌지만 전략적 사고능력에는 이어지지 않았다(β=.083, p=.190). 다른 근거는 32년 전 실험이다. 미국 경영대학원(MBA) 학생 104명에게 자료 속성 수를 4개·9개·14개로 나눠 준 결과, 분류 결과는 9개에서 가장 좋았고 14개에서는 더 늘지 않았다(조남재, 1994, pp. 234-236). 경계조건 — 컴퓨터로 계산 능력이 늘어도 사람이 ‘과부하’라고 느끼는 자료량은 바뀌지 않았다(같은 논문, p. 241). 도구가 좋아진다고 사람의 처리 한계가 없어지지는 않는다는 뜻이다. 오늘 쓸 자리 — AI가 뽑아 준 요약을 “다 읽지 않아도 되는 이유”를 회의에서 설명할 때, 정보 회피를 게으름이 아니라 자원 배분으로 부르는 문장으로 쓴다.',
+            kicker: '개념 ② · AI 도입률',
+            title: '5.8%와 18.2% 사이 — 비율은 분모를 밝혀야 주장이 된다',
+            meta: 'McElheran 외(2023, NBER WP 31788 · 게재본 2024, 《JEMS》 33(2)) · 봉강호(2024), 《정보화정책》 31(3), 34–47',
+            facts: [
+              {
+                text:
+                  '기업이 AI를 도입했다는 것은, 업무상 AI 기술이나 서비스를 쓰면 1 아니면 0으로 잽니다(봉강호, 2024, p. 37).',
+                source: '봉강호(2024)',
+              },
+              {
+                text:
+                  '미국은 2017년 기준 기업의 5.8%만 AI를 생산에 썼다. 그런데 고용으로 가중하면 18.2%가 된다(McElheran 외, 2023, NBER WP 31788 · 게재본 2024, 《JEMS》 33(2)). 기업 수로 세면 작고 사람 수로 세면 커지는 셈이다.',
+                source: 'McElheran 외(2023/2024)',
+              },
+              {
+                text:
+                  '한국은 2022년 정보화통계조사 11,601개 기업에서 도입 평균이 7.2%였다. 이미 다른 지능정보기술을 많이 도입한 기업(승산비 2.844)과 규모가 큰 기업(2.399)일수록 AI를 함께 도입할 확률이 높았다(봉강호, 2024, p. 41).',
+                source: '봉강호(2024)',
+              },
+              {
+                text:
+                  '경계조건 — 조사마다 AI의 범위, “이용”의 판정, 분모, 가중이 달라 이용률을 그대로 비교하지 않는다. 1부의 4.2%(중소 제조기업, 2025년 조사)와 이 7.2%(전체 기업, 2022년 조사)는 같은 것을 잰 숫자가 아니다.',
+                source: '각 조사의 기준을 대조한 판단',
+              },
+            ],
+            views: [
+              '5.8%와 18.2%는 같은 조사의 두 얼굴이다. AI를 쓰는 회사는 적지만, 그 회사들이 고용의 상당 부분을 차지한다. 이 차이를 읽지 않으면 “미국은 6%만 쓴다”는 결론과 “미국은 이미 18%다”는 결론이 모두 가능해진다.',
+              '한국의 7.2%도 같다. 이미 다른 지능정보기술을 도입한 기업일수록 AI도 함께 도입했다는 결과는, AI가 홀로 들어오지 않는다는 뜻이다. 데이터와 시스템이 갖춰진 곳에 먼저 붙는다.',
+              '그래서 사업계획서에는 “우리 회사 AI 도입률”보다 “우리 공정의 어느 셀부터”를 쓴다. 비율은 산업을 설명하고, 공정은 결정을 만든다.',
+            ],
+            line: '“비율은 분모를 밝혀야 주장이 된다.”',
           },
           {
-            title: '실제 C 노트 ② 「기업의 AI 도입」 — 논문 8편, level은 아직 미분류',
-            body:
-              '정의 — 업무상 AI 기술·서비스를 쓰면 1, 아니면 0이다(봉강호, 2024, p. 37). 근거 — 미국은 2017년 기준 기업의 5.8%만 AI를 생산에 썼지만, 고용으로 가중하면 18.2%였다(McElheran 외, 2023, NBER WP 31788 · 게재본 2024, JEMS 33(2)). 크기가 곧 이용률이라는 뜻이다. 한국은 2022년 정보화통계조사 11,601개 기업에서 도입 평균이 7.2%였고, 이미 다른 지능정보기술을 많이 도입한 기업(승산비 2.844)과 규모가 큰 기업(2.399)일수록 AI를 함께 도입할 확률이 높았다(봉강호, 2024, p. 41). 경계조건 — 조사마다 AI의 범위, ‘이용’의 판정, 분모, 가중이 달라 이용률을 그대로 비교하지 않는다(볼트 노트의 판단). 그래서 1부의 4.2%(중소 제조기업, 2025년 조사)와 이 7.2%(전체 기업, 2022년 조사)는 같은 것을 잰 숫자가 아니다. 오늘 쓸 자리 — 사업계획서에 “우리 회사 AI 도입률” 대신 “우리 공정의 어느 셀부터”를 쓰는 문장으로 바꾼다.',
-          },
-          {
-            title: '허브 노트 「생성형 AI」 — 맥락 · 논문 19편, 그리고 ‘쓰임의 차이’',
-            body:
-              '허브 노트에는 다른 노트에 없는 절이 하나 있습니다. 「쓰임의 차이」입니다. 같은 개념이 논문마다 다르게 쓰인다는 것을 먼저 밝혀 둡니다. Oh·Park(2026)은 일반 이용자의 인지 부담을 설문으로 재고, 유기섭(2026)은 교실 안 협업 인식을 틀로 삼고, Liu(2024)·Yang(2025)·Klang(2026)은 생성형 AI를 이용 맥락이 아니라 실험 대상으로 두고 입력 조건에 따른 출력 변화를 잽니다. 이 구분이 없으면 “AI가 정보과부하를 만든다”는 문장과 “AI가 긴 문맥을 못 읽는다”는 문장이 같은 주장처럼 인용됩니다. 노트는 그 둘을 다른 가지에 매달아 둡니다.',
-          },
-          {
-            title: 'C 단위 4줄 카드 — 볼트가 실제로 쓰는 양식',
-            body:
-              '① 개념 한 줄 — “___은/는 ___이다.” ② 근거 두 개 — 문헌 하나와 경험 하나를 나란히. ③ 경계조건 한 줄 — “이 개념은 ___일 때만 참이다.” ④ 오늘 쓸 자리 — “이번 주 ___ 회의에서 ___를 물어본다.” 볼트는 여기에 두 가지 장치를 더합니다. 첫째, 노트 맨 위에 level·papers·근거 상태(verified·partial)를 적습니다. 둘째, 근거마다 쪽수를 붙입니다. 「정보과부하」 노트의 정의 줄에는 (p. 122621)이, 실험 결과에는 (pp. 234-236)이 따라붙습니다. 이 두 장치가 없으면 카드는 감상이 되고, 있으면 반박할 수 있는 주장이 됩니다.',
-          },
-          {
-            title: '주의 — 원문 대조가 없으면 C 노트는 소문이 된다',
-            body:
-              '볼트의 논문 노트에는 원문을 의심한 흔적이 남아 있습니다. 조남재(1994)는 텍스트가 없는 스캔본 33쪽을 이미지로 한 장씩 읽었고, 표의 p값이 “0.37”로 인쇄됐는데 본문은 p<.0365라고 적혀 있다는 불일치까지 메모했습니다. 봉강호(2024)는 웹사이트 승산비 .768과 1.155가 exp(β)와 맞지 않는다며 ‘확인 필요’를 붙였습니다. AI에게 요약을 시키면 이런 불일치는 사라지고 매끄러운 문장만 남습니다. 그래서 이 신문의 3부는 요약문을 싣지 않고, 요약을 의심한 기록을 싣습니다.',
+            kicker: '읽는 법 · 원문 대조',
+            title: '같은 개념이 논문마다 다르게 쓰인다 — 그리고 요약을 의심하는 습관',
+            meta: '두 개념을 정리하며 원문과 대조한 기록',
+            facts: [
+              {
+                text:
+                  '생성형 AI라는 말부터가 그렇다. Oh·Park(2026)은 일반 이용자의 인지 부담을 설문으로 재고, 유기섭(2026)은 교실 안 협업 인식을 틀로 삼고, Liu(2024)·Yang(2025)·Klang(2026)은 생성형 AI를 이용 맥락이 아니라 실험 대상으로 두고 입력 조건에 따른 출력 변화를 잰다.',
+                source: '각 논문의 연구 설계',
+              },
+              {
+                text:
+                  '조남재(1994) 원문은 텍스트가 없는 스캔본 33쪽이라 한 장씩 이미지로 읽어야 했고, 그 과정에서 표에는 p값이 “0.37”로 인쇄됐는데 본문은 p<.0365라고 적힌 불일치가 드러났다.',
+                source: '논문 원문을 한 장씩 대조한 기록',
+              },
+              {
+                text:
+                  '봉강호(2024)에서도 웹사이트에 실린 승산비 .768과 1.155가 exp(β)와 맞지 않아 “확인 필요”를 붙여 두었다.',
+                source: '같은 대조 기록',
+              },
+            ],
+            views: [
+              '이 구분이 없으면 “AI가 정보과부하를 만든다”는 문장과 “AI가 긴 문맥을 못 읽는다”는 문장이 같은 주장처럼 인용된다. 둘은 다른 것을 잰 연구다.',
+              'AI에게 요약을 시키면 이런 불일치는 사라지고 매끄러운 문장만 남는다. 요약은 빨리 읽는 데 쓰고, 인용은 원문으로 확인하는 데 쓴다.',
+              '원문을 의심한 기록이 남아 있으면 그 개념은 반박할 수 있는 주장이 된다. 반박할 수 없는 개념은 회의에서 쓸 수 없다.',
+            ],
           },
         ],
         closing:
-          '3부의 결론은 짧습니다. 논문은 읽는 것이 아니라 뜯어 쓰는 것이고, 뜯는 최소 단위가 개념(C)입니다. 개념 하나에 근거 둘과 경계조건 하나가 붙으면 남의 연구가 내 판단 도구가 됩니다. 오늘 지면에 펼친 두 장은 그 작업이 이미 끝난 상태의 노트입니다.',
+          '좋은 논문은 결론을 남기지 않고 개념을 남깁니다. 개념 하나에 근거 둘과 경계조건 하나가 붙으면, 남의 연구가 내 판단 도구가 됩니다. 오늘 펼친 두 개념은 주제가 달라 보이지만, “이 숫자는 무엇을 잰 것인가”라는 같은 질문에서 만납니다.',
       },
 
       {
         no: '4부',
-        title: '이번 주의 인사이트 · 수업/사업 연결점',
+        title: '이번 주의 인사이트 — 측정되는 것, 기록되는 것, 사람의 자리',
         strap: '네 재료를 한 줄로 묶고, 다음 학기와 다음 사업으로 넘긴다',
         lead:
           '성과는 측정되는 곳에서 먼저 나고, 확산은 사람의 자리에서 결정됩니다. 그 자리를 만드는 일이 교육이고, 그 자리를 남기는 일이 기록입니다.',
         body: [
           '이번 주 네 재료는 서로 다른 층을 말합니다. 1부는 기술이 어디까지 갔고 어디서 막히는지, 2부는 그 막힌 자리에서 사람이 무엇을 하는지, 3부는 그 사람의 판단을 어떤 단위로 남길 것인지를 보여줍니다.',
           '겹치는 지점은 “측정”과 “기록”입니다. 불량률·검사시간·매출과 참여 인원·재구매율·임대료 — 숫자로 남는 것만 다음 판단의 근거가 됩니다. 그리고 숫자만으로는 다음 사람에게 건너가지 않습니다. 개념과 경계조건으로 정리해 두어야 두 번째 공장, 두 번째 지역, 두 번째 학기가 같은 시행착오를 반복하지 않습니다.',
-          '다음 호에서는 2027 스마트공장 접수에서 실제로 걸리는 지점(데이터 검증 단계, 주관기관 선택, 멘토단 자부담)을 다룹니다. 3부는 독자 질문을 받아 실제 논문 한 편을 C 단위로 뜯는 예시를 이어 갑니다.',
+          '다음 호에서는 2027 스마트공장 접수에서 실제로 걸리는 지점 — 데이터 검증 단계, 주관기관 선택, 멘토단 자부담 — 을 다룹니다. 3부는 독자 질문을 받아 논문 한 편을 개념 단위로 뜯는 예를 이어 갑니다.',
         ],
         closing:
-          '이 신문의 편집 원칙도 같습니다. 확인된 사실에는 출처와 연도를 붙이고, 해석은 해석이라고 밝히고, 확인되지 않은 것은 확인되지 않았다고 씁니다.',
+          '확인된 사실에는 출처와 연도를 붙이고, 해석은 해석이라고 밝히고, 확인되지 않은 것은 확인되지 않았다고 씁니다. 이 신문이 지키는 원칙도 같은 자리에서 나옵니다.',
       },
     ],
 
     insight: {
       line: '확산은 사람의 자리에서 결정되고, 그 자리는 개념 단위의 기록으로 남는다.',
       body: [
-        '수업은 그 기록을 만드는 훈련입니다. 2026년 2학기 창업컨설팅연구는 『AI 창업 퍼실리테이터』를 공통 코퍼스로 삼아 원문·해석·산출물의 3계층과 P·E·C 노트로 11회차를 마쳤습니다. 2027학기에는 같은 구조에 지역 현장 기록(변방의 북새통 인터뷰와 로컬 탐방기)을 E노트로 붙여, 학생이 자기 연구문제로 가져가게 할 계획입니다.',
+        '수업은 그 기록을 만드는 훈련입니다. 2026년 2학기 창업컨설팅연구는 『AI 창업 퍼실리테이터』를 공통 교재로 삼아, 인용한 원문과 AI가 만든 요약, 자기 해석을 가르는 일을 11회차에 걸쳐 연습했습니다. 2027학기에는 여기에 지역 현장의 인터뷰와 탐방 기록을 더해, 학생이 자기 연구문제로 가져가게 할 계획입니다.',
         '사업은 그 기록을 쓰는 일입니다. 언엑스랩은 제조 AX 실증에서 같은 원칙을 씁니다. 먼저 집계 기준을 맞추고, 그다음 도구를 붙입니다. 도구를 먼저 붙이면 매끄러운 보고서는 나오지만 현장의 예외는 사라집니다.',
       ],
       links: [
         {
           label: '2026-2 창업컨설팅연구 · 공개 강의안',
           href: '/ko/teaching/2026-fall-consulting-research/',
-          note: '3계층 구조와 C·P·E 노트, 11회차 흐름',
+          note: '11회차 수업 흐름과 공개 강의안',
         },
         {
           label: '창업대학원 2027 추가모집',
@@ -497,15 +560,15 @@ export const issue20261216: WeeklyIssue = {
       title: '편집자 노트 — 이 신문이 사실과 해석을 나누는 방식',
       body: [
         '확인된 사실에는 출처와 연도를 붙였습니다. 해석은 “해석·관점”으로 표시하고, 누가 해석했는지(현장에서 나온 진술인지, 이 신문의 판단인지)를 문장 안에서 구분했습니다.',
-        '2부의 근거는 두 곳입니다. 상혁 님이 직접 쓰고 네이버 블로그에 공개한 글 원문, 그리고 이명관 박사와 함께 쓴 『AI 창업 퍼실리테이터』(커뮤니케이션북스, 2026) 원고와 그 근거 논문입니다. 인터뷰에서 대표가 한 진술은 장부 확인을 뜻하지 않으므로, 진술과 확인된 기록을 문장에서 구분했습니다.',
-        '고객 컨설팅·멘토링 사례는 비밀유지 대상이므로 고객사명·과업·계약·장부 수치를 싣지 않았습니다. 확인되지 않은 수치와 출처는 쓰지 않았고, 비율·합계 가운데 계산으로 얻은 값은 “계산값”이라고 표시했습니다.',
-        '이 신문은 2026-12-16부터 매주 수요일 한 호씩 발행합니다. 지난 호는 주소가 /weekly/로 바뀌었고, 옛 /daily/ 주소는 자동으로 넘어갑니다.',
+        '2부의 근거는 두 곳입니다. 제가 직접 쓰고 네이버 블로그에 공개한 글 원문, 그리고 이명관 박사와 함께 쓴 『AI 창업 퍼실리테이터』(커뮤니케이션북스, 2026) 원고와 그 근거 논문입니다. 인터뷰에서 대표가 한 진술은 장부 확인을 뜻하지 않으므로, 진술과 확인된 기록을 문장에서 구분했습니다.',
+        '확인되지 않은 수치와 출처는 쓰지 않았습니다. 비율·합계 가운데 계산으로 얻은 값은 “계산값”이라고 표시했습니다.',
+        '이 신문은 2026-12-16 창간호를 시작으로 매주 수요일 한 호씩 발행합니다.',
       ],
     },
 
     sources: [
       {
-        group: '정부·공공',
+        group: '정부 발표·공고',
         items: [
           {
             label: '산업통상부, 「AI 전환 사업장 생산성 30%↑ 불량률 16%↓」(2026-08-04)',
@@ -522,7 +585,7 @@ export const issue20261216: WeeklyIssue = {
         ],
       },
       {
-        group: '보도',
+        group: '언론 보도',
         items: [
           {
             label: '연합뉴스, 「소상공인 10명 중 8명 AI 쓴다지만…대부분 기초·입문 단계」(2026-06-09)',
@@ -581,23 +644,6 @@ export const issue20261216: WeeklyIssue = {
         ],
       },
       {
-        group: '볼트 개념 노트 (Human Vault · 30_Resources)',
-        items: [
-          {
-            label: 'C_정보과부하.md — Papers/digests/concepts/ · level 변수 · 논문 3편 · 근거 verified·partial',
-          },
-          {
-            label: 'C_AI도입.md — Papers/digests/concepts/ · 논문 8편 · level 미분류',
-          },
-          {
-            label: 'C_생성형AI.md — Papers/digests/concepts/ · level 맥락 · 논문 19편 · 하위 C_AI에이전트',
-          },
-          {
-            label: 'T_인공지능과 일.md — 30_Resources/ · type: topic-map · 개념 허브 6개',
-          },
-        ],
-      },
-      {
         group: '블로그 원문 (blog.naver.com/gisoopa)',
         items: [
           {
@@ -623,13 +669,13 @@ export const issue20261216: WeeklyIssue = {
     label: 'Weekly launch issue · No. 1',
     headline: 'Technology amplifies. Diffusion is decided where people stand.',
     deck:
-      'Manufacturing AI now has measured results, but those numbers do not cross the factory wall. This week’s issue puts the evidence and the funding windows that are open (Part 1), Prof. Park’s own writing on the region together with “The AI Startup Facilitator” written with Dr Lee Myeong-gwan (Part 2), and the concept notes he built from papers in his vault (Part 3) on the same page. From today the paper appears every Wednesday.',
+      'Manufacturing AI now has measured results, but those numbers do not cross the factory wall. The launch issue puts the evidence and the funding windows that are open (Part 1), the way people in Jinju string work together and the boundaries drawn in “The AI Startup Facilitator” (Part 2), two concepts taken from recent papers — information overload, and how to read an AI adoption rate (Part 3), and the place where the four meet (Part 4) on one page. From today the paper appears every Wednesday.',
 
     summary: [
       'The 42 AI-factory sites audited by Korea’s Ministry of Trade, Industry and Energy averaged 30.1% higher productivity and 15.5% lower defect rates (4 August 2026). AI adoption among small and mid-sized manufacturers is 4.2% (KCCI survey of 504 manufacturers, Nov 2025).',
       'The 2027 “Manufacturing AI” smart-factory track covers 500 companies over 9 months, up to KRW 200m, with applications 7 Dec 2026 – 6 Jan 2027, 17:00 KST (MSS Notice 2026-637). Around X offers KRW 60bn for about 400 startups, applying in February 2027.',
       'In a generation-mixed local startup programme where 20 founders in their sixties and 22 university students shared a desk with an AI facilitator, average digital literacy rose from 2.607 to 4.250 (Song et al., 2024 · n=42).',
-      'Part 3 opens two concept notes Prof. Park built from papers in his Obsidian vault — “information overload” and “firm AI adoption” — exactly as they stand. AI adoption reads 5.8% of US firms (2017) and 7.2% of Korean firms (2022), and the note records why those figures cannot be compared directly.',
+      'Part 3 opens two concepts taken from recent papers. In a survey of 251 generative-AI users, information overload increased information avoidance (β=.737), and that avoidance was linked to creative problem-solving and adaptability rather than strategic thinking (Oh & Park, 2026). Firm-level AI adoption reads 5.8% in the US (2017, by firm) and 7.2% in Korea (2022); the condition that these surveys cannot be compared directly is part of the concept.',
     ],
 
     figures: [
@@ -658,12 +704,12 @@ export const issue20261216: WeeklyIssue = {
     sections: [
       {
         no: 'Part 1',
-        title: 'AI·AX and personal knowledge management — with the funding and R&D radar',
-        strap: 'Evidence of results, the bottleneck in diffusion, and the doors open right now, side by side',
+        title: 'AI·AX and personal knowledge management — evidence, the bottleneck, and doors now open',
+        strap: 'Results appear where things are measured; diffusion starts where they are recorded',
         lead:
           'Manufacturing AI has moved from “will it work” to “how much”. But while the results stay inside one factory wall, the factory next door still runs on human eyes and hands. This week’s Part 1 places three numbers, one standard, one semester of teaching and the two funding programmes now open on the same page.',
         body: [
-          'Two questions frame this part. How large are the results, really? And why do they not cross the wall? Without answers, a funding programme becomes a PDF and a course becomes a tool demo. That is why the funding radar now sits inside Part 1: the technology’s results and the money and people meant to buy them have to meet on the same page before a decision can stand.',
+          'Two questions frame this part. How large are the results, really? And why do they not cross the wall? Without answers, a funding programme becomes a PDF and a course becomes a tool demo. That is why the technology’s results sit beside the money and the people meant to buy them: a decision stands only where the two meet.',
         ],
         cases: [
           {
@@ -768,30 +814,30 @@ export const issue20261216: WeeklyIssue = {
             ],
           },
           {
-            kicker: 'Course record · PKM',
-            title: 'What one semester built — three layers of source, sense and output',
+            kicker: 'Course record · personal knowledge management',
+            title: 'What one semester taught — telling a source, a summary and your own reading apart',
             meta: 'Entrepreneurship Consulting Research, graduate course, fall 2026 · 11 sessions, completed',
             facts: [
               {
                 text:
-                  'Students built a personal research space in Obsidian with Claude Code, on three layers — sources (_raw_), knowledge (_wiki_), outputs — and three note types: P (publication), E (experience), C (concept). The semester ended with a research proposal.',
+                  'The course asked each student to build a research space of their own, and to separate literature, experience and concepts on the way to a research proposal.',
                 source: 'unxlab.org teaching page, 2026',
               },
               {
                 text:
-                  'The course used “The AI Startup Facilitator” (CommunicationBooks, 2026), written with Dr Lee Myeong-gwan, as its common corpus. The midterm assessed the LLM wiki and research agent they built; the final assessed a proposal written through it.',
+                  'The course used “The AI Startup Facilitator” (CommunicationBooks, 2026), written with Dr Lee Myeong-gwan, as its common corpus. The midterm assessed the knowledge wiki and research agent each student built; the final assessed a proposal written through it.',
                 source: 'same page · lecture deck',
               },
               {
                 text:
-                  'Separating quotation, AI summary and the student’s own reading, and tracing a claim back to the source text, were grading criteria. Structure and evidence were checked all semester through three routines: ingest, query, lint.',
+                  'Grading centred on telling a cited source, an AI summary and the student’s own reading apart: whether each claim had been traced back to the source text, and whether anything was asserted without evidence.',
                 source: 'same page',
               },
             ],
             views: [
               'Corporate AX and personal knowledge management face the same problem. Without the discipline of turning material into checkable knowledge, AI makes work faster and trust slower.',
               'What the course taught was an approval structure, not a tool. Without deciding what AI writes and what a person confirms, a record becomes a liability rather than an asset.',
-              'Part 3 unpacks for readers the C notes Prof. Park built from papers in his vault: why keeping one concept at a time becomes a working tool immediately.',
+              'What the semester left was not technique but the habit of doubting the basis of one’s own claim — the ground on which Part 3 reads concepts.',
             ],
           },
           {
@@ -841,9 +887,9 @@ export const issue20261216: WeeklyIssue = {
       {
         no: 'Part 2',
         title: 'Local startups and “The AI Startup Facilitator”',
-        strap: 'Two posts Prof. Park wrote himself, and three chapters of the book written with Dr Lee',
+        strap: 'How people in Jinju string work together, and what AI does in that place',
         lead:
-          'This part draws on two posts Prof. Park published on his Naver blog (blog.naver.com/gisoopa) and on “The AI Startup Facilitator” (CommunicationBooks, 2026), written with Dr Lee Myeong-gwan. The posts supply the grammar for seeing a region; the book shows how that grammar works in a classroom.',
+          'This part draws on two posts I published on my Naver blog (blog.naver.com/gisoopa) and on “The AI Startup Facilitator” (CommunicationBooks, 2026), written with Dr Lee Myeong-gwan. The posts supply the grammar for seeing a region; the book shows how that grammar works in a classroom.',
         body: [
           'The two posts sit at different layers: one distrusts the language policy uses, the other records a founder working in Jinju. The three chapters sit between them — how creativity emerges from an intersection (ch. 1), how to read a region’s deficits as structure rather than cost (ch. 2), and the boundary at which AI amplifies a person’s place instead of replacing it (ch. 4).',
           'Overlap them and one sentence remains: a region is not a name or an image but a trail of relationships and transactions; AI is a colleague that unfolds that trail faster, and it does not take over the seat of responsibility.',
@@ -853,7 +899,7 @@ export const issue20261216: WeeklyIssue = {
             kicker: 'Regional policy · critique',
             title: 'Why the “hip street” prescription poisons the patient — symbolic vs economic and social capital',
             meta:
-              'Prof. Park’s blog, “How the word hip kills a region” (25 Sep 2025) · blog.naver.com/gisoopa/224021045756',
+              'Blog, “How the word hip kills a region” (25 Sep 2025) · blog.naver.com/gisoopa/224021045756',
             facts: [
               {
                 text:
@@ -881,7 +927,7 @@ export const issue20261216: WeeklyIssue = {
             kicker: 'Jinju · local startup in the field',
             title: 'Local startup is stringing beads — 70-odd programmes from one Jinju travel company',
             meta:
-              'Prof. Park’s blog, “Local startup is stringing beads — Jinju, Beautiful Companion, Yang Jeong-suk” (11 Jul 2026) · interview at the Jinju Knowledge Industry Centre, 25 Jun 2026 (interviewer: Park Sang-hyeok)',
+              'Blog, “Local startup is stringing beads — Jinju, Beautiful Companion, Yang Jeong-suk” (11 Jul 2026) · interview at the Jinju Knowledge Industry Centre, 25 Jun 2026',
             facts: [
               {
                 text:
@@ -1011,77 +1057,140 @@ export const issue20261216: WeeklyIssue = {
 
       {
         no: 'Part 3',
-        title: 'Paper graphic view · reading through the vault’s C and T notes',
-        strap: 'Two concept notes built by reading and editing papers by hand, opened on this page exactly as they stand',
+        title: 'Two concepts taken from recent papers — information overload, and how to read an AI adoption rate',
+        strap: 'A good paper leaves behind a concept you can use for the next judgement',
         lead:
-          'This part is not a new essay but a page moved over. It opens two concept notes that Prof. Park assembled in his Obsidian vault (Human Vault) — “information overload” and “firm AI adoption” — and sets the topic note “AI and work” above them. Citations, page numbers and sample sizes are quoted as the notes record them.',
+          'Part 3 opens the concepts left by two recent papers: the information overload generative AI creates at work, and how to read a firm-level AI adoption rate. Each is one line of definition, two pieces of evidence and one boundary condition. Read the conditions attached to the number, and the concept becomes a tool for your own judgement rather than a summary of someone else’s.',
         body: [
-          'The vault has three layers. Paper notes (P) written from the source sit in the Papers/digests folder, some two hundred of them. Above them, concept notes (C) gather in Papers/digests/concepts. At the top are topic notes (T). The first line of T_AI and work is a single question: “Which tasks does AI support, and how should judgement and responsibility be divided?” Under it sit six concept hubs — generative AI, AI literacy, human-AI collaboration, reliance on AI, AI non-use, and metacognition.',
-          'Every concept note carries a level. “Generative AI” is context, “information overload” is a variable, “human-AI collaboration” is a construct. The label is not decoration: it says at which layer the concept is used. A context concept is the umbrella that holds several variables, a variable is something that can be measured into a number, and a construct gathers variables into one explanation. In the same folder, “firm AI adoption” is still marked unclassified — the note records that the author himself has not settled it.',
+          'Memorise only the conclusion of a paper and little remains. Hold one concept and you know where to look the next time the same question appears. Both concepts this week stand in that place: one measures the point at which a person can no longer carry the material, the other measures how much “firms use AI” really is.',
+          'Side by side, they meet in a single question: what does this number measure? The survey of 251 users measured the burden a person feels, not the volume of information; 5.8% and 18.2% come from the same study with the denominator changed. A ratio that does not name its denominator cannot become a claim.',
         ],
-        points: [
+        cases: [
           {
-            title: 'Metaphor — T is the map’s title, C is a city, P is a building',
-            body:
-              'Read a paper and memorise its conclusion, and you have finished a travelogue with one photograph. This vault is built differently. On the map called “AI and work” there are six cities, and buildings attach to each. The city “information overload” holds three papers; “generative AI” holds nineteen. Three is not a shortage but a narrow dig, and nineteen means the argument has been fought over. When a new paper arrives, you see which city the building belongs to first.',
+            kicker: 'Concept 1 · information overload',
+            title: 'More information does not make a better judgement',
+            meta: 'Oh & Park (2026), IEEE Access 14, 122620–122631 · Cho Nam-jae (1994), Korean Journal of Management Information Systems 4(2), 214–246',
+            facts: [
+              {
+                text:
+                  'Information overload is the state in which the volume of information exceeds a person’s cognitive processing limit (Oh & Park, 2026, p. 122621).',
+                source: 'Oh & Park (2026)',
+              },
+              {
+                text:
+                  'In a survey of 251 generative-AI users, overload increased information avoidance (β=.737, R²=.543), and that avoidance was positively related to creative problem-solving (β=.242) and adaptability (β=.208) but not to strategic thinking (β=.083, p=.190).',
+                source: 'same paper',
+              },
+              {
+                text:
+                  'An experiment from 32 years earlier points the same way. Giving 104 MBA students 4, 9 or 14 attributes produced the best categorisation at 9, with no further gain at 14 (Cho, 1994, pp. 234-236).',
+                source: 'Cho (1994)',
+              },
+              {
+                text:
+                  'The boundary condition: more computing power did not change the amount of data at which people perceived overload (same paper, p. 241).',
+                source: 'Cho (1994), p. 241',
+              },
+            ],
+            views: [
+              'That more information does not improve judgement is a problem of people, not of tools. No matter how good summarising and search become, the amount one person can hold at once stays the same.',
+              'Call avoidance laziness and the conversation ends; call it allocation of resources and the design begins. Deciding what to read first and what not to read is judgement, not idleness.',
+              'So using an AI-written summary as the reason not to read everything is rational — provided you check separately what the summary left out.',
+            ],
+            line: '“Better tools do not remove the human limit.”',
           },
           {
-            title: 'A real C note 1 — “information overload”, a variable with three papers',
-            body:
-              'Definition — a state in which the volume of information exceeds a person’s cognitive processing limit (Oh & Park, 2026, p. 122621). Evidence — in a survey of 251 generative-AI users, overload increased information avoidance (β=.737, R²=.543), and that avoidance in turn was positively related to creative problem-solving (β=.242) and adaptability (β=.208) but not to strategic thinking (β=.083, p=.190). A second piece of evidence is an experiment from 32 years earlier: giving 104 MBA students 4, 9 or 14 attributes produced the best categorisation at 9, with no further gain at 14 (Cho, 1994, pp. 234-236). Boundary — more computing power did not change the amount of data at which people perceived overload (same paper, p. 241). Better tools do not remove the human limit. Where to use it today — explain in a meeting why an AI-written summary need not be read in full, and call information avoidance resource allocation rather than laziness.',
+            kicker: 'Concept 2 · AI adoption rate',
+            title: 'Between 5.8% and 18.2% — a ratio becomes a claim only when it names its denominator',
+            meta: 'McElheran et al. (2023, NBER WP 31788 · published 2024, JEMS 33(2)) · Bong Kang-ho (2024), Informatization Policy 31(3), 34–47',
+            facts: [
+              {
+                text:
+                  'Firm AI adoption is recorded as 1 if the firm uses AI technology or services in its work, otherwise 0 (Bong, 2024, p. 37).',
+                source: 'Bong (2024)',
+              },
+              {
+                text:
+                  'In the United States only 5.8% of firms used AI in production in 2017 — but 18.2% when weighted by employment (McElheran et al., 2023, NBER WP 31788; published 2024, JEMS 33(2)). Counted by firm it is small; counted by worker it is large.',
+                source: 'McElheran et al. (2023/2024)',
+              },
+              {
+                text:
+                  'In Korea, among 11,601 firms in the 2022 Informatization Survey the mean was 7.2%. Firms that had already adopted more other intelligent information technologies (odds ratio 2.844) and larger firms (2.399) were more likely to adopt AI as well (Bong, 2024, p. 41).',
+                source: 'Bong (2024)',
+              },
+              {
+                text:
+                  'Boundary condition — surveys differ in the scope of AI, the test of use, the denominator and the weighting, so adoption rates are not compared as they stand. Part 1’s 4.2% (SME manufacturers, 2025 survey) and this 7.2% (all firms, 2022 survey) do not measure the same thing.',
+                source: 'a judgement from comparing each survey’s definitions',
+              },
+            ],
+            views: [
+              '5.8% and 18.2% are two faces of one study. Few firms use AI, but those firms carry a large share of employment. Miss that, and both “only 6% of America uses AI” and “America is already at 18%” become arguable.',
+              'Korea’s 7.2% reads the same way. That firms already using other intelligent information technologies were likelier to adopt AI too means AI does not arrive alone; it attaches first where data and systems are ready.',
+              'That is why a business plan says “which cell of our process we touch first” rather than “our firm’s AI adoption rate”. A ratio explains an industry; a process makes a decision.',
+            ],
+            line: '“A ratio becomes a claim only when it names its denominator.”',
           },
           {
-            title: 'A real C note 2 — “firm AI adoption”, eight papers and no settled level',
-            body:
-              'Definition — 1 if the firm uses AI technology or services in its work, otherwise 0 (Bong, 2024, p. 37). Evidence — in the United States, only 5.8% of firms used AI in production in 2017, but 18.2% when weighted by employment (McElheran et al., 2023, NBER WP 31788; published 2024, JEMS 33(2)). Size is the adoption rate. In Korea, among 11,601 firms in the 2022 Informatization Survey the mean was 7.2%, and firms that had already adopted more other intelligent information technologies (odds ratio 2.844) and larger firms (2.399) were more likely to adopt AI as well (Bong, 2024, p. 41). Boundary — surveys differ in the scope of AI, the test of use, the denominator and the weighting, so adoption rates are not compared as they stand (the vault note’s own judgement). Part 1’s 4.2% (SME manufacturers, 2025 survey) and this 7.2% (all firms, 2022 survey) do not measure the same thing. Where to use it today — replace “our firm’s AI adoption rate” in a business plan with “which cell of our process we touch first”.',
-          },
-          {
-            title: 'The hub note “generative AI” — context, nineteen papers, and “differences in use”',
-            body:
-              'The hub note has a section other notes lack: differences in use. It states up front that the same concept is used differently from paper to paper. Oh & Park (2026) measure the cognitive burden of ordinary users by survey; Yu (2026) uses classroom collaboration as a frame; Liu (2024), Yang (2025) and Klang (2026) treat generative AI not as a setting but as the object of experiment, measuring how outputs change with input conditions. Without that distinction, “AI creates information overload” and “AI cannot read long context” get cited as the same claim. The note hangs them on different branches.',
-          },
-          {
-            title: 'The four-line C card — the form the vault actually uses',
-            body:
-              '1) One line of definition — “___ is ___.” 2) Two pieces of evidence — one publication and one experience, side by side. 3) One line of boundary — “this holds only when ___.” 4) Where to use it — “in this week’s ___ meeting I will ask ___.” The vault adds two devices. First, level, number of papers and evidence status (verified or partial) at the top of the note. Second, a page number on every claim: (p. 122621) on the definition line, (pp. 234-236) on the experiment. Without them a card is an impression; with them it is a claim that can be argued with.',
-          },
-          {
-            title: 'Caution — without checking the source, a C note is a rumour',
-            body:
-              'The paper notes keep the traces of doubting the source. Cho (1994) was a 33-page scan with no text layer, read page by page as images, and the note records that a table prints “0.37” for a p-value while the text says p<.0365. Bong (2024) is marked “needs checking” because the website odds ratios .768 and 1.155 do not match exp(β). Ask an AI for a summary and those inconsistencies vanish, leaving smooth sentences. That is why this part prints the record of doubting the summary rather than the summary itself.',
+            kicker: 'How to read · checking the source',
+            title: 'The same concept is used differently from paper to paper — and the habit of doubting a summary',
+            meta: 'a record of checking the source text while assembling both concepts',
+            facts: [
+              {
+                text:
+                  'Start with the phrase “generative AI”. Oh & Park (2026) measure the cognitive burden of ordinary users by survey; Yu (2026) uses classroom collaboration as a frame; Liu (2024), Yang (2025) and Klang (2026) treat generative AI not as a setting but as the object of experiment, measuring how outputs change with input conditions.',
+                source: 'research design of each paper',
+              },
+              {
+                text:
+                  'Cho (1994) exists only as a 33-page scan with no text layer, so it had to be read page by page as images; that check turned up an inconsistency — a table prints “0.37” for a p-value while the text says p<.0365.',
+                source: 'record of checking the printed source page by page',
+              },
+              {
+                text:
+                  'In Bong (2024) too, the website odds ratios of .768 and 1.155 do not match exp(β), and the discrepancy is kept as “needs checking”.',
+                source: 'same record',
+              },
+            ],
+            views: [
+              'Without that distinction, “AI creates information overload” and “AI cannot read long context” get cited as the same claim. They measure different things.',
+              'Ask an AI for a summary and those inconsistencies vanish, leaving smooth sentences. Use the summary to read quickly; use the source to quote.',
+              'A concept with a record of doubting its source becomes a claim someone can argue with. A concept nobody can argue with cannot be used in a meeting.',
+            ],
           },
         ],
         closing:
-          'Part 3 ends briefly. A paper is not to be read but taken apart, and the smallest unit of taking apart is the concept. One concept with two pieces of evidence and one boundary turns someone else’s research into a tool for your own judgement. The two notes on this page are that work already finished.',
+          'A good paper does not leave a conclusion behind; it leaves a concept. One concept with two pieces of evidence and one boundary condition turns someone else’s research into a tool for your own judgement. The two concepts on this page look like different subjects, but they meet in the same question: what does this number measure?',
       },
 
       {
         no: 'Part 4',
-        title: 'This week’s insight · teaching and project links',
+        title: 'This week’s insight — what is measured, what is recorded, and where people stand',
         strap: 'Four materials on one line, handed to the next semester and the next project',
         lead:
           'Results appear where things are measured, and diffusion is decided where people stand. Building that place is teaching; keeping it is recording.',
         body: [
           'This week’s four materials speak at different layers: how far the technology has come and where it catches, what people do in that caught place, and in what unit their judgement should be kept.',
           'The overlap is measurement and record. Defect rate, inspection time, revenue, participants, repeat orders, rent — only what is recorded becomes the basis of the next decision. And numbers alone do not cross to the next person: only concepts with boundary conditions keep a second factory, a second region or a second semester from repeating the same trial and error.',
-          'The next issue follows where the 2027 smart-factory application actually catches — the data-validation stage, choosing a managing institution, the mentor programme’s self-funding. Part 3 continues with a real paper taken apart in C units, using a reader’s question.',
+          'The next issue follows where the 2027 smart-factory application actually catches — the data-validation stage, choosing a managing institution, the mentor programme’s self-funding. Part 3 continues with a real paper taken apart in concepts, using a reader’s question.',
         ],
         closing:
-          'The editorial rule is the same: facts carry a source and a year, interpretation is labelled as interpretation, and what was not confirmed is written as unconfirmed.',
+          'Facts carry a source and a year, interpretation is labelled as interpretation, and what was not confirmed is written as unconfirmed. The rule this paper keeps comes from the same place.',
       },
     ],
 
     insight: {
       line: 'Diffusion is decided where people stand, and that place is kept as a record in concept units.',
       body: [
-        'Teaching is the training that produces that record. The fall 2026 course used “The AI Startup Facilitator” as its common corpus and finished 11 sessions on the three layers — sources, sense, outputs — with P·E·C notes. In 2027 the same structure will carry regional field records (Frontier Buksaetong interviews and local travel notes) as E notes, so students can take them into their own research questions.',
+        'Teaching is the training that produces that record. The fall 2026 course used “The AI Startup Facilitator” as its common corpus and spent 11 sessions practising the separation of a cited source, an AI summary and one’s own reading. In 2027 the same course will add regional field records — interviews and local travel notes — so students can take them into their own research questions.',
         'Business is where the record is used. UNXLab applies the same rule to manufacturing AX pilots: fix the counting standard first, then attach the tools. Attach the tools first and you get a smooth report while the exceptions at the shop floor disappear.',
       ],
       links: [
         {
           label: 'Entrepreneurship Consulting Research · public lesson plans',
           href: '/en/teaching/2026-fall-consulting-research/',
-          note: 'Three layers, P·E·C notes, 11 sessions',
+          note: '11 sessions and the public lesson plans',
         },
         {
           label: 'Graduate School of Entrepreneurship · 2027 additional intake',
@@ -1100,15 +1209,15 @@ export const issue20261216: WeeklyIssue = {
       title: 'Editor’s note — how this paper separates fact from interpretation',
       body: [
         'Confirmed facts carry a source and a year. Interpretation is marked as such, and the text distinguishes what was said in the field from this paper’s own judgement.',
-        'Part 2 rests on two sources: the text of posts Prof. Park wrote and published on his Naver blog, and “The AI Startup Facilitator” (CommunicationBooks, 2026), written with Dr Lee Myeong-gwan, together with the research behind it. A statement made by a founder in an interview is not a confirmed ledger figure, so the text marks which is which.',
-        'Client consulting and mentoring cases are confidential: no client names, scopes, contracts or ledger figures appear. Unverified figures and sources are not used; ratios and totals obtained by calculation are marked as calculations.',
-        'This paper has been published every Wednesday since 16 December 2026. Past issues moved to /weekly/, and old /daily/ addresses redirect automatically.',
+        'Part 2 rests on two sources: the text of posts I wrote and published on my Naver blog, and “The AI Startup Facilitator” (CommunicationBooks, 2026), written with Dr Lee Myeong-gwan, together with the research behind it. A statement made by a founder in an interview is not a confirmed ledger figure, so the text marks which is which.',
+        'Unverified figures and sources are not used; ratios and totals obtained by calculation are marked as calculations.',
+        'This paper begins with the launch issue of 16 December 2026 and appears every Wednesday.',
       ],
     },
 
     sources: [
       {
-        group: 'Government and public',
+        group: 'Government releases and notices',
         items: [
           {
             label: 'MOTIE, AI-factory sites: 30% productivity, 16% fewer defects (4 Aug 2026)',
@@ -1180,23 +1289,6 @@ export const issue20261216: WeeklyIssue = {
           {
             label: 'Bong Kang-ho, “Determinants of AI technology adoption by Korean firms”, Informatization Policy 31(3), 34–47, 2024',
             href: 'https://doi.org/10.22693/NIAIP.2024.31.3.034',
-          },
-        ],
-      },
-      {
-        group: 'Vault concept notes (Human Vault · 30_Resources)',
-        items: [
-          {
-            label: 'C_정보과부하.md — Papers/digests/concepts/ · level: variable · 3 papers · evidence verified/partial',
-          },
-          {
-            label: 'C_AI도입.md — Papers/digests/concepts/ · 8 papers · level unclassified',
-          },
-          {
-            label: 'C_생성형AI.md — Papers/digests/concepts/ · level: context · 19 papers · narrower C_AI에이전트',
-          },
-          {
-            label: 'T_인공지능과 일.md — 30_Resources/ · type: topic-map · 6 concept hubs',
           },
         ],
       },

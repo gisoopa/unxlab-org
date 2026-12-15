@@ -157,9 +157,9 @@ const ui = {
       tagline: '매주 수요일, 지역과 기술의 접점을 한 장에 정리합니다',
       title: '주간 웹신문',
       lead:
-        '매주 수요일 한 호씩 발행하는 큐레이션 신문입니다. 1부 AI·AX와 개인지식관리(지원사업·R&D 레이더 포함), 2부 지역창업과 《AI 창업 퍼실리테이터》, 3부 논문 그래픽뷰 — C 단위로 읽기, 4부 인사이트와 수업·사업 연결점을 확인된 사실과 해석으로 나눠 싣습니다.',
+        '매주 수요일 한 호씩 발행하는 큐레이션 신문입니다. 1부 AI·AX와 개인지식관리(지원사업·R&D 레이더 포함), 2부 지역창업과 《AI 창업 퍼실리테이터》, 3부 논문에서 건진 개념, 4부 인사이트와 수업·사업 연결점을 확인된 사실과 해석으로 나눠 싣습니다.',
       latest: '이번 주 호',
-      archive: '지난 호',
+      archive: '호 아카이브',
       archiveLead: '날짜를 누르면 그 주의 호가 열립니다. 발행일은 수요일입니다.',
       readIssue: '이 호 읽기',
       allIssues: '웹신문 목록',
@@ -330,9 +330,9 @@ const ui = {
       tagline: 'Every Wednesday, where the region meets technology — in one issue',
       title: 'Weekly paper',
       lead:
-        'A curated paper published every Wednesday: AI and AX with personal knowledge management (including the funding and R&D radar), local startups and “The AI Startup Facilitator”, a paper graphic view read in C units, and the links back to teaching and projects — with facts and interpretation kept apart.',
+        'A curated paper published every Wednesday: AI and AX with personal knowledge management (including the funding and R&D radar), local startups and “The AI Startup Facilitator”, concepts taken from recent papers, and the links back to teaching and projects — with facts and interpretation kept apart.',
       latest: 'This week’s issue',
-      archive: 'Past issues',
+      archive: 'Issue archive',
       archiveLead: 'Choose a date to open that week’s issue. Issues are published on Wednesdays.',
       readIssue: 'Read this issue',
       allIssues: 'All issues',
