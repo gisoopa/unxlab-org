@@ -8,6 +8,23 @@ interface Props {
 
 const { lang } = Astro.props;
 const ko = lang === 'ko';
+const programmeLinks = [
+  {
+    title: { ko: '창업학과 소개', en: 'About the department' },
+    note: { ko: '석사과정의 교육 대상과 특징', en: 'Who the programme serves and how it works' },
+    url: 'https://www.gnu.ac.kr/gsb/cm/cntnts/cntntsView.do?mi=6822&cntntsId=3697',
+  },
+  {
+    title: { ko: '교육과정과 교과목', en: 'Curriculum and courses' },
+    note: { ko: '기업가정신, 비즈니스모델 개발, 창업컨설팅과 코칭 등', en: 'Entrepreneurship, business model development, and consulting and coaching' },
+    url: 'https://www.gnu.ac.kr/gsb/cm/cntnts/cntntsView.do?mi=2675&cntntsId=1952',
+  },
+  {
+    title: { ko: '이수·학위 요건', en: 'Credits and degree requirements' },
+    note: { ko: '논문·무논문 과정의 이수 기준과 자격시험', en: 'Thesis and non-thesis routes and qualifying exams' },
+    url: 'https://www.gnu.ac.kr/gsb/cm/cntnts/cntntsView.do?mi=2676&cntntsId=1953',
+  },
+];
 ---
 
 <article class="recruit-detail" id={gsb2027.anchor} aria-labelledby="gsb-2027-detail-title">
@@ -36,15 +53,40 @@ const ko = lang === 'ko';
     </p>
   </header>
 
-  <section class="recruit-sample" aria-labelledby="recruit-sample-title">
-    <h3 id="recruit-sample-title">{ko ? '공개 수업 사례 · 창업컨설팅연구' : 'Sample lesson · Entrepreneurship Consulting Research'}</h3>
-    <p>{ko
-      ? '박상혁 교수의 공개 강의안입니다. AI 요약과 원문을 구분하는 검증 규칙을 정하고, 다음 연구에서 다시 활용할 수 있도록 자료 폴더와 인덱스 초안을 만듭니다.'
-      : 'In this public lesson by Prof. Park, students set rules for checking AI summaries against sources and draft a folder structure and index they can reuse in later research.'}</p>
-    <a href={`/${lang}/teaching/2026-fall-consulting-research/week-03/`}>
-      {ko ? '학습목표·활동·산출물 보기' : 'View goals, activities and the assignment'} →
-    </a>
-  </section>
+  <div class="recruit-overview">
+    <figure class="recruit-poster" aria-label={ko ? '2027학년도 추가모집 홍보 포스터' : '2027 additional intake poster'}>
+      <p class="recruit-poster__eyebrow">{ko ? '2027학년도 신입생 추가모집' : '2027 ADDITIONAL INTAKE'}</p>
+      <p class="recruit-poster__school">{ko ? '경상국립대학교' : 'Gyeongsang National University'}</p>
+      <p class="recruit-poster__title">{ko ? '창업대학원' : 'Graduate School of Entrepreneurship'}</p>
+      <p class="recruit-poster__degree">{ko ? '창업학과 석사과정' : 'Master’s programme in Entrepreneurship'}</p>
+      <dl class="recruit-poster__dates">
+        {gsb2027.schedule.map((row) => (
+          <div>
+            <dt>{row.label[lang]}</dt>
+            <dd>{row.period[lang]}</dd>
+          </div>
+        ))}
+      </dl>
+      <figcaption>{ko ? '한국시간 기준 · 지원 전 학교 공식 공지 확인' : 'Times are in KST. Check the official notice before applying.'}</figcaption>
+    </figure>
+
+    <section class="recruit-overview__guide" aria-labelledby="gsb-2027-programme-title">
+      <h3 id="gsb-2027-programme-title">{ko ? '창업학과에서 무엇을 배우나요?' : 'What will I study?'}</h3>
+      <p>{ko
+        ? '창업을 준비하거나 초기 사업을 운영하면서 아이디어를 구체화하고 싶은 분이 살펴볼 만한 석사과정입니다. 다른 기업의 창업사례를 분석하고, 팀 프로젝트에서 내 아이디어의 고객과 수익구조를 검토해 사업모델로 발전시킵니다.'
+        : 'This master’s programme is worth exploring if you are preparing to start a venture or developing an early-stage business. Study how other ventures began, then use a team project to refine your target customer and revenue model.'}</p>
+      <p class="small muted">{ko ? '지원 자격과 제출 방법은 공식 모집요강에서, 교과목과 이수 기준은 아래 학교 자료에서 확인할 수 있습니다.' : 'Check the official notice for eligibility and how to submit documents. The university pages below cover courses and degree requirements.'}</p>
+      <ul class="recruit-guide__links">
+        {programmeLinks.map((link) => (
+          <li>
+            <a href={link.url}>{link.title[lang]} →</a>
+            <span>{link.note[lang]}</span>
+          </li>
+        ))}
+      </ul>
+      {lang === 'en' && <p class="small muted">The official resources above are in Korean.</p>}
+    </section>
+  </div>
 
   <div>
     <div class="recruit-detail__body">
@@ -87,11 +129,61 @@ const ko = lang === 'ko';
       <p class="small muted recruit-detail__note">{gsb2027.note[lang]}</p>
     </div>
   </div>
+  <section class="recruit-sample" aria-labelledby="recruit-sample-title">
+    <p class="card__kicker">{ko ? '교수 소개 · 공개 강의' : 'Faculty profile · Public lesson'}</p>
+    <h3 id="recruit-sample-title">{ko ? '박상혁 교수' : 'Professor Sang Hyeok Park'}</h3>
+    <p>{ko
+      ? '경상국립대학교 교수로 창업대학원에 겸무합니다. 디자인씽킹과 비즈니스모델 개발을 가르치고, 지역에서 창업가가 기회를 찾고 사업을 키워가는 과정과 AI가 연구·협업 방식을 어떻게 바꾸는지 연구합니다.'
+      : 'A professor at Gyeongsang National University with a joint appointment at the Graduate School of Entrepreneurship, Park teaches design thinking and business model development. His research explores how entrepreneurs identify opportunities and grow ventures in their regions, and how AI shapes research and collaboration.'}</p>
+    <p>{ko
+      ? '공개 강의 「창업컨설팅연구」에서는 AI 요약을 원문과 대조하는 기준을 정하고, 다음 연구에서 다시 쓸 수 있는 자료 폴더와 인덱스를 설계합니다.'
+      : 'In the public lesson from Entrepreneurship Consulting Research, students practise checking AI summaries against original sources and design a research folder and index they can reuse.'}</p>
+    <div class="recruit-sample__links">
+      <a href={`/${lang}/teaching/2026-fall-consulting-research/week-03/`}>{ko ? '공개 강의 보기' : 'View the public lesson'} →</a>
+      <a href={`/${lang}/research/`}>{ko ? '연구·논문 보기' : 'View research and publications'} →</a>
+    </div>
+  </section>
 </article>
 
 <style>
-  .recruit-sample {
+
+  .recruit-overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
     margin: 0 0 1.5rem;
+    align-items: start;
+  }
+  @media (min-width: 52rem) {
+    .recruit-overview { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+  }
+  .recruit-poster {
+    margin: 0;
+    padding: clamp(1.1rem, 4vw, 2rem);
+    border-radius: var(--radius-sm);
+    color: #f8fafc;
+    background: radial-gradient(ellipse at top right, #1b4360, transparent 55%), #102338;
+    overflow-wrap: anywhere;
+  }
+  .recruit-poster p { margin: 0; }
+  .recruit-poster__eyebrow { color: #93e4e1; font-size: .8rem; letter-spacing: .07em; font-weight: 700; }
+  .recruit-poster__school { padding-top: 1.2rem; font-weight: 700; font-size: .98rem; }
+  .recruit-poster__title { font-size: clamp(1.6rem, 4vw, 2.5rem); line-height: 1.16; font-weight: 800; }
+  .recruit-poster__degree { padding-top: .45rem; color: #dbeafe; }
+  .recruit-poster__dates { margin: 1.25rem 0 .75rem; }
+  .recruit-poster__dates div { padding: .55rem 0; border-top: 1px solid #56738d; }
+  .recruit-poster__dates dt { font-size: .79rem; color: #bceeed; font-weight: 700; }
+  .recruit-poster__dates dd { margin: 0; font-size: .9rem; }
+  .recruit-poster figcaption { font-size: .75rem; color: #dbeafe; }
+  .recruit-overview__guide { padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+  .recruit-overview__guide h3 { margin: 0 0 .55rem; }
+  .recruit-guide__links { list-style: none; padding: 0; margin: .8rem 0 0; }
+  .recruit-guide__links li { border-top: 1px solid var(--line); padding: .55rem 0; }
+  .recruit-guide__links a, .recruit-sample__links a { text-decoration: underline; text-underline-offset: .18em; }
+  .recruit-guide__links span { display: block; margin-top: .15rem; font-size: .875rem; }
+  .recruit-sample__links { display: flex; flex-wrap: wrap; gap: .5rem 1.15rem; }
+  .recruit-sample {
+    margin: 1.5rem 0 0;
     padding: 1rem;
     border: 1px solid var(--line);
     border-radius: var(--radius-sm);
