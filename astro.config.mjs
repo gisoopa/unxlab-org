@@ -12,8 +12,9 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      // 준비 중 페이지·404는 검색엔진 색인 대상에서 제외
-      filter: (page) => !page.includes('/404') && !page.includes('/lab'),
+      // 준비 중 페이지·404·옛 주소 리다이렉트는 검색엔진 색인 대상에서 제외
+      filter: (page) =>
+        !page.includes('/404') && !page.includes('/lab') && !/\/[a-z]{2}\/daily(\/|$)/.test(new URL(page).pathname),
       i18n: {
         defaultLocale: 'ko',
         locales: { ko: 'ko-KR', en: 'en-US' },
