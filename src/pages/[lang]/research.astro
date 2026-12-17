@@ -56,7 +56,7 @@ const works =
 const tracks = ko
   ? [
       {
-        label: 'Track 01 · 예비 대학원생',
+        label: 'Track 01',
         title: '예비 대학원생',
         body: '창업대학원 창업학과와 산업경영·기술경영 대학원 과정에서 함께 연구할 사람을 찾습니다. 수업의 재료는 지역의 실제 문제입니다.',
         expects: [
@@ -67,7 +67,7 @@ const tracks = ko
         topics: '로컬창업 생태계 · 기업가정신 교육 · AI 활용 업무혁신(AX)',
       },
       {
-        label: 'Track 02 · 지역·현장 연구 파트너',
+        label: 'Track 02',
         title: '지역·현장 연구 파트너',
         body: '기관·연구자와 함께 지역 창업·문화 생태계와 공공정책을 연구합니다. 현장 조사부터 공동 집필까지 같이 합니다.',
         expects: [
@@ -78,7 +78,7 @@ const tracks = ko
         topics: '지역 창업·문화 생태계 · 지방소멸 · 정책 설계',
       },
       {
-        label: 'Track 03 · 기업 AX·PoC 협력',
+        label: 'Track 03',
         title: '기업 AX·PoC 협력',
         body: '제조·유통 기업의 업무가 AI로 바뀌는 과정을 작은 실증으로 확인합니다. 실증과 계약은 별도 법인 주식회사 언엑스랩에서 진행합니다.',
         expects: [
@@ -91,7 +91,7 @@ const tracks = ko
     ]
   : [
       {
-        label: 'Track 01 · Prospective graduate students',
+        label: 'Track 01',
         title: 'Prospective graduate students',
         body: 'We are looking for people to research with us in the Graduate School of Entrepreneurship and in the industrial management and MOT graduate programs. The material is real regional problems.',
         expects: [
@@ -102,7 +102,7 @@ const tracks = ko
         topics: 'Local startup ecosystems · entrepreneurship education · AI work transformation (AX)',
       },
       {
-        label: 'Track 02 · Regional and field research partners',
+        label: 'Track 02',
         title: 'Regional and field research partners',
         body: 'With institutions and researchers we study regional startup and culture ecosystems and public policy, from field research through to joint writing.',
         expects: [
@@ -113,7 +113,7 @@ const tracks = ko
         topics: 'Regional startup and culture ecosystems · regional decline · policy design',
       },
       {
-        label: 'Track 03 · Corporate AX and PoC',
+        label: 'Track 03',
         title: 'Corporate AX and PoC partnerships',
         body: 'We test how AI changes the actual work of manufacturing and retail firms, in small pilots. Pilots and contracts are run by the separate company UnXLab Co., Ltd.',
         expects: [
@@ -282,7 +282,7 @@ const metricLine = scholar.metrics
         {
           tracks.map((track) => (
             <article class="principle">
-              <p class="card__kicker">{track.label}</p>
+              <p class="card__kicker" style="text-transform:none">{track.label}</p>
               <h3 style="margin-top:0.5rem">{track.title}</h3>
               <p>{track.body}</p>
               <p class="small" style="margin-bottom:0.3rem">
