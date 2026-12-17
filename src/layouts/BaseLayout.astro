@@ -23,8 +23,8 @@ const defaultShareImage = {
   path: '/images/og-unxlab.png',
   alt:
     lang === 'ko'
-      ? 'UNXLab · 박상혁 연구실 — Your Next Transformation'
-      : 'UNXLab · Sang Hyeok Park Lab — Your Next Transformation',
+      ? 'UnXLab · 박상혁 연구실 — Your Next Transformation'
+      : 'UnXLab · Sang Hyeok Park Lab — Your Next Transformation',
 };
 const image = shareImage ?? defaultShareImage;
 const shareImageUrl = new URL(image.path, site.url).href;
@@ -96,7 +96,7 @@ const personSchema = {
     }
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="UNXLab" />
+    <meta property="og:site_name" content="UnXLab" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />

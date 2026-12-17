@@ -46,7 +46,7 @@ const articleSchema = {
     affiliation: { '@type': 'CollegeOrUniversity', name: site.university.en },
     url: new URL(localePath(lang), site.url).href,
   },
-  publisher: { '@type': 'Organization', name: 'UNXLab', url: site.url },
+  publisher: { '@type': 'Organization', name: 'UnXLab', url: site.url },
   mainEntityOfPage: new URL(weeklyHref(lang, issue.date), site.url).href,
 };
 ---

@@ -54,7 +54,7 @@ const works =
 
 <BaseLayout
   lang={lang}
-  title={`${R.title} · ${lang === 'ko' ? 'UNXLab 박상혁 연구실' : 'UNXLab'}`}
+  title={`${R.title} · ${lang === 'ko' ? 'UnXLab 박상혁 연구실' : 'UnXLab'}`}
   description={R.lead}
 >
   <PageHead
@@ -166,6 +166,11 @@ const works =
       <div class="note-box note-box--teal">
         <p><strong>{site.network.beautifulVillage.name[lang]}</strong></p>
         <p>{R.networkBody}</p>
+        <p class="small muted">
+          {lang === 'ko'
+            ? '위치: 내동캠퍼스(진주시 내동면) · 박상혁 교수 연구실(가좌캠퍼스)과 별도 운영'
+            : 'Location: Naedong Campus (Naedong-myeon, Jinju) — run separately from Prof. Park’s lab on Gajwa Campus.'}
+        </p>
         <p>
           <a href={site.network.beautifulVillage.url} rel="noopener" target="_blank">
             {R.openNetwork} ↗

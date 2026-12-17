@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
-// UNXLab.org — 박상혁 연구실 (Sang Hyeok Park Lab)
+// UnXLab.org — 박상혁 연구실 (Sang Hyeok Park Lab)
 // 정적 사이트(Astro) → Cloudflare Pages 배포. 자세한 배포 절차는 README.md 참고.
 export default defineConfig({
   site: 'https://unxlab.org',

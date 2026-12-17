@@ -38,7 +38,7 @@ const universityLinks = [
     <div class="footer-grid">
       <div class="footer-col footer-brand">
         <a class="brand" href={localePath(lang)} style="padding:0">
-          <img class="brand__logo brand__logo--footer" src={site.brand.logoWhite} alt="UNXLab" width="119" height="23" />
+          <img class="brand__logo brand__logo--footer" src={site.brand.logoWhite} alt="UnXLab" width="119" height="23" />
         </a>
         <p>
           {site.fullName[lang]}<br />
@@ -68,7 +68,7 @@ const universityLinks = [
             <ComingSoonLabel
               emoji={site.lab.badge.emoji}
               label={site.lab.badge.label[lang]}
-              meta={`${site.lab.domain} · ${site.lab.badge.note[lang]} ${site.lab.badge.tail}`}
+              meta={`${site.lab.domain} · ${site.lab.badge.note[lang]}`}
             />
           </li>
           <li>
@@ -90,7 +90,7 @@ const universityLinks = [
     </div>
 
     <div class="footer-bottom">
-      <p>© {year} UNXLab · {lang === 'ko' ? '박상혁 연구실 (Sang Hyeok Park Lab)' : 'Sang Hyeok Park Lab'}</p>
+      <p>© {year} UnXLab · {lang === 'ko' ? '박상혁 연구실 (Sang Hyeok Park Lab)' : 'Sang Hyeok Park Lab'}</p>
       <p>{T.footer.principle}</p>
     </div>
   </div>

@@ -1,4 +1,4 @@
-# UNXLab.org — robots.txt
+# UnXLab.org — robots.txt
 # 연구·교육·지역혁신 공개 페이지는 검색엔진과 AI 검색 모두에게 열어 둡니다.
 # 아직 공개 전인 Lab(2차 오픈 준비)만 제외합니다.
 # AI에게 사이트를 소개하는 요약본: https://unxlab.org/llms.txt

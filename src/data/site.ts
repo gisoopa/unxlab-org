@@ -3,14 +3,31 @@
  * 값을 바꾸면 헤더·푸터·구조화 데이터에 모두 반영됩니다.
  */
 export const site = {
-  name: 'UNXLab',
+  name: 'UnXLab',
   fullName: {
-    ko: 'UNXLab · 박상혁 연구실',
-    en: 'UNXLab · Sang Hyeok Park Lab',
+    ko: 'UnXLab · 박상혁 연구실',
+    en: 'UnXLab · Sang Hyeok Park Lab',
   },
   professor: {
     ko: '박상혁',
     en: 'Sang Hyeok Park',
+    /** 영문 학위 표기 — 교수 카드·구조화 데이터에 함께 씁니다. */
+    degree: { ko: '경영학 박사', en: 'Ph.D. in Business Administration' },
+    /** 첫 화면 교수 카드에 그대로 들어가는 핵심 경력 3~4줄 */
+    profileLines: {
+      ko: [
+        '경상국립대학교 산업경영학과 교수',
+        '창업대학원 · 기술경영학과 겸무',
+        '경영학 박사 · 액션러닝 코치',
+        '창업 · AX(디지털 전환) · 지역혁신',
+      ],
+      en: [
+        'Professor, Dept. of Industrial Management, Gyeongsang National University',
+        'Affiliated with the Graduate School of Entrepreneurship and MOT',
+        'Ph.D. in Business Administration · action learning coach',
+        'Entrepreneurship · AX (digital transformation) · regional innovation',
+      ],
+    },
   },
   // 대외 공개 프로필 — 2026-12-15 확인한 주소만 둡니다.
   profiles: {
@@ -74,29 +91,24 @@ export const site = {
   // 클릭되지 않는 텍스트 + 이모티콘 배지로만 표기합니다.
   company: {
     name: '주식회사 언엑스랩',
-    nameEn: 'UNXLab Co., Ltd.',
-    domains: ['unxlab.kr', 'unxlab.co.kr'],
+    nameEn: 'UnXLab Co., Ltd.',
+    domains: ['unxlab.kr'],
+    /** 미오픈 배지 — 장난스러운 문구 대신 단정한 상태 표기만 씁니다. */
     badge: {
-      emoji: '🏢',
-      label: { ko: '간판 다는 중!', en: 'Building the storefront!' },
-      note: { ko: '준비 중', en: 'Coming soon' },
-      tail: '🚧',
-    },
-    badgeAlias: {
-      emoji: '🚪',
-      label: { ko: '같은 집, 다른 문', en: 'Same house, second door' },
-      note: { ko: '준비 중', en: 'Coming soon' },
-      tail: '🚧',
+      emoji: '',
+      label: { ko: '준비 중', en: 'In preparation' },
+      note: { ko: '법인 사이트 준비 중', en: 'Company site in preparation' },
+      tail: '',
     },
   },
   lab: {
     name: 'labs.unxlab.org',
     domain: 'labs.unxlab.org',
     badge: {
-      emoji: '🧪',
-      label: { ko: '비커 닦는 중!', en: 'Warming up the beakers!' },
-      note: { ko: '오픈 준비', en: 'Coming soon' },
-      tail: '🔬',
+      emoji: '',
+      label: { ko: '2차 오픈 예정', en: 'Opening in phase 2' },
+      note: { ko: '오픈 준비', en: 'In preparation' },
+      tail: '',
     },
   },
   // 지역 연구 네트워크 — 공동 연구·학술 교류로 이어진 기관

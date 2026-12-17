@@ -17,7 +17,6 @@ export interface FaqItem {
 
 const apply = gsb2027.schedule[0];
 const docs = gsb2027.schedule[1];
-const review = gsb2027.schedule[2];
 const deptPhone = gsb2027.contacts[0];
 const officePhone = gsb2027.contacts[1];
 
@@ -28,8 +27,8 @@ export const gsb2027Faq: FaqItem[] = [
       en: 'When and how do I apply for the 2027 additional intake?',
     },
     a: {
-      ko: `원서접수는 ${apply.period.ko}까지이며 인터넷 접수만 합니다. 구비서류는 ${docs.period.ko}까지 제출하고, 서류심사는 ${review.period.ko}에 진행되며 면접심사는 없습니다. 접수와 전형은 모두 경상국립대학교 입학 시스템(ais.gnu.ac.kr)에서 처리합니다.`,
-      en: `Applications run ${apply.period.en}, online only. Documents are due ${docs.period.en}, the document review takes place on ${review.period.en}, and there is no interview. Every step is handled on the university's admissions system (ais.gnu.ac.kr).`,
+      ko: `원서접수는 ${apply.period.ko}까지이며 인터넷 접수만 합니다. 구비서류는 ${docs.period.ko}까지 제출합니다. 접수는 경상국립대학교 입학 시스템(ais.gnu.ac.kr)에서 처리하며, 접수 이후 전형 일정은 창업대학원 공식 공지에서 확인하시면 됩니다.`,
+      en: `Applications run ${apply.period.en}, online only. Documents are due ${docs.period.en}. Every step is handled on the university's admissions system (ais.gnu.ac.kr), and the official graduate school notice carries the schedule after applications close.`,
     },
     links: true,
   },

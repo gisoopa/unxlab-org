@@ -1,4 +1,4 @@
-# UNXLab.org — 박상혁 연구실 홈페이지 (Astro)
+# UnXLab.org — 박상혁 연구실 홈페이지 (Astro)
 
 경상국립대학교 박상혁 교수의 **연구·교육·철학·지역혁신 생태계 허브**입니다.
 `unxlab.org`는 학술·교육 허브이고, 영리 기술창업·AX 사업화는 별도 법인 **주식회사 언엑스랩**(`unxlab.kr` · `unxlab.co.kr`)이 맡습니다. 이 사이트의 첫 화면과 모든 페이지 하단에 이 관계가 표기되어 있습니다.
@@ -189,7 +189,7 @@ assessment:
 1. GitHub에 저장소를 만들고 이 폴더를 올립니다.
 
    ```bash
-   git init && git add . && git commit -m "UNXLab.org 1차 골격"
+   git init && git add . && git commit -m "UnXLab.org 1차 골격"
    git branch -M main
    git remote add origin git@github.com:<계정>/unxlab-org.git
    git push -u origin main

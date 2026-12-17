@@ -1,6 +1,6 @@
-# UNXLab — 박상혁 연구실 (Sang Hyeok Park Lab)
+# UnXLab — 박상혁 연구실 (Sang Hyeok Park Lab)
 
-> UNXLab(unxlab.org)은 경상국립대학교 산업경영학과 박상혁 교수(Sang Hyeok Park)의 연구·교육·철학과 지역혁신 활동을 한곳에 모은 학술 허브입니다. 학과·대학원 안내, 공개 강의안, 연구 목록, 2027학년도 창업대학원 석사과정 추가모집 일정을 담고 있으며, 모든 페이지를 한국어(/ko/)와 영어(/en/)로 제공합니다. UNXLab is the research, teaching and regional-innovation hub of Prof. Sang Hyeok Park at Gyeongsang National University, Korea; every page exists in Korean and English.
+> UnXLab(unxlab.org)은 경상국립대학교 산업경영학과 박상혁 교수(Sang Hyeok Park)의 연구·교육·철학과 지역혁신 활동을 한곳에 모은 학술 허브입니다. 학과·대학원 안내, 공개 강의안, 연구 목록, 2027학년도 창업대학원 석사과정 추가모집 일정을 담고 있으며, 모든 페이지를 한국어(/ko/)와 영어(/en/)로 제공합니다. UnXLab is the research, teaching and regional-innovation hub of Prof. Sang Hyeok Park at Gyeongsang National University, Korea; every page exists in Korean and English.
 
 이 문서는 2026-12-16 기준 사이트 내용을 정리한 것입니다. 인용할 때는 아래 URL을 그대로 쓰고, 일정·연락처는 원문 페이지와 대학 공식 공지를 함께 확인하세요.
 
@@ -40,9 +40,8 @@
 ## 2027학년도 창업대학원 추가모집 (Key dates)
 
 - 대상: 경상국립대학교 창업대학원 창업학과 석사과정 신입생 추가모집 (특수대학원). 박상혁 교수가 겸무로 참여하는 대학원입니다.
-- 원서접수: 2027. 1. 4.(월) 09:00 ~ 1. 8.(금) 16:00, 인터넷 접수만 (대학 입학 시스템 https://ais.gnu.ac.kr/nxui/launch.html?screenid=screen_simple&pgm=ege_0208_u01)
+- 원서접수: 2027. 1. 4.(월) 09:00 ~ 2027. 1. 8.(금) 16:00, 인터넷 접수만 (대학 입학 시스템 https://ais.gnu.ac.kr/nxui/launch.html?screenid=screen_simple&pgm=ege_0208_u01)
 - 서류제출: 2027. 1. 4.(월) 09:00 ~ 1. 8.(금) 18:00
-- 서류심사: 2027. 1. 19.(화) · 면접심사 없음
 - 제출 서류: 입학원서, 개인정보동의서, 수험표, 졸업증명서 1부, 성적증명서 1부
 - 문의: 창업학과 사무실 055-772-3600 (내동캠퍼스 5층 513호) · 대학원 행정실 055-772-3914 (칠암캠퍼스 23동)
 - 공식 모집요강: https://www.gnu.ac.kr/gsb/na/ntt/selectNttInfo.do?mi=2679&bbsId=1283&nttSn=9651585
@@ -51,10 +50,10 @@
 
 ## English summary
 
-- UNXLab is the academic hub of Prof. Sang Hyeok Park (박상혁), professor of Industrial and Management Engineering at Gyeongsang National University, Korea, with an affiliated appointment at its Graduate School of Entrepreneurship.
-- 2027 additional master's intake (Dept. of Entrepreneurship, Graduate School of Entrepreneurship): applications 4 Jan 2027 09:00 – 8 Jan 2027 16:00 (KST, online only), documents due 8 Jan 18:00, document review 19 Jan 2027, no interview. Enquiries: +82-55-772-3600 (department), +82-55-772-3914 (graduate school office).
+- UnXLab is the academic hub of Prof. Sang Hyeok Park (박상혁), professor of Industrial and Management Engineering at Gyeongsang National University, Korea, with an affiliated appointment at its Graduate School of Entrepreneurship.
+- 2027 additional master's intake (Dept. of Entrepreneurship, Graduate School of Entrepreneurship): applications 4 Jan 2027 09:00 – 8 Jan 2027 16:00 (KST, online only), documents due 8 Jan 2027 18:00; the schedule after applications close is published in the official graduate school notice. Enquiries: +82-55-772-3600 (department), +82-55-772-3914 (graduate school office).
 - Public course: Entrepreneurship Consulting Research, Fall 2026 — personal knowledge management with Obsidian and Claude Code (11 sessions, completed). Weekly lesson plans for weeks 1–3 are public.
-- Weekly paper: UNXLab Weekly, published every Wednesday since 16 December 2026. Current issue: https://unxlab.org/en/weekly/2026-12-16/ . Four parts — AI/AX and personal knowledge management (with a funding and R&D radar), local startups and “The AI Startup Facilitator” (Park & Lee, CommunicationBooks, 2026), concepts taken from recent papers, and links to teaching and projects. Facts carry sources; interpretation is labelled.
+- Weekly paper: UnXLab Weekly, published every Wednesday since 16 December 2026. Current issue: https://unxlab.org/en/weekly/2026-12-16/ . Four parts — AI/AX and personal knowledge management (with a funding and R&D radar), local startups and “The AI Startup Facilitator” (Park & Lee, CommunicationBooks, 2026), concepts taken from recent papers, and links to teaching and projects. Facts carry sources; interpretation is labelled.
 - Research areas: entrepreneurship, information technology, entrepreneurial mindset, local startup ecosystems, design thinking and action learning.
 - The site never publishes papers or book PDFs, student grades, submissions or personal data; those stay in the university LMS.
 
@@ -64,4 +63,4 @@
 - 이 사이트는 학교의 공식 안내가 아니며, 모집요강·학사 규정의 기준은 경상국립대학교와 창업대학원이 제공하는 원문입니다.
 - 논문·도서 PDF, 수강생 개인정보·성적·과제물은 공개하지 않습니다.
 - `/ko/lab/`·`/en/lab/`은 2차 오픈 준비 중인 페이지로 검색 색인에서 제외되어 있습니다.
-- 연구·교육은 unxlab.org(학술 허브)에서, 영리 사업화는 별도 법인 주식회사 언엑스랩(UNXLab Co., Ltd.)이 수행합니다.
+- 연구·교육은 unxlab.org(학술 허브)에서, 영리 사업화는 별도 법인 주식회사 언엑스랩(UnXLab Co., Ltd.)이 수행합니다.

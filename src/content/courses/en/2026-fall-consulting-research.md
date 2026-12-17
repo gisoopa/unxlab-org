@@ -54,7 +54,7 @@ Experience notes are never replaced by invented cases. Evidence is gathered in P
 | --- | --- | --- |
 | 1 | Understanding the course and setting research goals | Research interest area, semester research goal |
 | 2 | Building my own research space | Personal vault v0, first research note |
-| 3 | Structuring research material and setting operating rules | CLAUDE.md v0, folder structure and INDEX |
+| 3 | Structuring research material and setting operating rules | CLAUDE.md (the file that records what the AI may do and what must be verified) v0, folder structure and INDEX |
 | 4 | Turning what you read into knowledge | Chapter-level P_ note, C_ concept note |
 | 5 | Accumulating and connecting material | P_ literature notes, ingest log, connection map |
 | 6 | Reviewing the system; midterm presentation | Wiki v1, research question map, preliminary RQ and scope |

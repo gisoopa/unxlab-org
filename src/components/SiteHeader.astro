@@ -13,13 +13,13 @@ const altHref = alternatePath(pathname, lang);
 const homeHref = localePath(lang);
 
 const navItems = [
-  { key: 'home', label: T.nav.home, href: homeHref, soon: false },
-  { key: 'academics', label: T.nav.academics, href: localePath(lang, 'academics'), soon: false },
-  { key: 'teaching', label: T.nav.teaching, href: localePath(lang, 'teaching'), soon: false },
-  { key: 'research', label: T.nav.research, href: localePath(lang, 'research'), soon: false },
-  { key: 'weekly', label: T.nav.weekly, href: localePath(lang, 'weekly'), soon: false },
-  { key: 'blog', label: T.nav.blog, href: localePath(lang, 'blog'), soon: false },
-  { key: 'lab', label: T.nav.lab, href: localePath(lang, 'lab'), soon: true },
+  { key: 'home', label: T.nav.home, href: homeHref },
+  { key: 'academics', label: T.nav.academics, href: localePath(lang, 'academics') },
+  { key: 'teaching', label: T.nav.teaching, href: localePath(lang, 'teaching') },
+  { key: 'research', label: T.nav.research, href: localePath(lang, 'research') },
+  { key: 'weekly', label: T.nav.weekly, href: localePath(lang, 'weekly') },
+  { key: 'blog', label: T.nav.blog, href: localePath(lang, 'blog') },
+  { key: 'lab', label: T.nav.lab, href: localePath(lang, 'lab') },
 ];
 
 const isActive = (href: string) =>
@@ -31,7 +31,7 @@ const menuLabel = lang === 'ko' ? '메뉴 열기' : 'Open menu';
 <header class="site-header">
   <div class="container site-header__inner">
     <a class="brand" href={homeHref} aria-label={site.fullName[lang]}>
-      <img class="brand__logo" src={site.brand.logo} alt="UNXLab" width="132" height="25" />
+      <img class="brand__logo" src={site.brand.logo} alt="UnXLab" width="132" height="25" />
       <span class="brand__sub">{lang === 'ko' ? '박상혁 연구실 · Sang Hyeok Park Lab' : 'Sang Hyeok Park Lab'}</span>
     </a>
 
@@ -39,10 +39,9 @@ const menuLabel = lang === 'ko' ? '메뉴 열기' : 'Open menu';
       {
         navItems.map((item) => (
           <a
-            class:list={['nav__link', { 'nav__link--soon': item.soon }]}
+            class="nav__link"
             href={item.href}
             aria-current={isActive(item.href) ? 'page' : undefined}
-            title={item.soon ? T.common.preparing : undefined}
           >
             {item.label}
           </a>

@@ -546,7 +546,7 @@ export const issue20261216: WeeklyIssue = {
         {
           label: '창업대학원 2027 추가모집',
           href: '/ko/academics/entrepreneurship/#gsb-2027',
-          note: '접수 2027-01-04 09:00~01-08 16:00 · 서류심사 01-19 · 면접 없음',
+          note: '접수 2027-01-04 09:00~2027-01-08 16:00 · 전형 일정은 공식 공지 확인',
         },
         {
           label: '연구·프로젝트',
@@ -1184,7 +1184,7 @@ export const issue20261216: WeeklyIssue = {
       line: 'Diffusion is decided where people stand, and that place is kept as a record in concept units.',
       body: [
         'Teaching is the training that produces that record. The fall 2026 course used “The AI Startup Facilitator” as its common corpus and spent 11 sessions practising the separation of a cited source, an AI summary and one’s own reading. In 2027 the same course will add regional field records — interviews and local travel notes — so students can take them into their own research questions.',
-        'Business is where the record is used. UNXLab applies the same rule to manufacturing AX pilots: fix the counting standard first, then attach the tools. Attach the tools first and you get a smooth report while the exceptions at the shop floor disappear.',
+        'Business is where the record is used. UnXLab applies the same rule to manufacturing AX pilots: fix the counting standard first, then attach the tools. Attach the tools first and you get a smooth report while the exceptions at the shop floor disappear.',
       ],
       links: [
         {
@@ -1195,7 +1195,7 @@ export const issue20261216: WeeklyIssue = {
         {
           label: 'Graduate School of Entrepreneurship · 2027 additional intake',
           href: '/en/academics/entrepreneurship/#gsb-2027',
-          note: 'Apply 4–8 Jan 2027 · document review 19 Jan · no interview',
+          note: 'Apply 4–8 Jan 2027 · see the official notice for the later schedule',
         },
         {
           label: 'Research & projects',

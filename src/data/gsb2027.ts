@@ -14,7 +14,7 @@ export const gsb2027 = {
   applyUrl:
     'https://ais.gnu.ac.kr/nxui/launch.html?screenid=screen_simple&pgm=ege_0208_u01',
 
-  tag: { ko: '원서접수 1. 4.~1. 8.', en: 'Applications: 4–8 January 2027 (KST)' },
+  tag: { ko: '2027. 1. 4.~1. 8. 원서접수', en: 'Applications: 4–8 January 2027 (KST)' },
 
   title: {
     ko: '경상국립대 창업대학원 창업학과 석사 추가모집',
@@ -49,8 +49,8 @@ export const gsb2027 = {
     /** 유튜브에 올린 실제 영상 제목 (구조화 데이터 name에 그대로 씁니다). */
     title: '경상국립대 창업대학원 2027 추가모집 안내 (1.4~1.8 접수)',
     description: {
-      ko: '2027학년도 경상국립대학교 창업대학원 창업학과 석사과정 추가모집을 23초로 알리는 홍보 쇼츠입니다. 원서접수는 2027년 1월 4일 09:00부터 1월 8일 16:00까지 인터넷으로 받고, 서류심사는 1월 19일이며 면접심사는 없습니다.',
-      en: 'A 23-second Short announcing the 2027 additional master’s intake in the Department of Entrepreneurship, Graduate School of Entrepreneurship, Gyeongsang National University. Applications are accepted online from 09:00 on 4 January to 16:00 on 8 January 2027; documents are reviewed on 19 January and there is no interview.',
+      ko: '2027학년도 경상국립대학교 창업대학원 창업학과 석사과정 추가모집을 23초로 알리는 홍보 쇼츠입니다. 원서접수는 2027년 1월 4일 09:00부터 2027년 1월 8일 16:00까지 인터넷으로 받습니다.',
+      en: 'A 23-second Short announcing the 2027 additional master’s intake in the Department of Entrepreneurship, Graduate School of Entrepreneurship, Gyeongsang National University. Applications are accepted online from 09:00 on 4 January to 16:00 on 8 January 2027.',
     },
     sectionTitle: { ko: '모집 홍보 영상', en: 'Admissions video' },
     heading: { ko: '23초로 보는 2027 추가모집', en: 'The 2027 intake in 23 seconds' },
@@ -67,7 +67,7 @@ export const gsb2027 = {
     {
       label: { ko: '원서접수', en: 'Application' },
       period: {
-        ko: '2027. 1. 4.(월) 09:00 ~ 1. 8.(금) 16:00',
+        ko: '2027. 1. 4.(월) 09:00 ~ 2027. 1. 8.(금) 16:00',
         en: '4 Jan (Mon) 09:00 – 8 Jan (Fri) 16:00, 2027',
       },
       note: { ko: '인터넷 접수', en: 'Online only' },
@@ -75,15 +75,10 @@ export const gsb2027 = {
     {
       label: { ko: '서류제출', en: 'Documents' },
       period: {
-        ko: '2027. 1. 4.(월) 09:00 ~ 1. 8.(금) 18:00',
+        ko: '2027. 1. 4.(월) 09:00 ~ 2027. 1. 8.(금) 18:00',
         en: '4 Jan (Mon) 09:00 – 8 Jan (Fri) 18:00, 2027',
       },
       note: { ko: '제출 방법은 공식 공지 확인', en: 'See the official notice for submission instructions' },
-    },
-    {
-      label: { ko: '서류심사', en: 'Document review' },
-      period: { ko: '2027. 1. 19.(화)', en: '19 Jan 2027 (Tue)' },
-      note: { ko: '면접심사 없음', en: 'No interview' },
     },
   ],
 
@@ -111,8 +106,8 @@ export const gsb2027 = {
   ],
 
   note: {
-    ko: '접수·전형 세부 사항과 변경 여부는 창업대학원 공식 공지에서 확인하세요. 이 페이지는 학교 공식 안내를 대신하지 않습니다.',
-    en: 'Details and any changes are announced by the graduate school itself. This page does not replace the official notice.',
+    ko: '원서접수 이후 전형 일정과 세부 사항은 창업대학원 공식 공지에서 확인하세요. 이 페이지는 학교 공식 안내를 대신하지 않습니다.',
+    en: 'The schedule after applications close, and any changes, are announced by the graduate school itself. This page does not replace the official notice.',
   },
 
   actions: {

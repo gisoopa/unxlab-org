@@ -1,5 +1,5 @@
 /* ==========================================================================
-   UNXLab.org — 기본 스타일
+   UnXLab.org — 기본 스타일
    정갈한 학술 허브 톤: 딥 네이비 + 슬레이트, 웜 페이퍼, 틸·앰버 포인트
    ========================================================================== */
 
@@ -2158,4 +2158,268 @@ a.card:hover {
 
 .deck-gallery-wrap .deck__hint {
   margin: 0.5rem 0 0;
+}
+
+/* --------------------------------------------------------------------------
+   홈 2026-12 개편 — 교수 카드·최신 소식·연구·접힘·문의 라우팅
+   -------------------------------------------------------------------------- */
+.hero__note {
+  margin: 1.1rem 0 0;
+}
+
+.id-card__lines {
+  list-style: none;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+
+.id-card__lines li {
+  margin: 0;
+  padding-left: 0.85rem;
+  position: relative;
+}
+
+.id-card__lines li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+
+.id-card__stats {
+  margin: 1rem 0 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.86rem;
+  color: var(--ink-2);
+}
+
+.id-card__stats span {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-top: 0.2rem;
+}
+
+.id-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  margin-top: 0.85rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.id-card__actions a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.news-card {
+  align-content: start;
+}
+
+.card__text--clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.news-card__note {
+  margin: 0.6rem 0 0;
+}
+
+.research-area h3 {
+  margin-top: 0;
+  font-size: 1.02rem;
+}
+
+.metric-line {
+  margin: 1.4rem 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+
+.metric-line strong {
+  color: var(--navy);
+}
+
+.metric-line span {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-left: 0.35rem;
+}
+
+.research-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.1rem;
+  margin: 1.5rem 0 0;
+}
+
+.slogan-line {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0 0 1rem;
+  padding: 1rem 1.15rem;
+  border-left: 3px solid var(--teal);
+  background: var(--teal-weak);
+  border-radius: var(--radius-sm);
+}
+
+.slogan-line strong {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--navy);
+}
+
+.slogan-line span {
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+
+/* 접힘(details) — 철학·약력·대표 논문 */
+.fold {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  padding: 0.85rem 1.05rem;
+}
+
+.fold > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2rem;
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--navy);
+  list-style: none;
+}
+
+.fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.fold > summary::before {
+  content: '＋';
+  font-weight: 400;
+  color: var(--teal);
+}
+
+.fold[open] > summary::before {
+  content: '−';
+}
+
+.fold > summary:hover {
+  color: var(--teal);
+}
+
+.fold__body {
+  margin-top: 0.9rem;
+}
+
+.fold__papers {
+  margin-top: 1rem;
+}
+
+.about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.3rem 0 0;
+}
+
+/* 문의 3줄 라우팅 */
+.contact-routes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+  font-size: 0.92rem;
+}
+
+.contact-routes li {
+  margin: 0;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-routes li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.contact-routes strong {
+  display: block;
+  color: var(--navy);
+  font-size: 0.94rem;
+}
+
+.contact-routes .note {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin: 0.1rem 0 0.25rem;
+}
+
+.contact-routes a {
+  font-weight: 600;
+}
+
+.contact-routes__value {
+  color: var(--ink-2);
+}
+
+/* 모바일 터치 영역 — 32px 미만이던 링크·버튼을 최소 44px로 넓힙니다 */
+@media (max-width: 900px) {
+  .footer-col li a,
+  .blog-index a,
+  .crumbs a,
+  .materials a,
+  .week-nav a,
+  .latest-head__link,
+  .gsb-faq__links a,
+  .recruit-guide__links a,
+  .recruit-sample__links a,
+  .contact-routes a,
+  .id-card__actions a,
+  .research-links a.small,
+  .lang-switch a,
+  .lang-switch span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .blog-index a,
+  .lang-switch a,
+  .lang-switch span {
+    padding-block: 0.5rem;
+  }
+
+  .deck__btn {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .menu-toggle {
+    min-height: 2.75rem;
+  }
+
+  .fold > summary {
+    min-height: 2.75rem;
+  }
 }
