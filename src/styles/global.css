@@ -462,7 +462,7 @@ hr {
 /* 사진과 이름·직함을 한 줄에 두는 명함 머리 */
 .id-card__head {
   display: grid;
-  grid-template-columns: 5.4rem minmax(0, 1fr);
+  grid-template-columns: 6.1rem minmax(0, 1fr);
   gap: 1rem;
   align-items: center;
 }
