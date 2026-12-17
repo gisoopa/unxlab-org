@@ -39,6 +39,10 @@ export interface Publication {
 }
 
 export interface Book {
+  yes24: string;
+  isbn: string;
+  published: string;
+  width: number;
   title: string;
   subtitle?: string;
   authors: string;
@@ -161,6 +165,35 @@ export const featuredPublications = scholar.publications.filter((p) => p.feature
 /** 저서 — 출판사·연도까지 확인된 책만 싣습니다. 확인되지 않은 서지는 넣지 않습니다. */
 export const books: Book[] = [
   {
+    title: '로컬은 완성되지 않는다',
+    subtitle: '지역에서 가능성을 발견한 청년들의 오늘과 내일',
+    titleEn: 'Local Places Are Never Finished',
+    subtitleEn: 'The present and future of young people who discover opportunity in their regions',
+    authors: '박상혁, 조재희, 송인방',
+    authorsEn: 'Park, S. H., Cho, J. H., & Song, I.',
+    publisher: { ko: '소소문고', en: 'Soso Mungo' },
+    year: '2026', published: '2026-12-15', yes24: '205603781', isbn: '9791122318203', width: 815,
+    note: {
+      ko: '청년은 지역에서 어떻게 일할 기회를 찾을까요? 진주를 비롯한 국내외 사례를 통해 창업가와 대학, 주민이 경험과 지식을 나누며 지역의 변화를 이어 가는 과정을 살펴봅니다.',
+      en: 'Cases from Jinju and beyond explore how young founders, universities and residents share knowledge and create opportunities for local work.',
+    },
+  },
+  {
+    title: '관계기업, 기부로 지역을 만나다',
+    subtitle: '일본 기업기부 10년의 득과 실',
+    titleEn: 'How Corporate Giving Connects Companies and Communities',
+    subtitleEn: 'A decade of corporate giving in Japan',
+    authors: '조희정, 송인방, 박상혁',
+    authorsEn: 'Cho, H., Song, I., & Park, S. H.',
+    publisher: { ko: '더가능연구소' },
+    year: '2026', published: '2026-11-20', yes24: '200789693', isbn: '9791199589988', width: 800,
+    note: {
+      ko: '일본의 기업판 고향납세 제도 10년을 분석합니다. 기업의 기부가 인력 교류와 기술 협력으로 이어진 사례를 살펴보고 세제 혜택의 효과와 한계를 짚습니다.',
+      en: 'A decade of Japan’s corporate hometown tax program reveals how donations can lead to staff exchanges and technical partnerships, and where tax incentives fall short.',
+    },
+  },
+  {
+    published: '2026-07-13', yes24: '193448335', isbn: '9791143029577', width: 817,
     title: 'AI 창업 퍼실리테이터',
     titleEn: 'The AI Startup Facilitator',
     authors: '박상혁, 이명관',
@@ -174,6 +207,7 @@ export const books: Book[] = [
     },
   },
   {
+    published: '2025-12-20', yes24: '167537854', isbn: '9791199589902', width: 800,
     title: '지브라와 유니콘',
     subtitle: '기업의 경제, 사회, 지역 가치',
     titleEn: 'Zebras and Unicorns',
@@ -188,6 +222,7 @@ export const books: Book[] = [
     },
   },
   {
+    published: '2022-04-20', yes24: '109558132', isbn: '9791197529078', width: 800,
     title: '제3의 창업 시대',
     subtitle: '로컬, 청년, 사회',
     titleEn: 'The Third Startup Era',

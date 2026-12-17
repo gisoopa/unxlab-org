@@ -1,4 +1,5 @@
 ---
+import BookShelf from '../../components/BookShelf.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHead from '../../components/PageHead.astro';
 import { site, type Lang } from '../../data/site';
@@ -126,8 +127,8 @@ const tracks = ko
     ];
 
 const booksLead = ko
-  ? '지역과 기업, 창업교육을 다룬 저서입니다. 출판사와 연도는 서지로 확인한 값만 적었습니다.'
-  : 'Books on the region, the firm and entrepreneurship education. Korean-language titles are given in English translation.';
+  ? '지역창업과 기업의 사회적 역할, AI를 활용한 창업교육을 다룬 책입니다. 표지를 누르면 YES24 도서 상세 페이지가 열립니다.'
+  : 'Books on the region, the firm and entrepreneurship education. Titles are translated from Korean. Select a cover to open the Korean edition on YES24.';
 
 const pubTitle = (p: (typeof scholar.publications)[number]) => (ko ? p.title : p.titleEn ?? p.title);
 const pubAuthors = (p: (typeof scholar.publications)[number]) => (ko ? p.authors : p.authorsEn ?? p.authors);
@@ -145,6 +146,14 @@ const metricLine = scholar.metrics
   lang={lang}
   title={`${R.title} · ${ko ? 'UnXLab 박상혁 연구실' : 'UnXLab'}`}
   description={R.lead}
+  extraSchemas={books.map(book => ({
+    '@context': 'https://schema.org', '@type': 'Book', name: book.title, inLanguage: 'ko',
+    author: book.authors.split(', ').map(name => ({ '@type': 'Person', name })),
+    isbn: book.isbn, datePublished: book.published,
+    image: new URL('/images/books/' + book.yes24 + '.jpg', site.url).href,
+    publisher: { '@type': 'Organization', name: book.publisher.ko },
+    sameAs: 'https://www.yes24.com/product/goods/' + book.yes24
+  }))}
 >
   <PageHead
     title={R.title}
@@ -179,6 +188,7 @@ const metricLine = scholar.metrics
             ? '경상국립대학교 산업경영학과 교수 · 창업대학원·기술경영학과 겸무'
             : 'Professor, Dept. of Industrial Management, Gyeongsang National University · Graduate School of Entrepreneurship and MOT'}
         </p>
+        <p class="small">{ko ? '경영정보시스템(MIS) 전공 · LG CNS 근무 경력' : 'Management Information Systems (MIS) · Formerly at LG CNS'}</p>
         <p class="pi__lead">
           {ko
             ? '창업과 정보기술, 지역 창업 생태계를 20여 년간 연구해 왔고, 최근에는 생성형 AI가 지역 기업·공공기관의 일을 바꾸는 과정(AX)을 현장 기록과 함께 다룹니다. 연구의 재료는 늘 지역의 실제 문제입니다.'
@@ -238,30 +248,7 @@ const metricLine = scholar.metrics
         <p class="lede">{booksLead}</p>
       </div>
 
-      <div class="grid grid--3">
-        {
-          books.map((book) => (
-            <article class="panel">
-              <p class="card__kicker">
-                {book.year}
-                {book.series && <span class="tag tag--teal">{book.series[lang]}</span>}
-              </p>
-              <h3 style="margin:0.35rem 0 0.3rem;font-size:1.05rem;line-height:1.45">
-                {ko ? `『${book.title}』` : `“${book.titleEn ?? book.title}”`}
-              </h3>
-              {(ko ? book.subtitle : book.subtitleEn) && (
-                <p class="small" style="margin:0 0 0.4rem;color:var(--muted)">
-                  {ko ? book.subtitle : book.subtitleEn}
-                </p>
-              )}
-              <p class="small" style="margin:0;color:var(--muted)">
-                {[ko ? book.authors : book.authorsEn, book.publisher[lang], book.year].filter(Boolean).join(' · ')}
-              </p>
-              {book.note && <p class="small" style="margin:0.6rem 0 0">{book.note[lang]}</p>}
-            </article>
-          ))
-        }
-      </div>
+      <BookShelf lang={lang} />
     </div>
   </section>
 

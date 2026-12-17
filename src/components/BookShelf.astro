@@ -1,0 +1,48 @@
+---
+import { books } from '../data/scholar';
+import type { Lang } from '../data/site';
+interface Props {lang: Lang; compact?: boolean}
+const {lang,compact=false}=Astro.props;
+const ko=lang==='ko';
+---
+<div class="shelf">
+  {books.map(book => (
+    <article>
+      <a href={'https://www.yes24.com/product/goods/'+book.yes24} target="_blank" rel="noopener noreferrer"
+         aria-label={ko ? book.title+' YES24에서 보기 (새 창)' : 'View '+book.titleEn+' at YES24 (new tab)'}>
+        <div class="cover"><img loading="lazy" src={'/images/books/'+book.yes24+'.jpg'} width={book.width} height="1200" alt={book.title + (ko ? ' 표지' : ' cover')} /></div>
+        <div class="copy">
+          <span class="date">{book.published.slice(0,7).replace('-', '.')}</span>
+          <h3>{ko ? book.title : book.titleEn}</h3>
+          {!compact && book.subtitle && <p class="subtitle">{ko ? book.subtitle : book.subtitleEn}</p>}
+          <p class="byline">{ko ? book.authors : book.authorsEn}<br/>{book.publisher[lang] ?? book.publisher.ko}</p>
+          {!compact && book.note && <p class="note">{book.note[lang]}</p>}
+          <span class="buy">{ko ? 'YES24에서 보기' : 'View on YES24'} ↗</span>
+        </div>
+      </a>
+    </article>
+  ))}
+</div>
+<style>
+  .shelf {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.3rem}
+  article {min-width:0}
+  a {display:flex;flex-direction:column;height:100%;text-decoration:none;color:var(--ink);border-radius:.4rem}
+  .cover {display:grid;place-items:center;background:#edeae3;border-radius:.55rem;padding:10%;aspect-ratio:4/5}
+  img {display:block;width:auto;height:100%;max-height:100%;max-width:100%;object-fit:contain;box-shadow:0 5px 13px #14213026}
+  .copy {display:flex;flex-direction:column;flex:1;padding:.9rem .1rem 0;overflow-wrap:anywhere;word-break:keep-all}
+  .date {font-size:.82rem;letter-spacing:.06em;color:var(--teal);font-weight:650}
+  h3 {font-size:1.09rem;line-height:1.45;margin:.32rem 0 .55rem;text-wrap:balance}
+  p {margin:0 0 .75rem;line-height:1.6}
+  .byline,.subtitle {font-size:.84rem;color:var(--muted)}
+  .note {font-size:.92rem;color:var(--ink-2)}
+  .buy {margin-top:auto;font-size:.88rem;color:var(--teal);font-weight:650}
+  a:hover h3,a:focus-visible h3 {text-decoration:underline;text-underline-offset:4px}
+  @media(max-width:1000px){.shelf{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:2rem}}
+  @media(max-width:700px){
+    .shelf{display:block}
+    article+article{margin-top:1.4rem;border-top:1px solid var(--line-strong);padding-top:1.4rem}
+    a{display:grid;grid-template-columns:34% minmax(0,1fr);align-items:start;gap:1rem}
+    .copy{padding:0}.cover{width:100%}
+    h3{font-size:1.05rem}.note{font-size:.88rem}
+  }
+</style>

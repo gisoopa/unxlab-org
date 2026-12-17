@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { site, type Lang } from '../../data/site';
-import { books, scholar } from '../../data/scholar';
+import BookShelf from '../../components/BookShelf.astro';
+import { scholar } from '../../data/scholar';
 import { langPaths } from '../../lib/content';
 
 export const getStaticPaths = langPaths;
@@ -32,7 +33,11 @@ const themes = ko ? [
         <h1>{name}</h1>
         <p class="muted">{ko ? 'Sang Hyeok Park, Ph.D. · 액션러닝 코치' : '박상혁 · Ph.D. in Business Administration · Action Learning Coach'}</p>
         <p class="lede">{intro}</p>
-        <p>{ko ? '한국외국어대학교 경영학 학사·석사 · 한양대학교 경영학 박사' : 'BA and MA, Hankuk University of Foreign Studies · PhD, Hanyang University'}</p>
+        <dl class="bio">
+          <dt>{ko ? '전공' : 'Field'}</dt><dd>{ko ? '경영정보시스템(MIS)' : 'Management Information Systems (MIS)'}</dd>
+          <dt>{ko ? '학력' : 'Education'}</dt><dd>{ko ? '한양대학교 경영학 박사' : 'PhD in Business Administration, Hanyang University'}<br/>{ko ? '한국외국어대학교 경영학 학사·석사' : 'BA and MA, Hankuk University of Foreign Studies'}</dd>
+          <dt>{ko ? '산업체 경력' : 'Industry experience'}</dt><dd>{ko ? 'LG CNS 근무' : 'Formerly at LG CNS'}</dd>
+        </dl>
         <div class="hero__actions">
           <a class="btn btn--primary" href="#contact">{ko ? '연구·진학 문의' : 'Contact'}</a>
           <a class="btn btn--ghost" href={'/'+lang+'/dino/'}>DINO Engineering →</a>
@@ -54,12 +59,15 @@ const themes = ko ? [
     </div>
   </section>
   <section class="section section--tinted">
-    <div class="container grid grid--2">
-      <div>
-        <h2>{ko ? '주요 저서' : 'Selected books'}</h2>
-        {books.map(book => <p>{book.year} · <strong>{ko ? book.title : book.titleEn}</strong><br/><span class="small muted">{ko ? book.authors : book.authorsEn} · {book.publisher[lang]}</span></p>)}
-        <a href={'/' + lang + '/research/#books'}>{ko ? '저서 소개' : 'About the books'} →</a>
-      </div>
+    <div class="container" id="books">
+      <p class="eyebrow">Books</p>
+      <h2>{ko ? '주요 저서' : 'Selected books'}</h2>
+      <BookShelf lang={lang} compact />
+      <p style="margin:1.8rem 0 0"><a href={'/' + lang + '/research/#books'}>{ko ? '책별 소개 읽기' : 'Read the book descriptions'} →</a></p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
       <div id="contact">
         <h2>{ko ? '연구·진학 문의' : 'Get in touch'}</h2>
         <p>{ko ? '관심 주제와 함께 연구하거나 배우고 싶은 내용을 간단히 적어 보내주세요.' : 'Please describe your interests and what you would like to study or explore together.'}</p>
@@ -71,6 +79,10 @@ const themes = ko ? [
   </section>
 </BaseLayout>
 <style>
+  .bio {display:grid;grid-template-columns:auto 1fr;gap:.55rem 1.2rem;border-top:1px solid var(--line-strong);padding-top:1rem}
+  .bio dt {font-weight:650;color:var(--teal)}
+  .bio dd {margin:0}
+  @media(max-width:500px){.bio{grid-template-columns:1fr;gap:.2rem}.bio dd{margin-bottom:.55rem}}
   .profile { display:grid; gap:clamp(1.4rem,5vw,4rem); align-items:center }
   .photo {width:min(100%,23rem);justify-self:center}
   .profile img { display:block;width:100%; height:auto; border-radius:var(--radius-sm); }

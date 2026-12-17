@@ -387,6 +387,8 @@ const contactRoutes = ko
         <p class="eyebrow">About</p>
         <h2 id="about-title">{home.aboutTitle}</h2>
         <p class="lede">{home.aboutLead}</p>
+        <p>{ko ? '경영정보시스템(MIS)을 전공하고 LG CNS에서 근무했습니다.' : 'Prof. Park specialized in Management Information Systems (MIS) and worked at LG CNS.'}</p>
+        <a href={localePath(lang, 'research') + '#books'}>{ko ? '주요 저서 보기' : 'Selected books'} →</a>
 
         <details class="fold">
           <summary>{home.aboutMore}</summary>
