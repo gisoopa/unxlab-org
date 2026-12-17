@@ -1985,6 +1985,7 @@ a.card:hover {
 /* 카드뉴스 — 캐러셀 */
 .deck {
   margin: 1.5rem 0 0.4rem;
+  max-width: 480px;
 }
 
 .deck__track {
@@ -2003,7 +2004,7 @@ a.card:hover {
 }
 
 .deck__slide {
-  flex: 0 0 min(82%, 360px);
+  flex: 0 0 100%;
   margin: 0;
   scroll-snap-align: start;
 }

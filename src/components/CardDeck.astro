@@ -90,30 +90,33 @@ const galleryHint = lang === 'ko' ? '카드를 누르면 크게 열립니다' : 
       return Math.max(1, Math.round(b.left - a.left));
     };
 
+    const maxScroll = () => Math.max(0, track.scrollWidth - track.clientWidth);
+
     const go = (i: number) => {
       const target = Math.max(0, Math.min(slides.length - 1, i));
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      track.scrollTo({ left: target * step(), behavior: reduce ? 'auto' : 'smooth' });
+      const left = Math.min(target * step(), maxScroll());
+      track.scrollTo({ left, behavior: reduce ? 'auto' : 'smooth' });
     };
 
     const sync = () => {
-      const current = Math.min(slides.length - 1, Math.round(track.scrollLeft / step()));
+      const current = Math.min(slides.length - 1, Math.round(track.scrollLeft / Math.max(1, step())));
       indexEl.textContent = String(current + 1);
       prev.disabled = current === 0;
       next.disabled = current === slides.length - 1;
     };
 
-    prev.addEventListener('click', () => go(Math.round(track.scrollLeft / step()) - 1));
-    next.addEventListener('click', () => go(Math.round(track.scrollLeft / step()) + 1));
+    prev.addEventListener('click', () => go(Math.round(track.scrollLeft / Math.max(1, step())) - 1));
+    next.addEventListener('click', () => go(Math.round(track.scrollLeft / Math.max(1, step())) + 1));
 
     track.addEventListener('keydown', (event) => {
       if (event.key === 'ArrowRight') {
         event.preventDefault();
-        go(Math.round(track.scrollLeft / step()) + 1);
+        go(Math.round(track.scrollLeft / Math.max(1, step())) + 1);
       }
       if (event.key === 'ArrowLeft') {
         event.preventDefault();
-        go(Math.round(track.scrollLeft / step()) - 1);
+        go(Math.round(track.scrollLeft / Math.max(1, step())) - 1);
       }
     });
 
