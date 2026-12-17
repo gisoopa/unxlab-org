@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import EcosystemMap from '../../components/EcosystemMap.astro';
+import ComingSoonLabel from '../../components/ComingSoonLabel.astro';
 import GsbRecruitBanner from '../../components/GsbRecruitBanner.astro';
 import { site, type Lang } from '../../data/site';
 import { scholar, featuredPublications } from '../../data/scholar';
@@ -317,11 +317,6 @@ const contactRoutes = ko
         <p class="lede">{home.philosophyLead}</p>
       </div>
 
-      <p class="slogan-line">
-        <strong>{site.brand.slogan}</strong>
-        <span>{philosophy.sloganKo}</span>
-      </p>
-
       <details class="fold">
         <summary>{home.philosophyMore}</summary>
 
@@ -451,15 +446,6 @@ const contactRoutes = ko
           </ul>
         </div>
 
-        <div class="panel">
-          <p class="panel__title">{home.networkTitle}</p>
-          <p class="small" style="margin:0 0 0.5rem">{home.networkLead}</p>
-          <p class="small" style="margin:0">
-            <a href={site.network.beautifulVillage.url} rel="noopener" target="_blank">
-              {site.network.beautifulVillage.name[lang]} ↗
-            </a>
-          </p>
-        </div>
       </aside>
     </div>
   </section>
@@ -472,9 +458,28 @@ const contactRoutes = ko
         <p class="lede">{home.ecosystemLead}</p>
       </div>
 
-      <EcosystemMap lang={lang} />
+      <div class="ecosystem-strip">
+        <div>
+          <p class="ecosystem-strip__title">UnXLab.org</p>
+          <p class="small">
+            {ko
+              ? '연구·교육·철학·지역 프로젝트·기록 — 이 사이트(비영리 학술 공간)'
+              : 'Research, teaching, philosophy, regional projects and records — this site (non-commercial)'}
+          </p>
+        </div>
+        <div>
+          <p class="ecosystem-strip__title">
+            {ko ? site.company.name : site.company.nameEn}
+            <span class="tag tag--amber">{site.company.badge.label[lang]}</span>
+          </p>
+          <p class="small">
+            {ko ? 'unxlab.kr' : 'unxlab.kr · 주식회사 언엑스랩'} —
+            {ko ? ' 기술사업화·기업 AX·PoC 협력 문의' : ' commercialisation, corporate AX and PoC enquiries'}
+          </p>
+        </div>
+      </div>
 
-      <p class="small muted" style="margin-top:1rem">{home.ecosystemNote}</p>
+      <p class="small muted" style="margin-top:0.9rem">{home.ecosystemNote}</p>
     </div>
   </section>
 </BaseLayout>

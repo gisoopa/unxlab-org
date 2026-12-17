@@ -2423,3 +2423,37 @@ a.card:hover {
     min-height: 2.75rem;
   }
 }
+
+/* 운영 주체 요약 — 홈 Ecosystem 섹션(상세는 푸터와 연구·학원 안내) */
+.ecosystem-strip {
+  display: grid;
+  gap: 0.9rem;
+}
+
+@media (min-width: 720px) {
+  .ecosystem-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ecosystem-strip > div {
+  padding: 0.95rem 1.1rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--teal);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.ecosystem-strip__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.3rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.ecosystem-strip p {
+  margin: 0;
+}
