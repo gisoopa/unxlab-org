@@ -39,13 +39,13 @@ export const gsb2027Faq: FaqItem[] = [
     },
     a: {
       ko: '창업대학원은 특수대학원 석사과정이고, 창업학과와 6차산업학과가 내동캠퍼스 5층에 있습니다. 창업학과 사무실은 내동캠퍼스 513호, 대학원 행정실은 칠암캠퍼스 23동입니다. 수업은 창업사례연구, 팀별 프로젝트, 현장실습, 해외연수를 함께 쓰는 방식이며, 세부 시간표와 운영 방식은 창업대학원 공식 안내에서 확인하실 수 있습니다.',
-      en: 'The Graduate School of Entrepreneurship is a special graduate school master’s programme. Its Department of Entrepreneurship and Department of the 6th Industry are on the 5th floor of Naedong Campus, with the department office in Room 513 there; the graduate school’s administrative office is in Building 23 on Chilam Campus. Teaching combines entrepreneurship cases, team projects, field practice and an overseas programme; the official graduate school pages carry the timetable and further details.',
+      en: 'The Graduate School of Entrepreneurship is a special graduate school master’s program. Its Department of Entrepreneurship and Department of the 6th Industry are on the 5th floor of Naedong Campus, with the department office in Room 513 there; the graduate school’s administrative office is in Building 23 on Chilam Campus. Teaching combines entrepreneurship cases, team projects, field practice and an overseas program; the official graduate school pages carry the timetable and further details.',
     },
   },
   {
     q: {
       ko: '어떤 사람이 지원하면 좋은가요?',
-      en: 'Who is this programme for?',
+      en: 'Who is this program for?',
     },
     a: {
       ko: '창업을 준비하는 예비창업자, 이미 초기 사업을 운영하는 초기창업자, 창업을 가르치거나 컨설팅하는 창업 전문가에게 맞는 과정입니다. 아이디어를 사업모델로 구체화하려는 분이라면 사례연구와 팀 프로젝트 중심의 수업 방식이 특히 도움이 됩니다.',
@@ -59,7 +59,7 @@ export const gsb2027Faq: FaqItem[] = [
     },
     a: {
       ko: '창업사례연구로 다른 기업의 실패와 성공을 먼저 읽고, 팀 프로젝트로 내 아이디어의 고객과 수익구조를 검토해 사업모델로 발전시킵니다. 현장실습과 해외연수로 현장 감각을 더합니다. 박상혁 교수는 창업대학원에 겸무로 참여해 디자인씽킹과 비즈니스모델 개발을 가르치고, 연구실에서는 AI·AX, 지역 창업 생태계, 옵시디언 기반 개인지식관리(PKM)를 연구합니다. 공개 강의 「창업컨설팅연구」 3주차 강의안에서 실제 수업 방식을 볼 수 있습니다.',
-      en: 'Case studies let you read other ventures’ failures and successes first; a team project then tests your target customer and revenue model and pushes the idea into a business model. Field practice and the overseas programme add on-the-ground experience. Prof. Park holds an affiliated appointment here and teaches design thinking and business model development, while his lab researches AI and AX, regional startup ecosystems, and personal knowledge management (PKM) with Obsidian. The public lesson for week 3 of Entrepreneurship Consulting Research shows the method in practice.',
+      en: 'Case studies let you read other ventures’ failures and successes first; a team project then tests your target customer and revenue model and pushes the idea into a business model. Field practice and the overseas program add on-the-ground experience. Prof. Park holds an affiliated appointment here and teaches design thinking and business model development, while his lab researches AI and AX, regional startup ecosystems, and personal knowledge management (PKM) with Obsidian. The public lesson for week 3 of Entrepreneurship Consulting Research shows the method in practice.',
     },
   },
   {

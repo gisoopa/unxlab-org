@@ -22,7 +22,7 @@ activities:
   - Draft the INDEX — an entry note per folder and the tag rules
 submission: CLAUDE.md v0 and the folder structure and INDEX draft to the LMS assignment box (Sunday 23:59)
 reading:
-  - Take one article summarising prior research and move it into a P_ note (preparation for session 4)
+  - Take one article summarizing prior research and move it into a P_ note (preparation for session 4)
 nextWeek: Session 4 — turning what you read into knowledge (chapter-level P_ notes and C_ concept notes)
 ---
 

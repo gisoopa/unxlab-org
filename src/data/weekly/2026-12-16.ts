@@ -674,7 +674,7 @@ export const issue20261216: WeeklyIssue = {
     summary: [
       'The 42 AI-factory sites audited by Korea’s Ministry of Trade, Industry and Energy averaged 30.1% higher productivity and 15.5% lower defect rates (4 August 2026). AI adoption among small and mid-sized manufacturers is 4.2% (KCCI survey of 504 manufacturers, Nov 2025).',
       'The 2027 “Manufacturing AI” smart-factory track covers 500 companies over 9 months, up to KRW 200m, with applications 7 Dec 2026 – 6 Jan 2027, 17:00 KST (MSS Notice 2026-637). Around X offers KRW 60bn for about 400 startups, applying in February 2027.',
-      'In a generation-mixed local startup programme where 20 founders in their sixties and 22 university students shared a desk with an AI facilitator, average digital literacy rose from 2.607 to 4.250 (Song et al., 2024 · n=42).',
+      'In a generation-mixed local startup program where 20 founders in their sixties and 22 university students shared a desk with an AI facilitator, average digital literacy rose from 2.607 to 4.250 (Song et al., 2024 · n=42).',
       'Part 3 opens two concepts taken from recent papers. In a survey of 251 generative-AI users, information overload increased information avoidance (β=.737), and that avoidance was linked to creative problem-solving and adaptability rather than strategic thinking (Oh & Park, 2026). Firm-level AI adoption reads 5.8% in the US (2017, by firm) and 7.2% in Korea (2022); the condition that these surveys cannot be compared directly is part of the concept.',
     ],
 
@@ -691,7 +691,7 @@ export const issue20261216: WeeklyIssue = {
       },
       {
         value: '2.607→4.250',
-        label: 'Digital literacy before and after a generation-mixed local startup programme',
+        label: 'Digital literacy before and after a generation-mixed local startup program',
         note: 'Song, Park, Byun & Ko (2024), Journal of Digital Industry Information 20(4) · 42 participants',
       },
       {
@@ -707,9 +707,9 @@ export const issue20261216: WeeklyIssue = {
         title: 'AI·AX and personal knowledge management — evidence, the bottleneck, and doors now open',
         strap: 'Results appear where things are measured; diffusion starts where they are recorded',
         lead:
-          'Manufacturing AI has moved from “will it work” to “how much”. But while the results stay inside one factory wall, the factory next door still runs on human eyes and hands. This week’s Part 1 places three numbers, one standard, one semester of teaching and the two funding programmes now open on the same page.',
+          'Manufacturing AI has moved from “will it work” to “how much”. But while the results stay inside one factory wall, the factory next door still runs on human eyes and hands. This week’s Part 1 places three numbers, one standard, one semester of teaching and the two funding programs now open on the same page.',
         body: [
-          'Two questions frame this part. How large are the results, really? And why do they not cross the wall? Without answers, a funding programme becomes a PDF and a course becomes a tool demo. That is why the technology’s results sit beside the money and the people meant to buy them: a decision stands only where the two meet.',
+          'Two questions frame this part. How large are the results, really? And why do they not cross the wall? Without answers, a funding program becomes a PDF and a course becomes a tool demo. That is why the technology’s results sit beside the money and the people meant to buy them: a decision stands only where the two meet.',
         ],
         cases: [
           {
@@ -736,7 +736,7 @@ export const issue20261216: WeeklyIssue = {
             views: [
               'These figures prove the effect; they are not the industry average. How large a result is and how far it reaches are different questions.',
               'What the cases share is that they began where outcomes are measured: inspection, welding, power — places where time and numbers record the result immediately.',
-              'Quotation, settlement, purchasing judgement and documents — work whose result arrives late or only in someone’s head — remain empty. For micro-businesses and one-person firms that gap is larger.',
+              'Quotation, settlement, purchasing judgment and documents — work whose result arrives late or only in someone’s head — remain empty. For micro-businesses and one-person firms that gap is larger.',
             ],
             line: '“Results appear first where they can be measured.”',
           },
@@ -778,13 +778,13 @@ export const issue20261216: WeeklyIssue = {
               },
               {
                 text:
-                  'K-Wai worked with Bigwave AI on an agent that optimises compressor power, cutting monthly electricity from 60.3MWh to 54.1MWh (−10.3%), with productivity up 6.0% and uptime up 9.6%.',
+                  'K-Wai worked with Bigwave AI on an agent that optimizes compressor power, cutting monthly electricity from 60.3MWh to 54.1MWh (−10.3%), with productivity up 6.0% and uptime up 9.6%.',
                 source: 'same article',
               },
             ],
             views: [
               'The pairing matters more than the algorithm. A buyer and a regional supplier working together for months produced the result.',
-              'Public co-funded infrastructure and training is the same shape as what we are trying locally. What remains is the 76.2% who do not know the programme exists — the funding card below.',
+              'Public co-funded infrastructure and training is the same shape as what we are trying locally. What remains is the 76.2% who do not know the program exists — the funding card below.',
             ],
           },
           {
@@ -830,7 +830,7 @@ export const issue20261216: WeeklyIssue = {
               },
               {
                 text:
-                  'Grading centred on telling a cited source, an AI summary and the student’s own reading apart: whether each claim had been traced back to the source text, and whether anything was asserted without evidence.',
+                  'Grading centered on telling a cited source, an AI summary and the student’s own reading apart: whether each claim had been traced back to the source text, and whether anything was asserted without evidence.',
                 source: 'same page',
               },
             ],
@@ -847,12 +847,12 @@ export const issue20261216: WeeklyIssue = {
             facts: [
               {
                 text:
-                  'The 2027 smart-factory programme merges four tracks — general, manufacturing AI, autonomous factory, large–small AX model — into one notice with a total budget of KRW 269.6bn. Applications run 7 Dec 2026 – 6 Jan 2027, 17:00 KST, online at smart-factory.kr.',
+                  'The 2027 smart-factory program merges four tracks — general, manufacturing AI, autonomous factory, large–small AX model — into one notice with a total budget of KRW 269.6bn. Applications run 7 Dec 2026 – 6 Jan 2027, 17:00 KST, online at smart-factory.kr.',
                 source: 'MSS Notice 2026-637, 23 Nov 2026',
               },
               {
                 text:
-                  'The manufacturing AI track covers 500 companies: 9 months and up to KRW 200m for factory building, or 6 months and up to KRW 50m for data collection and validation. Support covers 50–70% of cost varying by region, AAS (manufacturing data standard) is mandatory, applicants choose a managing institution, one company may run one project, and the manufacturing DX mentor programme is mandatory.',
+                  'The manufacturing AI track covers 500 companies: 9 months and up to KRW 200m for factory building, or 6 months and up to KRW 50m for data collection and validation. Support covers 50–70% of cost varying by region, AAS (manufacturing data standard) is mandatory, applicants choose a managing institution, one company may run one project, and the manufacturing DX mentor program is mandatory.',
                 source: 'same notice',
               },
               {
@@ -862,12 +862,12 @@ export const issue20261216: WeeklyIssue = {
               },
               {
                 text:
-                  'The 2027 integrated export-support notice lists 17 programmes — 11 for SMEs, 4 for startups, 2 for micro-businesses — with 40–80% public funding. Details must be re-checked in each programme’s own call.',
+                  'The 2027 integrated export-support notice lists 17 programs — 11 for SMEs, 4 for startups, 2 for micro-businesses — with 40–80% public funding. Details must be re-checked in each program’s own call.',
                 source: 'MSS Notice 2026-667, 11 Dec 2026',
               },
               {
                 text:
-                  'In a survey of 500 micro-businesses, 80.0% used digital tools but 83.3% were at entry level. AI stock management and auto-ordering stood at 3.3%, price optimisation at 2.2%, and only 3.2% had joined a public support programme. Of non-participants, 76.2% did not know a programme existed.',
+                  'In a survey of 500 micro-businesses, 80.0% used digital tools but 83.3% were at entry level. AI stock management and auto-ordering stood at 3.3%, price optimization at 2.2%, and only 3.2% had joined a public support program. Of non-participants, 76.2% did not know a program existed.',
                 source: 'KBIZ survey (released 9 Jun 2026) · Yonhap',
               },
             ],
@@ -875,7 +875,7 @@ export const issue20261216: WeeklyIssue = {
               'The lines that shape an application are not the subsidy amount but the conditions: AAS mandatory, the data-validation stage, choosing a managing institution, one project only.',
               'The manufacturing AI track separates firms that already hold data from those needing validation first; the latter start with six months and KRW 50m and are assessed again. That link is not automatic, and it drives the schedule.',
               'For Gyeongnam, the support rate varies by region within the 50–70% band. The exact rate for Jinju, Sacheon and Changwon must be confirmed in the notice’s annex and with the managing institution; this paper does not assert an unverified rate.',
-              'The real target of the radar is the 76.2%. Better-written notices do not reach people who do not know a programme exists. Translating a notice into the language of a specific factory comes first.',
+              'The real target of the radar is the 76.2%. Better-written notices do not reach people who do not know a program exists. Translating a notice into the language of a specific factory comes first.',
             ],
             line: '“Read the criteria before the money: they decide the shape of the application.”',
           },
@@ -925,9 +925,9 @@ export const issue20261216: WeeklyIssue = {
           },
           {
             kicker: 'Jinju · local startup in the field',
-            title: 'Local startup is stringing beads — 70-odd programmes from one Jinju travel company',
+            title: 'Local startup is stringing beads — 70-odd programs from one Jinju travel company',
             meta:
-              'Blog, “Local startup is stringing beads — Jinju, Beautiful Companion, Yang Jeong-suk” (11 Jul 2026) · interview at the Jinju Knowledge Industry Centre, 25 Jun 2026',
+              'Blog, “Local startup is stringing beads — Jinju, Beautiful Companion, Yang Jeong-suk” (11 Jul 2026) · interview at the Jinju Knowledge Industry Center, 25 Jun 2026',
             facts: [
               {
                 text:
@@ -936,7 +936,7 @@ export const issue20261216: WeeklyIssue = {
               },
               {
                 text:
-                  'That year the company was selected for the Gwangdure local-tourism programme and began local tours. It has built some 70 local programmes with about 13,000 participants in total, she said — among them the Jinjuseong lantern night walk, the accessible-travel brand “Special Lover”, the local tourism brand “Falling in Jinju”, the food tour “Myeonsikbeom” and a Jinju dialect championship.',
+                  'That year the company was selected for the Gwangdure local-tourism program and began local tours. It has built some 70 local programs with about 13,000 participants in total, she said — among them the Jinjuseong lantern night walk, the accessible-travel brand “Special Lover”, the local tourism brand “Falling in Jinju”, the food tour “Myeonsikbeom” and a Jinju dialect championship.',
                 source: 'same interview · founder’s account',
               },
               {
@@ -946,7 +946,7 @@ export const issue20261216: WeeklyIssue = {
               },
               {
                 text:
-                  'Collaboration works by watching local people’s histories and proposing something when a programme fits, she explained. With a theatre company running more than 50 years, the company took booking, sound, transport and visitor operations while the theatre kept the content, producing the night walking performance “Stage on Jinju”.',
+                  'Collaboration works by watching local people’s histories and proposing something when a program fits, she explained. With a theater company running more than 50 years, the company took booking, sound, transport and visitor operations while the theater kept the content, producing the night walking performance “Stage on Jinju”.',
                 source: 'same interview',
               },
               {
@@ -984,13 +984,13 @@ export const issue20261216: WeeklyIssue = {
               },
               {
                 text:
-                  'Analysing 39 student responses over a semester, the authors found students using AI in four modes: divergence (rapidly unfolding candidate ideas), structuring (fitting scattered notes into STP or persona frames), verbalisation (turning a vague value proposition into a sentence), and perspective shift (using a different model or angle as material for judgement).',
+                  'Analyzing 39 student responses over a semester, the authors found students using AI in four modes: divergence (rapidly unfolding candidate ideas), structuring (fitting scattered notes into STP or persona frames), verbalization (turning a vague value proposition into a sentence), and perspective shift (using a different model or angle as material for judgment).',
                 source: '“The AI Startup Facilitator”, ch. 1',
               },
             ],
             views: [
               'An intersection is not a place where similar people agree quickly. It begins where different people cannot easily agree, and creativity appears when that discomfort is passed through.',
-              'AI does not take a new seat at the intersection; it widens the existing seats by a hand’s breadth. Divergence, structuring, verbalisation and perspective shift are where AI supplements strongly; direction, encouragement and closing remain human work.',
+              'AI does not take a new seat at the intersection; it widens the existing seats by a hand’s breadth. Divergence, structuring, verbalization and perspective shift are where AI supplements strongly; direction, encouragement and closing remain human work.',
               'Putting AI at the table is therefore less about offloading work than about making the meeting between people deeper.',
             ],
             line: '“AI does not take the empty seat at the intersection. It widens the seats already there.”',
@@ -1002,7 +1002,7 @@ export const issue20261216: WeeklyIssue = {
             facts: [
               {
                 text:
-                  'The book divides a region’s deficits into five layers: population (people leave, a generation drains away, consumption and labour lose balance), space (empty shops and idle buildings remain while their use disappears), services (delivery, care, culture, education and transport that are routine in a city are rare or distant), relationships (resources exist but are unconnected, and institutions are not translated into a founder’s language), and story (old resources lack a sentence explaining why they matter now).',
+                  'The book divides a region’s deficits into five layers: population (people leave, a generation drains away, consumption and labor lose balance), space (empty shops and idle buildings remain while their use disappears), services (delivery, care, culture, education and transport that are routine in a city are rare or distant), relationships (resources exist but are unconnected, and institutions are not translated into a founder’s language), and story (old resources lack a sentence explaining why they matter now).',
                 source: '“The AI Startup Facilitator”, ch. 2',
               },
               {
@@ -1039,7 +1039,7 @@ export const issue20261216: WeeklyIssue = {
               },
               {
                 text:
-                  'It calls AI a “collaborative quasi-node”: it sits in the same conversation like a colleague, but it does not start a discussion without a learner’s question and takes no responsibility for what it produces. Hence three boundaries — initiation (a person opens the question), judgement (a person decides which answer fits this team now), and responsibility (a person carries the output into a plan and into execution).',
+                  'It calls AI a “collaborative quasi-node”: it sits in the same conversation like a colleague, but it does not start a discussion without a learner’s question and takes no responsibility for what it produces. Hence three boundaries — initiation (a person opens the question), judgment (a person decides which answer fits this team now), and responsibility (a person carries the output into a plan and into execution).',
                 source: 'same chapter · Seeber et al. (2020)',
               },
             ],
@@ -1058,17 +1058,17 @@ export const issue20261216: WeeklyIssue = {
       {
         no: 'Part 3',
         title: 'Two concepts taken from recent papers — information overload, and how to read an AI adoption rate',
-        strap: 'A good paper leaves behind a concept you can use for the next judgement',
+        strap: 'A good paper leaves behind a concept you can use for the next judgment',
         lead:
-          'Part 3 opens the concepts left by two recent papers: the information overload generative AI creates at work, and how to read a firm-level AI adoption rate. Each is one line of definition, two pieces of evidence and one boundary condition. Read the conditions attached to the number, and the concept becomes a tool for your own judgement rather than a summary of someone else’s.',
+          'Part 3 opens the concepts left by two recent papers: the information overload generative AI creates at work, and how to read a firm-level AI adoption rate. Each is one line of definition, two pieces of evidence and one boundary condition. Read the conditions attached to the number, and the concept becomes a tool for your own judgment rather than a summary of someone else’s.',
         body: [
-          'Memorise only the conclusion of a paper and little remains. Hold one concept and you know where to look the next time the same question appears. Both concepts this week stand in that place: one measures the point at which a person can no longer carry the material, the other measures how much “firms use AI” really is.',
+          'Memorize only the conclusion of a paper and little remains. Hold one concept and you know where to look the next time the same question appears. Both concepts this week stand in that place: one measures the point at which a person can no longer carry the material, the other measures how much “firms use AI” really is.',
           'Side by side, they meet in a single question: what does this number measure? The survey of 251 users measured the burden a person feels, not the volume of information; 5.8% and 18.2% come from the same study with the denominator changed. A ratio that does not name its denominator cannot become a claim.',
         ],
         cases: [
           {
             kicker: 'Concept 1 · information overload',
-            title: 'More information does not make a better judgement',
+            title: 'More information does not make a better judgment',
             meta: 'Oh & Park (2026), IEEE Access 14, 122620–122631 · Cho Nam-jae (1994), Korean Journal of Management Information Systems 4(2), 214–246',
             facts: [
               {
@@ -1083,7 +1083,7 @@ export const issue20261216: WeeklyIssue = {
               },
               {
                 text:
-                  'An experiment from 32 years earlier points the same way. Giving 104 MBA students 4, 9 or 14 attributes produced the best categorisation at 9, with no further gain at 14 (Cho, 1994, pp. 234-236).',
+                  'An experiment from 32 years earlier points the same way. Giving 104 MBA students 4, 9 or 14 attributes produced the best categorization at 9, with no further gain at 14 (Cho, 1994, pp. 234-236).',
                 source: 'Cho (1994)',
               },
               {
@@ -1093,8 +1093,8 @@ export const issue20261216: WeeklyIssue = {
               },
             ],
             views: [
-              'That more information does not improve judgement is a problem of people, not of tools. No matter how good summarising and search become, the amount one person can hold at once stays the same.',
-              'Call avoidance laziness and the conversation ends; call it allocation of resources and the design begins. Deciding what to read first and what not to read is judgement, not idleness.',
+              'That more information does not improve judgment is a problem of people, not of tools. No matter how good summarizing and search become, the amount one person can hold at once stays the same.',
+              'Call avoidance laziness and the conversation ends; call it allocation of resources and the design begins. Deciding what to read first and what not to read is judgment, not idleness.',
               'So using an AI-written summary as the reason not to read everything is rational — provided you check separately what the summary left out.',
             ],
             line: '“Better tools do not remove the human limit.”',
@@ -1122,7 +1122,7 @@ export const issue20261216: WeeklyIssue = {
               {
                 text:
                   'Boundary condition — surveys differ in the scope of AI, the test of use, the denominator and the weighting, so adoption rates are not compared as they stand. Part 1’s 4.2% (SME manufacturers, 2025 survey) and this 7.2% (all firms, 2022 survey) do not measure the same thing.',
-                source: 'a judgement from comparing each survey’s definitions',
+                source: 'a judgment from comparing each survey’s definitions',
               },
             ],
             views: [
@@ -1161,7 +1161,7 @@ export const issue20261216: WeeklyIssue = {
           },
         ],
         closing:
-          'A good paper does not leave a conclusion behind; it leaves a concept. One concept with two pieces of evidence and one boundary condition turns someone else’s research into a tool for your own judgement. The two concepts on this page look like different subjects, but they meet in the same question: what does this number measure?',
+          'A good paper does not leave a conclusion behind; it leaves a concept. One concept with two pieces of evidence and one boundary condition turns someone else’s research into a tool for your own judgment. The two concepts on this page look like different subjects, but they meet in the same question: what does this number measure?',
       },
 
       {
@@ -1171,19 +1171,19 @@ export const issue20261216: WeeklyIssue = {
         lead:
           'Results appear where things are measured, and diffusion is decided where people stand. Building that place is teaching; keeping it is recording.',
         body: [
-          'This week’s four materials speak at different layers: how far the technology has come and where it catches, what people do in that caught place, and in what unit their judgement should be kept.',
+          'This week’s four materials speak at different layers: how far the technology has come and where it catches, what people do in that caught place, and in what unit their judgment should be kept.',
           'The overlap is measurement and record. Defect rate, inspection time, revenue, participants, repeat orders, rent — only what is recorded becomes the basis of the next decision. And numbers alone do not cross to the next person: only concepts with boundary conditions keep a second factory, a second region or a second semester from repeating the same trial and error.',
-          'The next issue follows where the 2027 smart-factory application actually catches — the data-validation stage, choosing a managing institution, the mentor programme’s self-funding. Part 3 continues with a real paper taken apart in concepts, using a reader’s question.',
+          'The next issue follows where the 2027 smart-factory application actually catches — the data-validation stage, choosing a managing institution, the mentor program’s self-funding. Part 3 continues with a real paper taken apart in concepts, using a reader’s question.',
         ],
         closing:
-          'Facts carry a source and a year, interpretation is labelled as interpretation, and what was not confirmed is written as unconfirmed. The rule this paper keeps comes from the same place.',
+          'Facts carry a source and a year, interpretation is labeled as interpretation, and what was not confirmed is written as unconfirmed. The rule this paper keeps comes from the same place.',
       },
     ],
 
     insight: {
       line: 'Diffusion is decided where people stand, and that place is kept as a record in concept units.',
       body: [
-        'Teaching is the training that produces that record. The fall 2026 course used “The AI Startup Facilitator” as its common corpus and spent 11 sessions practising the separation of a cited source, an AI summary and one’s own reading. In 2027 the same course will add regional field records — interviews and local travel notes — so students can take them into their own research questions.',
+        'Teaching is the training that produces that record. The fall 2026 course used “The AI Startup Facilitator” as its common corpus and spent 11 sessions practicing the separation of a cited source, an AI summary and one’s own reading. In 2027 the same course will add regional field records — interviews and local travel notes — so students can take them into their own research questions.',
         'Business is where the record is used. UnXLab applies the same rule to manufacturing AX pilots: fix the counting standard first, then attach the tools. Attach the tools first and you get a smooth report while the exceptions at the shop floor disappear.',
       ],
       links: [
@@ -1208,7 +1208,7 @@ export const issue20261216: WeeklyIssue = {
     note: {
       title: 'Editor’s note — how this paper separates fact from interpretation',
       body: [
-        'Confirmed facts carry a source and a year. Interpretation is marked as such, and the text distinguishes what was said in the field from this paper’s own judgement.',
+        'Confirmed facts carry a source and a year. Interpretation is marked as such, and the text distinguishes what was said in the field from this paper’s own judgment.',
         'Part 2 rests on two sources: the text of posts I wrote and published on my Naver blog, and “The AI Startup Facilitator” (CommunicationBooks, 2026), written with Dr Lee Myeong-gwan, together with the research behind it. A statement made by a founder in an interview is not a confirmed ledger figure, so the text marks which is which.',
         'Unverified figures and sources are not used; ratios and totals obtained by calculation are marked as calculations.',
         'This paper begins with the launch issue of 16 December 2026 and appears every Wednesday.',
@@ -1224,7 +1224,7 @@ export const issue20261216: WeeklyIssue = {
             href: 'https://www.motir.go.kr/kor/article/ATCL8764a1224/155119198/view',
           },
           {
-            label: 'MSS, 2027 smart-factory programme notice (No. 2026-637, 23 Nov 2026)',
+            label: 'MSS, 2027 smart-factory program notice (No. 2026-637, 23 Nov 2026)',
             href: 'https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128085',
           },
           {
@@ -1266,14 +1266,14 @@ export const issue20261216: WeeklyIssue = {
         group: 'Books and papers',
         items: [
           {
-            label: 'Park Sang-hyeok & Lee Myeong-gwan, “The AI Startup Facilitator”, CommunicationBooks, 2026 (AI-mungo series)',
+            label: 'Sang Hyeok Park & Lee Myeong-gwan, “The AI Startup Facilitator”, CommunicationBooks, 2026 (AI-mungo series)',
           },
           {
-            label: 'Song In-bang, Park Sang-hyeok, Byun Chung-gyu & Ko Se-wook, “Effects of a generative AI facilitator in generation-mixed local startup education”, Journal of Digital Industry Information 20(4), 2024',
+            label: 'Song In-bang, Sang Hyeok Park, Byun Chung-gyu & Ko Se-wook, “Effects of a generative AI facilitator in generation-mixed local startup education”, Journal of Digital Industry Information 20(4), 2024',
             href: 'https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003149536',
           },
           {
-            label: 'Lee Myeong-gwan, Park Sang-hyeok, Byun Chung-gyu & Song In-bang, “An action research on running and improving an AI-based action-learning startup programme: the DINO CAMP case”, Journal of the Korean Entrepreneurship Society 21(1), 2026',
+            label: 'Lee Myeong-gwan, Sang Hyeok Park, Byun Chung-gyu & Song In-bang, “An action research on running and improving an AI-based action-learning startup program: the DINO CAMP case”, Journal of the Korean Entrepreneurship Society 21(1), 2026',
           },
           {
             label: 'Oh, S. H., & Park, S. H., “The Impact of Generative AI-Based Information Overload and AI Literacy on Individual Innovation Capability”, IEEE Access 14, 122620–122631, 2026',

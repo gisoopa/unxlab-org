@@ -101,12 +101,12 @@ const philosophy = ko
         {
           num: '01',
           title: 'Transforming companies',
-          body: 'Field records are collected, sealed and accumulated so that AI can use them: a verifiable-record structure (3-Layer Trust Chain — source, record, verification) researched and piloted for aerospace and defence supply chains.',
+          body: 'Field records are captured, locked down and accumulated so that AI can work from them: a verifiable-record structure (3-Layer Trust Chain — source, record, verification) researched and piloted for aerospace and defense supply chains.',
         },
         {
           num: '02',
           title: 'Transforming the lab',
-          body: 'One person working with a team of AI agents. The person asks, judges and verifies; the agents research, organise and execute.',
+          body: 'One person working with a team of AI agents. The person asks, judges and verifies; the agents research, organize and execute.',
         },
         {
           num: '03',
@@ -184,7 +184,8 @@ const contactRoutes = ko
       <aside class="id-card" aria-label={ko ? '교수 정보' : 'Professor'}>
         <p class="id-card__role">{home.idRole}</p>
         <p class="id-card__name">
-          {site.professor.ko} <span>{site.professor.en}, Ph.D.</span>
+          {ko ? site.professor.ko : site.professor.en}
+          <span>{ko ? `${site.professor.en}, Ph.D.` : 'Ph.D.'}</span>
         </p>
         <ul class="id-card__lines">
           {site.professor.profileLines[lang].map((line) => <li>{line}</li>)}
@@ -275,7 +276,7 @@ const contactRoutes = ko
         <strong>
           {ko ? '인용' : 'Citations'} {scholar.metrics[0].all}
         </strong>
-        {` · h-index ${scholar.metrics[1].all} · i10-index ${scholar.metrics[2].all} · ${ko ? '2021년 이후 인용' : 'since 2021'} ${scholar.metrics[0].recent}`}
+        {` · h-index ${scholar.metrics[1].all} · i10-index ${scholar.metrics[2].all} · ${ko ? `2021년 이후 인용 ${scholar.metrics[0].recent}` : `${scholar.metrics[0].recent} since 2021`}`}
         <span>{scholar.checked[lang]}</span>
       </p>
 
@@ -285,9 +286,10 @@ const contactRoutes = ko
           {
             featuredPublications.map((paper) => (
               <li>
-                <strong>{paper.title}</strong>
+                <strong>{ko ? paper.title : paper.titleEn ?? paper.title}</strong>
                 <span class="note">
-                  {paper.authors} · {paper.venue} ({paper.year})
+                  {(ko ? paper.authors : paper.authorsEn ?? paper.authors)} ·{' '}
+                  {(ko ? paper.venue : paper.venueEn ?? paper.venue)} ({paper.year})
                 </span>
               </li>
             ))
@@ -474,7 +476,7 @@ const contactRoutes = ko
           </p>
           <p class="small">
             unxlab.kr —
-            {ko ? ' 기술사업화·기업 AX·PoC 협력 문의' : ' commercialisation, corporate AX and PoC enquiries'}
+            {ko ? ' 기술사업화·기업 AX·PoC 협력 문의' : ' commercialization, corporate AX and PoC inquiries'}
           </p>
         </div>
       </div>

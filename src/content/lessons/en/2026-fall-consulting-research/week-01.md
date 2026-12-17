@@ -20,7 +20,7 @@ materials:
 activities:
   - Hear the three layers, the C·P·E notes and the ingest·query·lint routines, and ask questions
   - List two or three research interest areas and narrow them to one
-  - Write the semester research goal for that area in one sentence and swap it with a neighbour
+  - Write the semester research goal for that area in one sentence and swap it with a neighbor
 submission: One page with your research interest area and semester research goal, plus the preparation checklist for the next session, to the LMS assignment box (Sunday 23:59)
 reading:
   - One chapter of the shared AI Startup Facilitator corpus closest to your research interest
@@ -45,7 +45,7 @@ Moving from source to knowledge, and from knowledge to research output, is the o
 
 - What you read does not connect to what you think. Papers keep coming, but months later you cannot retrace what you read.
 - AI use stays at one-off questions and answers. When the chat window closes the result goes with it, and the more you accumulate the more your own line of thought blurs.
-- Source and interpretation blur. If you cannot tell quotation from AI summary from your own judgement, then at the proposal stage the evidence cannot be traced back to the source.
+- Source and interpretation blur. If you cannot tell quotation from AI summary from your own judgment, then at the proposal stage the evidence cannot be traced back to the source.
 
 None of these three is a matter of personal diligence. They are structural, so this course builds structure.
 

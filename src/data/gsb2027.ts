@@ -26,7 +26,7 @@ export const gsb2027 = {
   },
   programSummary: {
     ko: '창업사례와 팀 프로젝트를 통해 아이디어를 구체화하는 경상국립대학교 특수대학원 석사과정입니다.',
-    en: 'A master’s programme at Gyeongsang National University that develops ideas through entrepreneurship cases and team projects.',
+    en: 'A master’s program at Gyeongsang National University that develops ideas through entrepreneurship cases and team projects.',
   },
   lead: {
     ko: '창업사례를 읽고, 팀 프로젝트로 아이디어를 사업모델로 구체화합니다. 접수와 전형은 경상국립대학교 공식 시스템에서 진행합니다.',

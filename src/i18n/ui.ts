@@ -247,7 +247,7 @@ const ui = {
     },
     footer: {
       separation:
-        'UnXLab.org is the research, teaching and regional-innovation hub of Prof. Sang Hyeok Park at Gyeongsang National University. For-profit technology venturing and AX commercialisation are carried out by the separate company UnXLab Co., Ltd. (unxlab.kr).',
+        'UnXLab.org is the research, teaching and regional-innovation hub of Prof. Sang Hyeok Park at Gyeongsang National University. For-profit technology venturing and AX commercialization are carried out by the separate company UnXLab Co., Ltd. (unxlab.kr).',
       siteMap: 'Site',
       ecosystem: 'Ecosystem',
       university: 'University',
@@ -283,7 +283,7 @@ const ui = {
       philosophyMore: 'The three transformations and working principles',
       aboutTitle: 'Sang Hyeok Park',
       aboutLead:
-        'Prof. Park holds his primary appointment in Industrial Management at Gyeongsang National University, with affiliated appointments at the Graduate School of Entrepreneurship and the Department of Management of Technology. Two decades of research on entrepreneurship and information technology now centre on how AI changes the actual work of regional firms and public institutions.',
+        'Prof. Park holds his primary appointment in Industrial Management at Gyeongsang National University, with affiliated appointments at the Graduate School of Entrepreneurship and the Department of Management of Technology. Two decades of research on entrepreneurship and information technology now center on how AI changes the actual work of regional firms and public institutions.',
       aboutMore: 'Full profile and the lab',
       networkTitle: 'Regional research network',
       networkLead: 'Research and teaching are done together with institutes working the same ground.',
@@ -293,20 +293,20 @@ const ui = {
       ecosystemLead:
         'Research, teaching and philosophy live in the open academic hub (unxlab.org); commercial work is run by a separate company. People, accounts and contact channels are kept apart so the two records never blur.',
       ecosystemNote:
-        'Site identity and enquiry channels are kept apart so that personal research and teaching records never mix with company material.',
+        'Site identity and inquiry channels are kept apart so that personal research and teaching records never mix with company material.',
     },
     academics: {
       title: 'Academics',
-      lead: 'The undergraduate and graduate programmes of Gyeongsang National University where Prof. Park holds his primary and affiliated appointments — primary first, affiliated after.',
+      lead: 'The undergraduate and graduate programs of Gyeongsang National University where Prof. Park holds his primary and affiliated appointments — primary first, affiliated after.',
       orderNote: 'Order: primary → affiliated',
       official: 'Official department page',
       factsTitle: 'At a glance',
       role: 'Appointment',
-      program: 'Programme',
+      program: 'Program',
       location: 'Location',
       contact: 'Contact',
       focusTitle: 'Teaching focus',
-      teachingNote: 'Course materials for these programmes are under the Teaching menu.',
+      teachingNote: 'Course materials for these programs are under the Teaching menu.',
     },
     teaching: {
       title: 'Teaching',
@@ -358,7 +358,7 @@ const ui = {
     },
     blog: {
       title: 'Blog',
-      lead: 'Essays on AX engineers, DINO Engineering, what AI agents build and what the region teaches — summarised here with card news, published in full on Naver Blog.',
+      lead: 'Essays on AX engineers, DINO Engineering, what AI agents build and what the region teaches — summarized here with card news, published in full on Naver Blog.',
       featured: 'Published writing',
       original: 'Read the original on Naver Blog',
       allPosts: 'All posts on Naver Blog',

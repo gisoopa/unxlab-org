@@ -69,7 +69,7 @@ export const site = {
   brand: {
     slogan: 'Your Next Transformation',
     sloganKo: '데이터 기술로 기업 사이에 신뢰의 징검다리를 놓는 UnXLab입니다.',
-    sloganEn: 'UnXLab lays a stepping-stone path of trust between companies with data technology.',
+    sloganEn: 'UnXLab bridges companies with data technology, building trust one step at a time.',
     lab: { ko: '당신의 변혁을 돕는 실험실', en: 'A lab for your next transformation' },
     logo: '/images/unxlab-logo.png',
     logoWhite: '/images/unxlab-logo-white.png',

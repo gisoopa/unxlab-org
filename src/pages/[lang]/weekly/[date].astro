@@ -2,7 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import WeeklyEdition from '../../../components/WeeklyEdition.astro';
 import GsbRecruitBanner from '../../../components/GsbRecruitBanner.astro';
-import { issues, formatIssueDate, neighbours, weeklyHref } from '../../../data/weekly';
+import { issues, formatIssueDate, neighbors, weeklyHref } from '../../../data/weekly';
 import type { WeeklyIssue } from '../../../data/weekly';
 import { site, type Lang } from '../../../data/site';
 import { t, localePath } from '../../../i18n/ui';
@@ -26,7 +26,7 @@ const edition = issue[lang];
 const T = t(lang);
 const W = T.weekly;
 const ko = lang === 'ko';
-const { newer, older } = neighbours(issue.date);
+const { newer, older } = neighbors(issue.date);
 const dateLabel = formatIssueDate(issue.date, lang);
 
 const title = `${edition.headline} · ${W.masthead}`;

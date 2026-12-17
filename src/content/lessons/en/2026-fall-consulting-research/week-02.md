@@ -43,7 +43,7 @@ The skeleton of the research space you will use for a semester. Notes from sessi
 Pick the material closest to the research interest you fixed in session 1 and write one note. Keep three cells separate inside it.
 
 - **Quotation** — the sentence the author actually wrote, with the page
-- **AI summary** — where AI was asked to summarise, what it said and which tool was used
+- **AI summary** — where AI was asked to summarize, what it said and which tool was used
 - **Your interpretation** — how this material meets your research question
 
 Not mixing these three cells is the rule for the whole course. Mixed from the start, it cannot be undone at the end of the semester.

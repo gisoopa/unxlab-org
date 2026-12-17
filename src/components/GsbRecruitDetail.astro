@@ -9,10 +9,10 @@ interface Props {
 
 const { lang } = Astro.props;
 const ko = lang === 'ko';
-const programmeLinks = [
+const programLinks = [
   {
     title: { ko: '창업학과 소개', en: 'About the department' },
-    note: { ko: '석사과정의 교육 대상과 특징', en: 'Who the programme serves and how it works' },
+    note: { ko: '석사과정의 교육 대상과 특징', en: 'Who the program serves and how it works' },
     url: 'https://www.gnu.ac.kr/gsb/cm/cntnts/cntntsView.do?mi=6822&cntntsId=3697',
   },
   {
@@ -59,7 +59,7 @@ const programmeLinks = [
       <p class="recruit-poster__eyebrow">{ko ? '2027학년도 신입생 추가모집' : '2027 ADDITIONAL INTAKE'}</p>
       <p class="recruit-poster__school">{ko ? '경상국립대학교' : 'Gyeongsang National University'}</p>
       <p class="recruit-poster__title">{ko ? '창업대학원' : 'Graduate School of Entrepreneurship'}</p>
-      <p class="recruit-poster__degree">{ko ? '창업학과 석사과정' : 'Master’s programme in Entrepreneurship'}</p>
+      <p class="recruit-poster__degree">{ko ? '창업학과 석사과정' : 'Master’s program in Entrepreneurship'}</p>
       <dl class="recruit-poster__dates">
         {gsb2027.schedule.map((row) => (
           <div>
@@ -71,14 +71,14 @@ const programmeLinks = [
       <figcaption>{ko ? '한국시간 기준 · 지원 전 학교 공식 공지 확인' : 'Times are in KST. Check the official notice before applying.'}</figcaption>
     </figure>
 
-    <section class="recruit-overview__guide" aria-labelledby="gsb-2027-programme-title">
-      <h3 id="gsb-2027-programme-title">{ko ? '창업학과에서 무엇을 배우나요?' : 'What will I study?'}</h3>
+    <section class="recruit-overview__guide" aria-labelledby="gsb-2027-program-title">
+      <h3 id="gsb-2027-program-title">{ko ? '창업학과에서 무엇을 배우나요?' : 'What will I study?'}</h3>
       <p>{ko
         ? '창업을 준비하거나 초기 사업을 운영하면서 아이디어를 구체화하고 싶은 분이 살펴볼 만한 석사과정입니다. 다른 기업의 창업사례를 분석하고, 팀 프로젝트에서 내 아이디어의 고객과 수익구조를 검토해 사업모델로 발전시킵니다.'
-        : 'This master’s programme is worth exploring if you are preparing to start a venture or developing an early-stage business. Study how other ventures began, then use a team project to refine your target customer and revenue model.'}</p>
+        : 'This master’s program is worth exploring if you are preparing to start a venture or developing an early-stage business. Study how other ventures began, then use a team project to refine your target customer and revenue model.'}</p>
       <p class="small muted">{ko ? '지원 자격과 제출 방법은 공식 모집요강에서, 교과목과 이수 기준은 아래 학교 자료에서 확인할 수 있습니다.' : 'Check the official notice for eligibility and how to submit documents. The university pages below cover courses and degree requirements.'}</p>
       <ul class="recruit-guide__links">
-        {programmeLinks.map((link) => (
+        {programLinks.map((link) => (
           <li>
             <a href={link.url}>{link.title[lang]} →</a>
             <span>{link.note[lang]}</span>
@@ -169,7 +169,7 @@ const programmeLinks = [
       : 'A professor at Gyeongsang National University with a joint appointment at the Graduate School of Entrepreneurship, Park teaches design thinking and business model development. His research explores how entrepreneurs identify opportunities and grow ventures in their regions, and how AI shapes research and collaboration.'}</p>
     <p>{ko
       ? '공개 강의 「창업컨설팅연구」에서는 AI 요약을 원문과 대조하는 기준을 정하고, 다음 연구에서 다시 쓸 수 있는 자료 폴더와 인덱스를 설계합니다.'
-      : 'In the public lesson from Entrepreneurship Consulting Research, students practise checking AI summaries against original sources and design a research folder and index they can reuse.'}</p>
+      : 'In the public lesson from Entrepreneurship Consulting Research, students practice checking AI summaries against original sources and design a research folder and index they can reuse.'}</p>
     <div class="recruit-sample__links">
       <a href={`/${lang}/teaching/2026-fall-consulting-research/week-03/`}>{ko ? '공개 강의 보기' : 'View the public lesson'} →</a>
       <a href={`/${lang}/research/`}>{ko ? '연구·논문 보기' : 'View research and publications'} →</a>

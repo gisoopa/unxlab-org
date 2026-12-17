@@ -5,7 +5,7 @@ role: affiliate
 title: Graduate School of Entrepreneurship
 titleEn: 창업대학원
 subtitle: Dept. of Entrepreneurship · Dept. of the 6th Industry
-program: Special Graduate School master's programme
+program: Special Graduate School master's program
 location: 5F, Naedong Campus
 contact: Dept. of Entrepreneurship +82-55-772-3600
 officialUrl: https://www.gnu.ac.kr/engsb/main.do
@@ -13,7 +13,7 @@ summary: A special graduate school that gives founders and early-stage entrepren
 highlights:
   - "Runs two departments: Entrepreneurship and the 6th Industry."
   - Teaching combines case studies, team projects and field practice.
-  - An overseas programme builds a global management perspective.
+  - An overseas program builds a global management perspective.
 focus:
   - Entrepreneurial mindset and venturing capability
   - Team projects and field practice
@@ -28,7 +28,7 @@ The Graduate School of Entrepreneurship does not pour information over founders.
 
 - Case studies let students read other people's failures before their own.
 - Team projects push an idea into a business model.
-- Field practice and the overseas programme show how theory behaves in reality.
+- Field practice and the overseas program show how theory behaves in reality.
 
 ## Prof. Park's role
 

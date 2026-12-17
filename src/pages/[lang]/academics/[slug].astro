@@ -57,11 +57,11 @@ const inLanguage = lang === 'ko' ? 'ko-KR' : 'en';
 
 const programSchema = {
   '@type': 'EducationalOccupationalProgram',
-  '@id': `${canonical}#programme`,
+  '@id': `${canonical}#program`,
   name:
     lang === 'ko'
       ? '창업대학원 창업학과 석사과정'
-      : "Master's programme, Department of Entrepreneurship, Graduate School of Entrepreneurship",
+      : "Master's program, Department of Entrepreneurship, Graduate School of Entrepreneurship",
   alternateName: gsb2027.title[lang],
   description: gsb2027.programSummary[lang],
   url: canonical,
@@ -123,7 +123,7 @@ const extraSchemas = isEntrepreneurship ? [programSchema, faqSchema, videoSchema
   <PageHead
     title={data.title}
     lede={isEntrepreneurship ? gsb2027.programSummary[lang] : data.summary}
-    eyebrow={data.titleEn}
+    eyebrow={lang === 'ko' ? data.titleEn : 'Academics'}
     crumbs={[
       { label: lang === 'ko' ? '홈' : 'Home', href: localePath(lang) },
       { label: T.academics.title, href: localePath(lang, 'academics') },

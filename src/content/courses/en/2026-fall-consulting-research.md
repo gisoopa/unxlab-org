@@ -29,7 +29,7 @@ This is not a course in software features. It is a course in **building the envi
 | Layer | Folder | Holds | What moves it up |
 | --- | --- | --- | --- |
 | 1 | `_raw_` | Original papers, books, reports, field material | Move the source into the refined layer |
-| 2 | `_wiki_` | C·P·E notes and the INDEX | Synthesise into concepts and claims |
+| 2 | `_wiki_` | C·P·E notes and the INDEX | Synthesize into concepts and claims |
 | 3 | `outputs` | Literature matrix, research question, proposal | Develop into claims with evidence attached |
 
 Notes come in three kinds.
@@ -38,7 +38,7 @@ Notes come in three kinds.
 - **E_ experience note** — a real consulting, teaching or venture experience recorded as fact, action, result and interpretation.
 - **C_ concept and claim note** — several pieces of evidence compared into a reusable concept, proposition and boundary condition.
 
-Experience notes are never replaced by invented cases. Evidence is gathered in P and E; concepts are synthesised in C.
+Experience notes are never replaced by invented cases. Evidence is gathered in P and E; concepts are synthesized in C.
 
 ## Three routines that keep the system running
 
@@ -64,7 +64,7 @@ Experience notes are never replaced by invented cases. Evidence is gathered in P
 | Session | Topic | Main output |
 | --- | --- | --- |
 | 7 | Designing the research process systematically | Research process design, one research skill |
-| 8 | Comparing and synthesising prior research | Literature matrix, synthesis note |
+| 8 | Comparing and synthesizing prior research | Literature matrix, synthesis note |
 | 9 | Sharpening the research question and design | Problem statement, RQ and research model, design note |
 | 10 | Writing and reviewing the proposal from evidence | Proposal v1 and v2, citation check table, review report |
 | 11 | Presenting results and keeping the system running | Final personal wiki, proposal, operating plan |
@@ -80,7 +80,7 @@ Online and assignment-based sessions are scheduled separately between the core s
 | Final — research proposal | 40 |
 | Assignments | 10 |
 
-The midterm looks at the LLM wiki and research agent the student has built; the final looks at the proposal written with it. Tool fluency and the polish of a screen are not assessed. What is assessed: whether the purpose and scope of the research connect to entrepreneurship consulting as a phenomenon; whether quotation, AI-generated text and the student's own interpretation are distinguished and evidence can be traced back to the source; whether literature and experience are compared, connected and criticised into concepts and research questions; and whether the wiki and the agent were actually used for the claims and citations in the proposal.
+The midterm looks at the LLM wiki and research agent the student has built; the final looks at the proposal written with it. Tool fluency and the polish of a screen are not assessed. What is assessed: whether the purpose and scope of the research connect to entrepreneurship consulting as a phenomenon; whether quotation, AI-generated text and the student's own interpretation are distinguished and evidence can be traced back to the source; whether literature and experience are compared, connected and criticized into concepts and research questions; and whether the wiki and the agent were actually used for the claims and citations in the proposal.
 
 ## Research ethics and the use of AI
 

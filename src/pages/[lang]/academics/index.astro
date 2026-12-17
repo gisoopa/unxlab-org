@@ -47,15 +47,14 @@ const description =
                 >
                   {entry.data.role === 'primary' ? T.common.primary : T.common.affiliate}
                 </span>
-                <span>{entry.data.titleEn}</span>
+                {lang === 'ko' && <span>{entry.data.titleEn}</span>}
                 {
                   slugOf(entry.id) === 'entrepreneurship' && (
                     <span class="tag tag--amber">{gsb2027.tag[lang]}</span>
                   )
                 }
               </p>
-              <h2 class="card__title">{entry.data.title}</h2>
-              <p class="card__text">{entry.data.summary}</p>
+              <h2 class="card__title">{entry.data.title}</h2>              <p class="card__text">{entry.data.summary}</p>
               <ul class="chip-list" style="margin-top:0.45rem">
                 {entry.data.focus.map((focus) => <li>{focus}</li>)}
               </ul>

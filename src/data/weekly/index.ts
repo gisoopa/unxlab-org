@@ -20,7 +20,7 @@ export const issueByDate = (date: string): WeeklyIssue | undefined =>
   issues.find((issue) => issue.date === date);
 
 /** 목록에서 바로 앞(더 최근)·뒤(더 오래된) 호 */
-export function neighbours(date: string): { newer?: WeeklyIssue; older?: WeeklyIssue } {
+export function neighbors(date: string): { newer?: WeeklyIssue; older?: WeeklyIssue } {
   const index = issues.findIndex((issue) => issue.date === date);
   if (index === -1) return {};
   return { newer: issues[index - 1], older: issues[index + 1] };
