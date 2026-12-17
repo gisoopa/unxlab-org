@@ -4,6 +4,8 @@
 
 ---
 
+[DINO Engineering](https://unxlab.org/ko/dino/) · [DINO in English](https://unxlab.org/en/dino/) — 발견·혁신·연결·최적화와 분야별 실습 예시.
+
 [박상혁 교수 소개](https://unxlab.org/ko/professor/) · [Professor Sang Hyeok Park](https://unxlab.org/en/professor/)
 
 ## 1. 사이트 정체

@@ -462,7 +462,7 @@ hr {
 /* 사진과 이름·직함을 한 줄에 두는 명함 머리 */
 .id-card__head {
   display: grid;
-  grid-template-columns: 6.1rem minmax(0, 1fr);
+  grid-template-columns: min(42%, 9rem) minmax(0, 1fr);
   gap: 1rem;
   align-items: center;
 }
@@ -479,8 +479,7 @@ hr {
 .id-card__photo img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 15%;
+  object-fit: contain;
 }
 
 .id-card__role {
@@ -2274,8 +2273,7 @@ a.card:hover {
 .pi__photo img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 15%;
+  object-fit: contain;
 }
 
 .pi__name {
@@ -2575,8 +2573,8 @@ a.card:hover {
 }
 
 /* Keep the professor link and the language switch visible on tablets. */
-@media (max-width: 1179px) { .brand__sub { display:none } }
-@media (min-width:901px) and (max-width:1050px) {
+@media (max-width: 1260px) { .brand__sub { display:none } }
+@media (min-width:901px) and (max-width:1150px) {
   .nav { gap:.85rem; font-size:.88rem }
 }
 @media(max-width:900px){

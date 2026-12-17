@@ -11,7 +11,7 @@ interface Props {
   title: string;
   description: string;
   noindex?: boolean;
-  shareImage?: { path: string; alt: string };
+  shareImage?: { path: string; alt: string; width?: number; height?: number; type?: string };
   /** 페이지별 JSON-LD(FAQPage·EducationalOccupationalProgram 등) — <head>에 그대로 출력합니다. */
   extraSchemas?: Record<string, unknown>[];
 }
@@ -104,9 +104,9 @@ const personSchema = {
     <meta property="og:locale" content={lang === 'ko' ? 'ko_KR' : 'en_US'} />
     <meta property="og:image" content={shareImageUrl} />
     <meta property="og:image:alt" content={image.alt} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content={shareImage?.width ?? 1200} />
+    <meta property="og:image:height" content={shareImage?.height ?? 630} />
+    <meta property="og:image:type" content={shareImage?.type ?? "image/png"} />
     <meta name="twitter:image" content={shareImageUrl} />
     <meta name="twitter:image:alt" content={image.alt} />
     <meta name="twitter:card" content="summary_large_image" />
@@ -133,7 +133,18 @@ const personSchema = {
       // Integration hook only: no cookies, network calls, or collection.
       document.addEventListener('click', (event) => {
         if (!(event.target instanceof Element)) return;
-        const action = event.target.closest<HTMLElement>('[data-admission-metric]')?.dataset.admissionMetric;
+        const link = event.target.closest('a');
+        if (!link) return;
+        const action = link.dataset.admissionMetric;
+        const kind = action || (link.protocol === 'tel:' ? 'phone' :
+          link.protocol === 'mailto:' ? 'email' :
+          link.hasAttribute('download') ? 'download' :
+          link.pathname.endsWith('/dino/') ? 'dino' : undefined);
+        if (kind) {
+          document.dispatchEvent(new CustomEvent('unxlab:interest', {
+            detail: { action: kind, page: location.pathname, language: document.documentElement.lang }
+          }));
+        }
         if (action !== 'detail' && action !== 'notice' && action !== 'apply') return;
         document.dispatchEvent(new CustomEvent('unxlab:admissions-click', { detail: { action } }));
       });

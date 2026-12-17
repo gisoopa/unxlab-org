@@ -24,7 +24,9 @@ const themes = ko ? [
 <BaseLayout lang={lang} title={name + ' | UnXLab · ' + site.university[lang]} description={intro}>
   <section class="section section--tinted">
     <div class="container profile">
-      <img src="/images/park-sang-hyeok.jpg" width="450" height="560" alt={name} />
+      <a class="photo" href="/images/park-sang-hyeok.jpg" target="_blank" rel="noopener" aria-label={ko ? '박상혁 교수 원본 사진 보기' : 'Full-size portrait of Prof. Park'}>
+        <img src="/images/park-sang-hyeok.jpg" width="800" height="1000" alt={name} />
+      </a>
       <div>
         <p class="eyebrow">UnXLab · {ko ? '연구책임자' : 'Principal Investigator'}</p>
         <h1>{name}</h1>
@@ -33,6 +35,7 @@ const themes = ko ? [
         <p>{ko ? '한국외국어대학교 경영학 학사·석사 · 한양대학교 경영학 박사' : 'BA and MA, Hankuk University of Foreign Studies · PhD, Hanyang University'}</p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="#contact">{ko ? '연구·진학 문의' : 'Contact'}</a>
+          <a class="btn btn--ghost" href={'/'+lang+'/dino/'}>DINO Engineering →</a>
           <a class="btn btn--ghost" href={site.profiles.scholar.url[lang]}>Google Scholar ↗</a>
         </div>
       </div>
@@ -69,8 +72,9 @@ const themes = ko ? [
 </BaseLayout>
 <style>
   .profile { display:grid; gap:clamp(1.4rem,5vw,4rem); align-items:center }
-  .profile img { width:9rem; height:auto; border-radius:var(--radius-sm); }
-  @media(min-width:720px){.profile{grid-template-columns: minmax(12rem,26%) 1fr}.profile img{width:100%}}
+  .photo {width:min(100%,23rem);justify-self:center}
+  .profile img { display:block;width:100%; height:auto; border-radius:var(--radius-sm); }
+  @media(min-width:720px){.profile{grid-template-columns: minmax(14rem,36%) 1fr}.profile img{width:100%}}
   .panel {display:flex; flex-direction:column}
   .panel a {margin-top:auto}
   h3 {line-height:1.45; text-wrap:balance}

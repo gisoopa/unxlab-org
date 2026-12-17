@@ -579,6 +579,7 @@ const archiveEntries = [...posts.map((p) => ({ id: p.id, label: p.navLabel, date
         </div>
 
         <div class="post-actions">
+          <a class="btn btn--ghost" href={'/'+lang+'/dino/'}>{lang==='ko'?'DINO 적용 예시':'DINO in practice'} →</a>
           <a class="btn btn--primary" href={dinoPost.url} rel="noopener" target="_blank">
             {T.blog.original} ↗
           </a>
