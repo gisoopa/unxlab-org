@@ -4,7 +4,7 @@
 
 이 문서는 2026-12-16 기준 사이트 내용을 정리한 것입니다. 인용할 때는 아래 URL을 그대로 쓰고, 일정·연락처는 원문 페이지와 대학 공식 공지를 함께 확인하세요.
 
-[DINO Engineering](https://unxlab.org/ko/dino/) · [DINO in English](https://unxlab.org/en/dino/) — 발견·혁신·연결·최적화와 분야별 실습 예시.
+[DINO Engineering](https://unxlab.org/ko/dino/) · [DINO in English](https://unxlab.org/en/dino/) — 발견력(Discovery), 혁신력(Innovation), 연결력(Network), 최적화력(Optimization), 현장력. 검증력은 다섯 역량의 공통 조건.
 
 [박상혁 교수 소개](https://unxlab.org/ko/professor/) · [Professor Sang Hyeok Park](https://unxlab.org/en/professor/)
 

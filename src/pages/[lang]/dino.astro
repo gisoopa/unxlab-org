@@ -1,4 +1,5 @@
 ---
+import DinoModel from '../../components/DinoModel.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { site, type Lang } from '../../data/site';
 import { langPaths } from '../../lib/content';
@@ -6,11 +7,11 @@ export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const ko = lang === 'ko';
 const t = (kr:string,en:string) => ko ? kr : en;
-const description = t('박상혁 교수의 DINO Engineering은 발견·혁신·연결·최적화의 네 역량으로 현장 문제를 해결하는 교육과 연구 방법입니다. 창업과 기업 AI 전환 사례로 적용법을 살펴보세요.', 'Explore how Prof. Sang Hyeok Park teaches discovery, innovation, connection and optimization through entrepreneurship and AI projects.');
+const description = t('박상혁 교수의 DINO Engineering은 발견력·혁신력·연결력·최적화력·현장력으로 현장 문제를 해결하는 교육과 연구 방법입니다. 창업과 기업 AI 전환 사례로 적용법을 살펴보세요.', 'Explore how Prof. Sang Hyeok Park teaches discovery, innovation, network, optimization and field execution through entrepreneurship and AI projects.');
 const capabilities = [
   ['D','Discovery',t('발견력','Find the problem'),t('누가 어디에서 막히는가?', 'Where do people get stuck?'),t('현장을 관찰하고 당사자에게 묻습니다. 인터뷰에서 나온 설명을 실제 업무 기록과 대조해 문제를 한 문장으로 씁니다.', 'Observe the work and talk to the people doing it. Compare their accounts with records and write a one-sentence problem statement.'),t('근거가 담긴 문제 정의서','Evidence-based problem statement')],
   ['I','Innovation',t('혁신력','Test an idea'),t('가장 작게 시험할 방법은 무엇인가?', 'What is the smallest useful test?'),t('고객이 직접 써 볼 수 있는 첫 버전을 만듭니다. 한 가지 가설을 고르고 무엇을 관찰하면 판단을 바꿀지 정합니다.', 'Build a first version customers can use. Pick one assumption and decide which observation would change your mind.'),t('시제품과 검증 기준','Prototype and test criteria')],
-  ['N','Navigation · Network',t('연결력','Connect evidence'),t('다음 사람이 판단의 근거를 찾을 수 있는가?', 'Can someone else retrace the decision?'),t('인터뷰 원문, 실험 결과, 의사결정을 서로 연결합니다. 팀원이 기록을 따라가며 판단의 이유와 다음 질문을 찾도록 합니다.', 'Link interviews, experiments and decisions so a colleague can follow the reasoning and identify the next question.'),t('출처와 결정이 연결된 지식지도','Linked sources and decision log')],
+  ['N','Network',t('연결력','Connect evidence'),t('다음 사람이 판단의 근거를 찾을 수 있는가?', 'Can someone else retrace the decision?'),t('실험 경험을 다시 쓸 수 있는 지식망으로 엮습니다. 고객과 실무자, 협력기관이 서로의 역할을 이해하고 함께 판단할 수 있도록 사람도 연결합니다.', 'Link the evidence behind decisions and bring customers, staff and partners together to interpret it.'),t('출처와 결정이 연결된 지식지도','Linked sources and decision log')],
   ['O','Optimization',t('최적화력','Make it last'),t('외부 전문가가 떠나도 작동하는가?', 'Will it work after the team leaves?'),t('반복 업무는 자동화하고 예외 상황은 누가 판단할지 정합니다. 현장 담당자가 혼자 실행하는 모습을 관찰해 절차를 다듬습니다.', 'Automate repeated tasks, assign responsibility for exceptions and observe a handover. Revise the process where users struggle.'),t('운영 절차와 인수인계 기록','Operating guide and handover notes')]
 ];
 const examples = ko ? [
@@ -22,19 +23,19 @@ const examples = ko ? [
   ['Enterprise AI','How can a team reduce repeated checks when preparing quotes?', 'Time the approval process and identify repeated price lookups.', 'Use sample data to show the source and date beside each price.', 'Link results to price list versions, approvers and revisions.', 'Route stale prices to a person. Compare processing time and errors together.'],
   ['Graduate research','How reliable is an AI summary?', 'Check a causal claim against the research design.', 'Make a table for claims, quotations, pages and conditions.', 'Link the table to the paper and ask a peer to retrace the evidence.', 'Repeat with another paper, recording missing citations and revised interpretations.']
 ];
-const diagram='/images/dino-engineering-diagram.webp';
+
 const card='/images/blog/ai-entrepreneurship/card_02.png';
 const portrait='/images/park-sang-hyeok.jpg';
 const title='DINO Engineering | '+ t('박상혁 교수의 현장 문제해결 방법론','Field problem solving with Prof. Sang Hyeok Park');
 ---
-<BaseLayout lang={lang} title={title} description={description} shareImage={{path:diagram,width:1400,height:798,type:'image/webp',alt:'DINO Engineering · Facilitation Loop'}}>
+<BaseLayout lang={lang} title={title} description={description}>
   <section class="intro">
     <div class="container duo">
       <div>
         <p class="eyebrow">UnXLab · {t('연구와 교육 방법론','Research and teaching')}</p>
         <h1>DINO <span>Engineering</span></h1>
         <h2>{t('현장의 문제를 현장의 힘으로 풀려면','How can local teams sustain change?')}</h2>
-        <p class="lede">{t('학생들이 만든 시제품을 수업이 끝난 뒤에도 가게 주인이 혼자 쓸 수 있을까요? DINO Engineering은 문제를 발견하고 해결책을 시험하며, 판단의 근거를 연결하고 현장에서 스스로 운영할 때까지 개선하는 방법입니다.', 'Can a shopkeeper still use a student prototype after the course ends? DINO Engineering brings together four capabilities to find problems, test ideas, connect evidence and support independent operation.')}</p>
+        <p class="lede">{t('학생들이 만든 시제품을 수업이 끝난 뒤에도 가게 주인이 혼자 쓸 수 있을까요? DINO 엔지니어는 발견력·혁신력·연결력·최적화력을 현장에서 하나로 묶습니다. 가게 주인이 직접 운영할 때까지 함께하는 힘이 다섯 번째 역량인 현장력입니다.', 'Can a shopkeeper still use a student prototype after the course ends? Field execution is the fifth capability. It unites discovery, innovation, network and optimization so the owner can run the solution independently.')}</p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="#practice">{t('적용 예시 살펴보기','Explore examples')} ↓</a>
           <a class="btn btn--ghost" href="#framework">{t('구조도 보기','View framework')} ↓</a>
@@ -48,7 +49,8 @@ const title='DINO Engineering | '+ t('박상혁 교수의 현장 문제해결 �
   </section>
   <section class="section container" id="framework">
     <p class="eyebrow">D · I · N · O</p>
-    <h2>{t('현장 문제를 푸는 네 가지 역량','Four capabilities for fieldwork')}</h2>
+    <h2>{t('로컬 다이노의 다섯 역량','Five capabilities of Local DINO')}</h2>
+    <DinoModel lang={lang} />
     <div class="four">
       {capabilities.map(([letter, name, label, question, body, result]) =>
         <article>
@@ -57,15 +59,15 @@ const title='DINO Engineering | '+ t('박상혁 교수의 현장 문제해결 �
           <p class="result">{t('결과물','Output')} · {result}</p>
         </article>)}
     </div>
-    <figure class="diagram">
-      <a href={diagram} target="_blank" rel="noopener"><img loading="lazy" src={diagram} width="1400" height="798" alt={t('발견·혁신·연결·최적화와 촉진 과정을 담은 DINO 구조도 원본 보기','Open the original Korean diagram of the four capabilities and facilitation loop')} /></a>
-      <figcaption><a href="https://blog.naver.com/gisoopa/224453361212">{t('박상혁, 「창업 교육의 종말? 이제는 AX 엔지니어를 기른다」','Prof. Park on training AX engineers (Korean)')} ↗</a> · 2026.10.25</figcaption>
-    </figure>
-    <p class="small muted">{t('구조도의 Navigation은 기록을 따라 판단의 근거를 찾는 과정입니다. 로컬 다이노에서 쓰는 Network는 그 기록과 사람을 잇는 관계에 초점을 둡니다. 두 표현 모두 연결력을 설명합니다.', 'The original diagram uses Navigation for tracing decisions. Local DINO uses Network for the links between people and records. Both describe the ability to connect evidence.')}</p>
+    <aside class="handover">
+      <h3>{t('현장력 · 현장에서 끝까지 푸는 힘','Field execution · Follow through to handover')}</h3>
+      <p>{t('시제품을 만든 학생이 자리를 비운 날, 가게 주인이 주문을 받고 오류도 바로잡을 수 있는지 확인합니다. 막히는 대목을 함께 고치고 운영을 넘긴 뒤, 그 결과를 다음 실험에 반영합니다.', 'Ask the shopkeeper to process an order and fix an error without the student present. Resolve any remaining friction together and use the results after handover to design the next test.')}</p>
+      <a href={'/'+lang+'/blog/#post-dino-engineering'}>{t('관련 글 · AX 엔지니어를 기르는 창업교육','Related essay on training AX engineers')} →</a>
+    </aside>
   </section>
   <section class="loop section">
     <div class="container"><p class="eyebrow">Facilitation Loop</p>
-      <h2>{t('질문에서 시작해 다시 질문으로','From one question to the next')}</h2>
+      <h2>{t('수업에서 다섯 역량을 기르는 방법','Teaching the five capabilities')}</h2>
       <ol>{(ko?['질문','실행','검증','피드백','개선']:['Question','Act','Verify','Get feedback','Improve']).map(step=><li>{step}</li>)}</ol>
       <p>{t('교수자는 “무엇을 보면 생각이 달라질까요?”라고 묻습니다. 학습자는 직접 시험하고 AI가 제시한 답을 원문과 현장 기록으로 검증합니다. 예상과 다른 결과가 나오면 질문을 고쳐 다시 시도합니다.', 'The facilitator asks, “What evidence would change your mind?” Learners test ideas, check AI output against sources and observations, then revise the question when results surprise them.')}</p>
     </div>
@@ -73,10 +75,11 @@ const title='DINO Engineering | '+ t('박상혁 교수의 현장 문제해결 �
   <section id="practice" class="section container">
     <p class="eyebrow">In practice</p>
     <h2>{t('내 문제에 적용해 보기','Apply DINO to your own work')}</h2>
-    <p>{t('수업과 워크숍에서 토론할 수 있도록 구성한 가상 예시입니다. 주제를 열어 네 가지 질문에 답해 보세요.', 'These hypothetical examples are designed for discussion. Open a topic to explore the four capabilities.')}</p>
+    <p>{t('수업과 워크숍에서 토론할 수 있도록 구성한 가상 예시입니다. 주제를 열어 다섯 역량을 어떻게 활용할지 생각해 보세요.', 'These hypothetical examples are designed for discussion. Open a topic to explore all five capabilities.')}</p>
     {examples.map(([area, question, ...steps], i) => <details open={i===0}>
       <summary><span>{area}</span>{question}</summary>
       {steps.map((step,j)=><p><strong>{capabilities[j][0]} · {capabilities[j][2]}</strong>{step}</p>)}
+      <p><strong>{t('현장력','Field execution')}</strong>{(ko ? ['학생의 도움 없이 가게 주인이 하루 주문을 마감하는지 확인하고, 개선 기록과 운영 절차를 넘깁니다.', '담당자가 다음 견적을 독립적으로 작성할 때까지 함께 확인하고, 오류가 생겼을 때의 대응 절차를 인계합니다.', '동료가 검증표만으로 원문을 다시 찾아 결론을 재현할 수 있는지 확인한 뒤 연구팀의 공동 절차로 남깁니다.'] : ['Observe an independent closing shift and hand over the operating guide.', 'Check that staff can produce the next quote unaided and hand over the error procedure.', 'Ask a colleague to reproduce the conclusion and turn the verified method into a shared research procedure.'])[i]}</p>
     </details>)}
   </section>
   <section class="section section--tinted">
@@ -88,7 +91,7 @@ const title='DINO Engineering | '+ t('박상혁 교수의 현장 문제해결 �
       <div>
         <p class="eyebrow">Local DINO</p>
         <h2>{t('각자의 강점을 빌려 쓰는 지역의 협업','Sharing strengths across a region')}</h2>
-        <p class="lede">{t('누군가는 고객의 불편을 잘 듣고, 누군가는 하루 만에 시제품을 만듭니다. 각자 잘하는 일을 맡되, 현장에서 끝까지 해결할 책임을 함께 지는 것이 로컬 다이노의 다섯 번째 힘입니다.', 'One person listens closely to customers. Another can build a prototype in a day. Local DINO adds a fifth capability to the four above — shared responsibility for carrying the work through in the field.')}</p>
+        <p class="lede">{t('누군가는 고객의 불편을 잘 듣고, 누군가는 하루 만에 시제품을 만듭니다. 로컬 다이노는 서로의 강점을 빌려 부족한 역량을 채웁니다. 마지막까지 현장을 책임질 사람도 함께 정합니다.', 'One person listens closely to customers. Another can build a prototype in a day. Local DINO adds a fifth capability to the four above — shared responsibility for carrying the work through in the field.')}</p>
         <p>{t('창업대학원에서 탐구하고 싶은 주제나 지역에서 함께 검토할 문제가 있다면, 관찰한 장면과 확인하고 싶은 질문을 알려주세요.', 'For graduate study or a research partnership, describe what you observed and the question you want to test.')}</p>
         <div class="hero__actions">
           <a class="btn btn--primary" data-admission-metric="detail" href={'/'+lang+'/academics/entrepreneurship/'}>{t('창업대학원 안내','Graduate program')} →</a>
@@ -120,8 +123,8 @@ const title='DINO Engineering | '+ t('박상혁 교수의 현장 문제해결 �
   small {color:var(--muted)}
   article strong {margin-bottom:.45rem}
   .result {margin:auto 0 0;color:var(--teal);font-size:.92rem;font-weight:600}
-  .diagram {max-width:60rem;margin:auto}
-  .diagram + p {max-width:60rem;margin:0 auto}
+  .handover {border-left:4px solid var(--teal);padding:1rem 1.4rem;background:var(--teal-weak)}
+  .handover p {margin:.65rem 0}
   .loop {background:var(--ink);color:white}
   .loop h2,.loop .eyebrow {color:#96e1cf}
   .loop p:last-child {max-width:50rem;margin:0;color:#e0e8ef}

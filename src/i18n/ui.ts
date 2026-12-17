@@ -81,7 +81,7 @@ const ui = {
       papersLabel: '대표 논문 보기',
       philosophyTitle: '일하는 방식 — DINO Engineering',
       philosophyLead:
-        '발견(Discovery) · 혁신(Innovation) · 연결(Network) · 최적화(Optimization) 네 역량으로 현장 문제를 끝까지 풉니다. 검증은 네 역량 모두에 걸리고, 최종 확인은 사람이 합니다.',
+        '발견력(Discovery), 혁신력(Innovation), 연결력(Network), 최적화력(Optimization)을 현장력으로 묶습니다. 검증력은 다섯 역량 모두에 필요한 공통 조건입니다.',
       philosophyMore: '변혁의 세 축과 일하는 원칙 보기',
       aboutTitle: '박상혁 교수',
       aboutLead:
@@ -276,7 +276,7 @@ const ui = {
       papersLabel: 'Selected papers',
       philosophyTitle: 'How we work — DINO Engineering',
       philosophyLead:
-        'Discovery, Innovation, Network and Optimization: four capabilities that carry a field problem to the end. Verification runs through all four, and the final check stays with a person.',
+        'Field execution brings Discovery, Innovation, Network and Optimization together. All five capabilities require verification.',
       philosophyMore: 'The three transformations and working principles',
       aboutTitle: 'Sang Hyeok Park',
       aboutLead:

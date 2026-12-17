@@ -1,0 +1,43 @@
+---
+import type { Lang } from '../data/site';
+interface Props { lang: Lang }
+const ko = Astro.props.lang === 'ko';
+const nodes = [
+  ['Discovery','발견력','데이터 → 근거','Data → Evidence'],
+  ['Innovation','혁신력','근거 → 제품','Evidence → Product'],
+  ['Network','연결력','경험 → 지식망','Experience → Knowledge network'],
+  ['Optimization','최적화력','지식 → 자동화','Knowledge → Automation']
+];
+---
+<figure class="model">
+  <div class="verify"><b>{ko ? '검증력' : 'Verification'}</b> · {ko ? '다섯 역량 모두에 적용하는 공통 조건' : 'A requirement across all five capabilities'}</div>
+  <ol>
+    {nodes.map(([term,label,kr,en])=><li>
+      <b>{term[0]}</b>
+      <strong>{ko ? label : term}</strong>
+      {ko && <small lang="en">{term}</small>}
+      <span>{ko ? kr : en}</span>
+    </li>)}
+  </ol>
+  <div class="field"><strong>{ko ? '현장력' : 'Field execution'} · Local DINO Engineering</strong>
+    <span>{ko ? '현장에서 네 역량을 묶어 문제 발견부터 인계까지 책임집니다.' : 'Bring all four capabilities together and take responsibility from discovery to handover.'}</span>
+  </div>
+  <p>↺ {ko ? '현장 성과를 측정하면 그 결과가 다음 발견의 데이터가 됩니다.' : 'Measured outcomes become data for the next discovery.'}</p>
+  <figcaption>{ko ? '박상혁·조재희·송인방(2026), 『로컬은 완성되지 않는다』, 소소문고, 91~93쪽, 그림 2-1의 개념을 바탕으로 재구성.' : 'Adapted from Park, Cho & Song (2026), 로컬은 완성되지 않는다, pp. 91–93, Fig. 2-1.'}</figcaption>
+</figure>
+<style>
+  .model {margin:2rem 0; text-align:center;line-height:1.55;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+  .verify,.field {padding:1rem;border-radius:var(--radius-sm)}
+  .verify {color:#075951;background:var(--teal-weak)}
+  ol {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0;gap:.85rem;margin:.85rem 0}
+  li {margin:0;padding:1.35rem .45rem;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:white;display:flex;flex-direction:column;align-items:center}
+  li b {font-size:2.1rem;color:var(--teal);line-height:1.1;margin-bottom:.45rem}
+  small,figcaption {color:var(--muted)}
+  li span {font-size:.88rem;margin-top:.65rem}
+  .field {background:var(--ink);color:white}
+  .field strong {display:block;color:#9fe9d4;font-size:1.1rem;margin-bottom:.35rem}
+  p {color:var(--teal);margin:1rem auto;font-weight:600}
+  figcaption {font-size:.84rem}
+  @media(max-width:800px){ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}}
+  @media(max-width:380px){li span,small{font-size:.76rem}}
+</style>

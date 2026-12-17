@@ -4,7 +4,7 @@
 
 ---
 
-[DINO Engineering](https://unxlab.org/ko/dino/) · [DINO in English](https://unxlab.org/en/dino/) — 발견·혁신·연결·최적화와 분야별 실습 예시.
+[DINO Engineering](https://unxlab.org/ko/dino/) · [DINO in English](https://unxlab.org/en/dino/) — 발견력(Discovery), 혁신력(Innovation), 연결력(Network), 최적화력(Optimization), 현장력. 검증력은 다섯 역량의 공통 조건.
 
 [박상혁 교수 소개](https://unxlab.org/ko/professor/) · [Professor Sang Hyeok Park](https://unxlab.org/en/professor/)
 
@@ -114,7 +114,7 @@
 
 - 슬로건: Your Next Transformation. "데이터 기술로 기업 사이에 신뢰의 징검다리를 놓는 UnXLab입니다."
 - 변혁의 세 축: 기업의 변혁(검증 가능한 기록 인프라, 3-Layer Trust Chain) · Lab의 변혁(한 사람이 AI 에이전트 팀과 함께 일하는 체계) · 사람의 변혁(현장에서 D·I·N·O를 끝까지 푸는 AX 엔지니어 양성).
-- DINO Engineering: 발견력(Discovery) — 현장 인터뷰와 공공데이터로 문제 정의 · 혁신력(Innovation) — 가치 제안과 UX, 바이브 코딩으로 MVP · 연결력(Network) — 실험 기록을 지식지도와 LLM 위키로 연결 · 최적화력(Optimization) — 도구와 AI를 API·워크플로로 묶어 현장에 인계.
+- DINO Engineering: 발견력(Discovery) — 현장 인터뷰와 공공데이터로 문제 정의 · 혁신력(Innovation) — 가치 제안과 UX, 바이브 코딩으로 MVP · 연결력(Network) — 지식망과 사람의 연결망 형성 · 최적화력(Optimization) — 지식을 활용한 자동화 · 현장력 — 네 역량을 통합하여 문제 발견부터 인계까지 책임.
 - 일하는 원칙: 지역에서 시작한다 · 기록이 다음의 지도가 된다 · 판단과 책임은 사람에게 남는다.
 - 블로그 대표 글: 「창업 교육의 종말? 이제는 AX 엔지니어를 기른다 — DINO Engineering」(2026-10-25, https://blog.naver.com/gisoopa/224453361212)
 

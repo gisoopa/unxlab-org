@@ -1,4 +1,5 @@
 ---
+import DinoModel from '../../components/DinoModel.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHead from '../../components/PageHead.astro';
 import CardDeck from '../../components/CardDeck.astro';
@@ -395,8 +396,8 @@ const dinoPost =
           },
           {
             letter: 'N',
-            title: 'Navigation (연결력 · Network)',
-            body: '실험에서 쏟아진 기록을 옵시디언과 LLM 위키로 지도로 만듭니다. 무엇을 계속하고 무엇을 버릴지 근거를 가지고 판단하려면, 항해가 기록으로 남아 있어야 합니다.',
+            title: 'Network (연결력)',
+            body: '실험 기록을 옵시디언과 LLM 위키에 연결해 지식망을 만들고, 현장의 사람과 협력기관을 연결해 경험을 공유합니다.',
           },
           {
             letter: 'O',
@@ -410,7 +411,6 @@ const dinoPost =
         quote: '엔지니어와 교수자가 떠나도 루프가 돌아야 한다.',
         closing:
           '가장 무겁게 보는 단어는 ‘자립’입니다. 외부 전문가가 시스템을 깔고 떠나는 방식은 지역에 의존만 남깁니다. 지역의 실무자가 스스로 질문하고 검증하는 힘을 가질 때, 그 지역의 AX는 비로소 오래 갑니다.',
-        figureCaption: 'DINO Engineering 프레임워크 구조도 — D·I·N·O 네 역량과 Facilitation Loop (언엑스랩, 2026)',
       }
     : {
         title: 'The end of startup education? Now we train AX engineers — DINO Engineering',
@@ -434,8 +434,8 @@ const dinoPost =
           },
           {
             letter: 'N',
-            title: 'Navigation (Network)',
-            body: 'Turn the flood of records from the experiment into a map — Obsidian notes plus an LLM wiki. Deciding what to keep and what to drop needs a voyage that was written down.',
+            title: 'Network',
+            body: 'Use Obsidian and an LLM wiki to link evidence from experiments. Connect local partners and practitioners so they can share the experience behind those records.',
           },
           {
             letter: 'O',
@@ -449,7 +449,6 @@ const dinoPost =
         quote: 'The loop must keep turning after the engineer and the teacher leave.',
         closing:
           'The heaviest word in this framework is self-reliance. An outside expert who installs a system and leaves leaves only dependence behind. A region’s AX lasts only when its own practitioners can ask and verify for themselves.',
-        figureCaption: 'The DINO Engineering framework — four capabilities and the Facilitation Loop (UnXLab, 2026)',
       };
 
 const archiveEntries = [...posts.map((p) => ({ id: p.id, label: p.navLabel, date: p.date })), { id: 'post-dino-engineering', label: lang === 'ko' ? 'DINO Engineering' : 'DINO Engineering', date: dinoPost.date }];
@@ -541,16 +540,7 @@ const archiveEntries = [...posts.map((p) => ({ id: p.id, label: p.navLabel, date
         <h2 class="blog-post__title">{dinoPost.title}</h2>
         <p class="lede blog-post__lead">{dinoPost.lead}</p>
 
-        <figure class="post-figure">
-          <img
-            src="/images/dino-engineering-diagram.webp"
-            alt={lang === 'ko' ? 'DINO Engineering 프레임워크 구조도' : 'DINO Engineering framework diagram'}
-            width="1400"
-            height="798"
-            loading="lazy"
-          />
-          <figcaption>{dinoPost.figureCaption}</figcaption>
-        </figure>
+        <DinoModel lang={lang} />
 
         <div class="prose">
           {dinoPost.summary.map((paragraph) => <p>{paragraph}</p>)}
