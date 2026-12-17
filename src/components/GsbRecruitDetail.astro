@@ -34,7 +34,9 @@ const programLinks = [
       <span class="tag tag--amber" data-intake-status aria-live="polite">{gsb2027.tag[lang]}</span>
     </p>
     <h2 id="gsb-2027-detail-title">{gsb2027.title[lang]}</h2>
-    <p class="lede">{gsb2027.lead[lang]}</p>
+    <p class="lede">{ko?'창업학과 석사 20명 · 2년 과정 · 서류심사(면접 생략)':'20 places · Two-year master’s in Entrepreneurship · Document review without interview'}</p>
+    <p>{ko?'야간 수업이 원칙이며 일부 수업은 주간에 열릴 수 있습니다.':'Classes normally run in the evening. Some may meet during the day.'}</p>
+    <a href="#documents">{ko?'전형료·서류 제출처·합격 발표 확인':'Fees, document delivery and results'} ↓</a>
     <p><strong>{gsb2027.schedule[0].label[lang]}:</strong> {gsb2027.schedule[0].period[lang]} (KST)</p>
     <div class="recruit-detail__actions">
       <a hidden data-apply-link class="btn btn--primary" data-admission-metric="apply" href={gsb2027.applyUrl} rel="noopener" target="_blank">{gsb2027.actions.apply[lang]} ↗</a>
@@ -130,7 +132,7 @@ const programLinks = [
   </section>
 
   <div>
-    <div class="recruit-detail__body">
+    <div class="recruit-detail__body" id="documents" style="scroll-margin-top:6rem">
       <h3>{gsb2027.scheduleTitle[lang]}</h3>
       <dl class="schedule">
         {
@@ -144,6 +146,11 @@ const programLinks = [
         }
       </dl>
 
+      <p><strong>{ko?'제출처':'Submit to'}</strong> · {ko?'(52725) 경남 진주시 동진로 33 경상국립대학교 칠암캠퍼스 23동 301호 제10행정실':'Administrative Office 10, Room 301, Building 23, GNU Chilam Campus, 33 Dongjin-ro, Jinju, Gyeongnam 52725, Korea'}</p>
+      <p>{ko?'방문은 평일 09~18시(12~13시 제외)입니다. 우편은 모집요강에 따라 1월 8일 18시 도착 기준으로 준비하고 발송 전 행정실에 확인하세요.':'Visit weekdays 09:00–18:00 except 12:00–13:00. Allow for postal delivery by 18:00 KST on 8 January as specified in the guide. Confirm with the office before mailing.'}</p>
+      <p>{ko?'증명서는 최근 3개월 이내 발급분을 준비하세요.':'Use certificates issued within the last three months.'}</p>
+      <p><strong>{ko?'합격 발표':'Results'}</strong> · {ko?'2027년 1월 21일 14시 온라인 조회(개별 통지 없음). 등록금 납부는 2월 3일 09시부터 4일 16시까지입니다.':'21 January 2027 at 14:00 KST online, without individual notification. Pay tuition from 3 February at 09:00 to 4 February at 16:00 KST.'}</p>
+      <a href="https://www.gnu.ac.kr/common/nttFileDownload.do?fileKey=96159faff1bce6df2967c9675deada2e">{ko?'학교 모집요강 내려받기':'Download the official Korean guide'} (PDF) ↓</a>
       <div class="recruit-detail__cols">
         <div>
           <h3>{gsb2027.documentsTitle[lang]}</h3>

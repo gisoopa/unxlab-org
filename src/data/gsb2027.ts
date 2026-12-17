@@ -71,7 +71,7 @@ export const gsb2027 = {
         ko: '2027. 1. 4.(월) 09:00 ~ 2027. 1. 8.(금) 16:00',
         en: '4 Jan (Mon) 09:00 – 8 Jan (Fri) 16:00, 2027',
       },
-      note: { ko: '인터넷 접수', en: 'Online only' },
+      note: { ko: '인터넷 접수 후 기간 내 본인 명의로 전형료 5만 원을 입금해야 접수가 완료됩니다.', en: 'Apply online and pay KRW 50,000 in your own name during the application period to complete the application.' },
     },
     {
       label: { ko: '서류제출', en: 'Documents' },
@@ -79,17 +79,17 @@ export const gsb2027 = {
         ko: '2027. 1. 4.(월) 09:00 ~ 2027. 1. 8.(금) 18:00',
         en: '4 Jan (Mon) 09:00 – 8 Jan (Fri) 18:00, 2027',
       },
-      note: { ko: '제출 방법은 공식 공지 확인', en: 'See the official notice for submission instructions' },
+      note: { ko: '방문 또는 우편 제출 · 마감 시각까지 도착 기준', en: 'Deliver in person or by post. Documents must arrive by the deadline.' },
     },
   ],
 
   documentsTitle: { ko: '제출 서류', en: 'Documents to submit' },
   documents: [
-    { ko: '입학원서', en: 'Application form' },
-    { ko: '개인정보동의서', en: 'Consent to use personal information' },
-    { ko: '수험표', en: 'Examination slip' },
-    { ko: '졸업증명서 1부', en: 'Certificate of graduation (1 copy)' },
-    { ko: '성적증명서 1부', en: 'Academic transcript (1 copy)' },
+    { ko: '입학원서와 개인정보동의서 각 1부 · 출력 후 서명 또는 날인', en: 'Print and sign or seal the application and consent forms, one copy each' },
+
+    { ko: '수험표 출력 · 제출 여부는 학과 공지 확인', en: 'Print the examination slip and check the departmental notice for submission instructions' },
+    { ko: '학위등록번호가 있는 학사학위증명서 또는 졸업예정증명서 1부', en: 'Bachelor’s degree certificate with registration number or proof of expected graduation (1 copy)' },
+    { ko: '백분율 총점이 기재된 성적증명서 1부 · 편입생은 편입 이후 성적', en: 'Transcript with overall percentage (1 copy). Transfer students submit grades after transfer.' },
   ],
 
   contactsTitle: { ko: '문의', en: 'Enquiries' },

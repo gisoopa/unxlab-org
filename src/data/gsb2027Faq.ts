@@ -3,7 +3,7 @@
  *
  * 답은 gsb2027.ts · site.ts · 공개 학과 소개에 있는 사실만으로 만듭니다.
  * 일정·연락처는 gsb2027을 그대로 인용하므로, 값이 바뀌면 FAQ도 함께 바뀝니다.
- * 등록금 액수·장학금·지원 자격 세부 기준처럼 사이트에 없는 값은 넣지 않습니다.
+ * 지원 자격과 장학 안내는 2027학년도 추가모집 요강 기준입니다.
  */
 import { gsb2027 } from './gsb2027';
 import type { Lang } from './site';
@@ -21,6 +21,16 @@ const deptPhone = gsb2027.contacts[0];
 const officePhone = gsb2027.contacts[1];
 
 export const gsb2027Faq: FaqItem[] = [
+  {
+    q: {ko:'창업학과 석사과정 지원 자격은 무엇인가요?',en:'Who is eligible for the Entrepreneurship master’s program?'},
+    a: {ko:'국내외 4년제 정규대학 학사학위 취득자와 취득예정자, 법령상 동등 이상 학력 인정자가 지원할 수 있습니다. 국외대학 출신자와 외국인은 지원 전공 주임 추천서가 필요합니다. 외국인은 TOPIK 3급 이상 증빙도 제출합니다.',en:'Applicants must hold or expect a bachelor’s degree from a four-year university or have a legally recognized equivalent. Graduates of overseas universities and foreign nationals need a recommendation from the program head. Foreign nationals must also document TOPIK level 3 or higher.'},
+    links:true,
+  },
+  {
+    q:{ko:'신입생 장학 제도가 있나요?',en:'Are scholarships available?'},
+    a:{ko:'창업학과 신입생 우수 특전 장학금은 자격 요건에 따라 입학 후 지급됩니다. 자퇴 시 반환해야 합니다. 지원 전 모집요강에서 해당 조건과 증빙서류를 확인하세요.',en:'Eligible Entrepreneurship entrants may receive a scholarship after enrollment. Withdrawal requires repayment. Check the guide for conditions and supporting documents.'},
+    links:true,
+  },
   {
     q: { ko: '직장과 병행하려면 무엇을 확인해야 하나요?', en: 'Can I study while working?' },
     a: { ko: `학과 사무실(${deptPhone.value})에 이번 학기 수업 요일과 시작 시간, 출석 기준, 현장실습 일정을 문의하세요. 특히 내동캠퍼스까지의 퇴근 후 이동 시간을 고려하세요.`, en: `Ask the department (${deptPhone.value}) about class times, attendance and fieldwork. Allow for the commute to Naedong Campus.` },
@@ -40,7 +50,7 @@ export const gsb2027Faq: FaqItem[] = [
     },
     a: {
       ko: `원서접수는 ${apply.period.ko}까지이며 인터넷 접수만 합니다. 구비서류는 ${docs.period.ko}까지 제출합니다. 접수는 경상국립대학교 입학 시스템(ais.gnu.ac.kr)에서 처리하며, 접수 이후 전형 일정은 창업대학원 공식 공지에서 확인하시면 됩니다.`,
-      en: `Applications run ${apply.period.en}, online only. Documents are due ${docs.period.en}. Every step is handled on the university's admissions system (ais.gnu.ac.kr), and the official graduate school notice carries the schedule after applications close.`,
+      en: `Applications run ${apply.period.en}, online only. Documents are due ${docs.period.en}. Apply online via the university's admissions system (ais.gnu.ac.kr), and the official graduate school notice carries the schedule after applications close.`,
     },
     links: true,
   },

@@ -1,5 +1,6 @@
 ---
 import BookShelf from '../../components/BookShelf.astro';
+import Press from '../../components/Press.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHead from '../../components/PageHead.astro';
 import { site, type Lang } from '../../data/site';
@@ -194,6 +195,10 @@ const metricLine = scholar.metrics
             ? '창업과 정보기술, 지역 창업 생태계를 20여 년간 연구해 왔고, 최근에는 생성형 AI가 지역 기업·공공기관의 일을 바꾸는 과정(AX)을 현장 기록과 함께 다룹니다. 연구의 재료는 늘 지역의 실제 문제입니다.'
             : 'For two decades his research has followed entrepreneurship, information technology and regional startup ecosystems; more recently it examines how generative AI changes the actual work of regional firms and public institutions (AX). The material is always a real problem in the region.'}
         </p>
+        <p class="pi__links">
+          <a href="#village">{site.network.beautifulVillage.short[lang]} ↓</a>
+          <a href="#press">{ko?'경상국립대 보도자료':'GNU press releases'} ↓</a>
+        </p>
         <p class="small pi__links">
           <a href={site.profiles.scholar.url[lang]} rel="noopener" target="_blank">Google Scholar ↗</a>
           <span aria-hidden="true">·</span>
@@ -252,6 +257,30 @@ const metricLine = scholar.metrics
     </div>
   </section>
 
+  <section id="village" class="section" style="scroll-margin-top:5rem">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Network</p>
+        <h2>{R.networkTitle}</h2>
+      </div>
+      <div class="note-box note-box--teal">
+        <p><strong>{site.network.beautifulVillage.name[lang]}</strong></p>
+        <p>{R.networkBody}</p>
+        <p class="small muted">
+          {ko
+            ? '위치: 내동캠퍼스(진주시 내동면) · 박상혁 교수 연구실(가좌캠퍼스)과 별도 운영'
+            : 'Location: Naedong Campus (Naedong-myeon, Jinju) — run separately from Prof. Park’s lab on Gajwa Campus.'}
+        </p>
+        <p>
+          <a href={site.network.beautifulVillage.url} rel="noopener" target="_blank">
+            {R.openNetwork} ↗
+          </a>
+          · <a href="https://www.gnu.ac.kr/local/cm/cntnts/cntntsView.do?cntntsId=8098&mi=17704" rel="noopener" target="_blank">{ko?'연구소 구성원 · 박상혁 책임연구원':'Institute members · Prof. Park, lead researcher'} ↗</a>
+        </p>
+      </div>
+      <Press lang={lang}/>
+    </div>
+  </section>
   <section class="section">
     <div class="container">
       <div class="section-head">
@@ -347,28 +376,7 @@ const metricLine = scholar.metrics
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Network</p>
-        <h2>{R.networkTitle}</h2>
-      </div>
-      <div class="note-box note-box--teal">
-        <p><strong>{site.network.beautifulVillage.name[lang]}</strong></p>
-        <p>{R.networkBody}</p>
-        <p class="small muted">
-          {ko
-            ? '위치: 내동캠퍼스(진주시 내동면) · 박상혁 교수 연구실(가좌캠퍼스)과 별도 운영'
-            : 'Location: Naedong Campus (Naedong-myeon, Jinju) — run separately from Prof. Park’s lab on Gajwa Campus.'}
-        </p>
-        <p>
-          <a href={site.network.beautifulVillage.url} rel="noopener" target="_blank">
-            {R.openNetwork} ↗
-          </a>
-        </p>
-      </div>
-    </div>
-  </section>
+
 
   <section class="section section--tinted">
     <div class="container">

@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ComingSoonLabel from '../../components/ComingSoonLabel.astro';
-import GsbRecruitBanner from '../../components/GsbRecruitBanner.astro';
+import Field from '../../components/Field.astro';
+import Press from '../../components/Press.astro';
+import { books } from '../../data/scholar';
 import { site, type Lang } from '../../data/site';
 import { scholar, featuredPublications } from '../../data/scholar';
 import { gsb2027 } from '../../data/gsb2027';
@@ -174,11 +176,12 @@ const contactRoutes = ko
           )}
           <a class="btn btn--ghost" href={localePath(lang, 'teaching')}>{home.ctaTeaching}</a>
         </div>
-        <p data-intake-summary class="hero__note small muted">
+        <p data-intake-status data-intake-summary class="hero__note small muted">
           {ko
             ? `원서접수 ${gsb2027.schedule[0].period.ko} · 공식 모집요강 확인`
             : `Applications ${gsb2027.schedule[0].period.en} · see the official notice`}
         </p>
+        <a class="small" href={admissionsHref}>{ko?'창업학과 석사 20명 · 제출 서류와 모집요강':'20 places · Documents and admissions guide'} →</a>
       </div>
 
       <aside class="id-card" aria-label={ko ? '교수 정보' : 'Professor'}>
@@ -204,6 +207,7 @@ const contactRoutes = ko
           {site.professor.profileLines[lang].map((line) => <li>{line}</li>)}
         </ul>
         <p class="id-card__stats">
+          <strong>{ko?'연구 20년 이상':'20+ years of research'}</strong> · <a href="#books">{ko?'저서 '+books.length+'권':books.length+' books'}</a><br/>
           <a href={site.profiles.scholar.url[lang]} rel="noopener" target="_blank">Google Scholar</a>
           {' · '}
           {ko ? '인용' : 'citations'} {scholar.metrics[0].all}
@@ -219,7 +223,22 @@ const contactRoutes = ko
     </div>
   </section>
 
-  <GsbRecruitBanner lang={lang} />
+  <section class="section section--tight section--tinted">
+    <div class="container">
+      <Field lang={lang}/>
+      <Press lang={lang} compact/>
+    </div>
+  </section>
+  <section class="section section--tight" id="books">
+    <div class="container">
+      <h2>{ko?'박상혁 교수의 저서':'Books by Prof. Park'}</h2>
+      <p class="small muted">{ko?'표지를 누르면 YES24에서 책 정보를 확인할 수 있습니다.':'Select a cover to visit YES24.'}</p>
+      <div class="covers">
+        {books.map(book=><a href={'https://www.yes24.com/product/goods/'+book.yes24} target="_blank" rel="noopener noreferrer"><img src={'/images/books/'+book.yes24+'.jpg'} width={book.width} height="1200" loading="lazy" alt={ko?book.title:book.titleEn||book.title}/></a>)}
+      </div>
+      <a href={'/'+lang+'/research/#books'}>{ko?'책별 소개 보기':'Explore the books'} →</a>
+    </div>
+  </section>
 
   {
     weekly && weeklyEdition && (
@@ -315,11 +334,7 @@ const contactRoutes = ko
 
       <p class="research-links">
         <a class="btn btn--primary" href={localePath(lang, 'research')}>{home.researchLink} →</a>
-        <span class="small muted">
-          {ko
-            ? `지역 연구는 ${site.network.beautifulVillage.short.ko}와 함께 합니다.`
-            : `Regional research is done with the ${site.network.beautifulVillage.short.en}.`}
-        </span>
+        <a href={site.network.beautifulVillage.url} target="_blank" rel="noopener">{site.network.beautifulVillage.short[lang]} ↗</a>
       </p>
     </div>
   </section>
@@ -477,6 +492,7 @@ const contactRoutes = ko
         <p class="lede">{home.ecosystemLead}</p>
       </div>
 
+      <details><summary>{ko?'연구실과 기업의 역할 보기':'Lab and company roles'}</summary>
       <div class="ecosystem-strip">
         <div>
           <p class="ecosystem-strip__title">UnXLab.org</p>
@@ -498,7 +514,13 @@ const contactRoutes = ko
         </div>
       </div>
 
-      <p class="small muted" style="margin-top:0.9rem">{home.ecosystemNote}</p>
+      <p class="small muted" style="margin-top:0.9rem">{home.ecosystemNote}</p></details>
     </div>
   </section>
 </BaseLayout>
+<style>
+ .covers{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(.45rem,2vw,1.8rem);align-items:end;max-width:900px;margin:1rem 0}
+ .covers img{display:block;width:100%;height:auto;box-shadow:0 4px 12px #11263322}
+ summary{cursor:pointer;color:var(--teal)}
+ @media(max-width:680px){.section{padding-block:1.8rem}.id-card__lines,.metric-line,.news-card .card__text{display:none}.covers{grid-template-columns:repeat(3,1fr);gap:1rem}}
+</style>

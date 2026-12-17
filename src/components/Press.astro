@@ -1,0 +1,32 @@
+---
+import type { Lang } from '../data/site';
+interface Props {lang: Lang; compact?: boolean}
+const {lang,compact=false}=Astro.props;
+const ko=lang==='ko';
+const items=[
+ ['7912241','2026.07.30','하나소셜벤처유니버시티 창업교육','참여 학생들의 아이디어 실행 가능성과 지속 가능성을 평가했습니다.','Hana Social Venture University','Commented on the feasibility and sustainability of student ventures.'],
+ ['5440301','2026.01.30','아름다운마을연구소의 네팔 기업가정신 교육','네팔 현지에 맞춰 DINO 스타트업 프로세스를 적용했습니다.','Entrepreneurship education in Nepal','Adapted the DINO startup process for participants in Nepal with the Beautiful Village Institute.'],
+ ['5305788','2026.01.21','네팔 트리부반대학교와 창업대학원 설립 의향서 체결','사업책임자로서 경상국립대 창업대학원 운영 경험과 협력 방안을 발표했습니다.','Letter of intent with Tribhuvan University','As project lead, presented GNU’s experience running a graduate school of entrepreneurship and plans for collaboration.'],
+ ['2267688','2025.02.14','네팔 랄릿푸르시와 스타트업 허브 조성 협약','아름다운마을연구소 이명관 선임연구원과 한국의 혁신과 창업 문화를 강연했습니다.','Startup hub agreement with Lalitpur, Nepal','Co-presented a session on innovation and startup culture in Korea.'],
+ ['2260112','2024.11.26','한국창업학회 추계학술대회 우수논문상','송인방 교수가 수상한 논문에 공동저자로 참여했습니다.','Best paper at the Korean Entrepreneurship Society conference','Co-authored the paper for which Prof. Song received the award.'],
+ ['2013459','2021.11.04','기업가정신 및 창업 경진대회 대상·우수상','수상한 창업대학원 그린메이트와 스타아트업 두 팀을 지도했습니다.','Entrepreneurship competition awards','Advised both award-winning graduate teams.']
+];
+---
+<section id="press" aria-labelledby="press-heading">
+ <h2 id="press-heading">{ko?'경상국립대 보도자료':'GNU press releases'}</h2>
+ <p class="small muted">{ko?'박상혁 교수의 활동을 소개한 대학 공식 자료입니다. 제목을 누르면 원문이 열립니다.':'Official university coverage of Prof. Park’s work. Links open the original Korean releases.'}</p>
+ {items.slice(0,compact?2:items.length).map(([id,date,title,role,en,detail])=>
+   <a class="release" href={'https://www.gnu.ac.kr/main/na/ntt/selectNttInfo.do?mi=1070&nttSn='+id} target="_blank" rel="noopener">
+    <time class="small muted" datetime={date.replaceAll('.','-')}>{date}</time>
+    <span><strong>{ko?title:en}&nbsp;↗</strong>{!compact&&<span class="detail small">{ko?role:detail}</span>}</span>
+   </a>)}
+ {compact?<p><a href={'/'+lang+'/research/#press'}>{ko?'보도자료 전체와 교수 활동 보기':'See all releases and Prof. Park’s role'} →</a></p>:
+ <p class="small">{ko?'관련 언론 보도 · 대한경제':'Media coverage · DNEWS'}　<a href="https://m.cnews.co.kr/m_home/view.jsp?idxno=202612161632436050657" target="_blank" rel="noopener">{ko?'진주 K-기업가정신 토크콘서트 패널 참여':'Jinju K-Entrepreneurship panel discussion'} ↗</a></p>}
+</section>
+<style>
+ #press{scroll-margin-top:6rem;margin-top:2rem}
+ .release{display:grid;grid-template-columns:7rem 1fr;gap:.25rem;border-top:1px solid var(--line);padding:.85rem 0;text-decoration:none}
+ .release:hover strong{text-decoration:underline}
+ .detail{display:block;color:var(--ink);margin-top:.25rem}
+ @media(max-width:580px){.release{grid-template-columns:1fr}}
+</style>

@@ -1,0 +1,23 @@
+---
+import type {Lang} from '../data/site';
+interface Props {lang:Lang}
+const ko=Astro.props.lang==='ko';
+const scenes=[
+ ['224519447356-2','진주 K-기업가정신 토크콘서트','Jinju K-Entrepreneurship panel','토크콘서트 무대에 앉은 박상혁 교수와 패널들','Prof. Park and fellow panelists on stage'],
+ ['224342988713-5','변방의 북새통 · 진주','Local founders in Jinju','변방의 북새통 현수막을 든 진주 모임 참가자들','Participants holding the reading group banner in Jinju'],
+ ['224122417333-0','창업대학원 개원 21주년 특강','Graduate school anniversary lecture','창업대학원 강의실에서 송인방 교수의 특강을 듣는 참석자들','Participants listening to the 21st anniversary lecture']
+];
+---
+<section id="field" aria-labelledby="field-title">
+ <h2 id="field-title">{ko?'현장 활동':'In the field'}</h2>
+ <p class="small muted">{ko?'사진을 누르면 박상혁 교수의 네이버 블로그에서 현장 기록을 읽을 수 있습니다.':'Read the original Korean field notes on Prof. Park’s Naver blog.'}</p>
+ <div>{scenes.map(([file,title,en,alt,altEn])=><a href={'https://blog.naver.com/gisoopa/'+file.split('-')[0]} target="_blank" rel="noopener">
+  <img loading="lazy" width={file.endsWith('-5')?400:800} height={file.endsWith('-5')?300:600} src={'/images/field/'+file+'.jpg'} alt={ko?alt:altEn}/>
+  <strong>{ko?title:en}&nbsp;↗</strong></a>)}</div>
+</section>
+<style>
+ #field{scroll-margin-top:6rem}
+ div{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+ img{width:100%;height:auto;border-radius:var(--radius-sm);margin-bottom:.6rem}
+ @media(max-width:680px){div{grid-template-columns:1fr;gap:.7rem}a{display:flex;gap:.75rem;align-items:center;font-size:.94rem}img{width:36%;margin:0}}
+</style>
