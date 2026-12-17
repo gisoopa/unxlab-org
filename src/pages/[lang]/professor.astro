@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site, type Lang } from '../../data/site';
+import { books, scholar } from '../../data/scholar';
+import { langPaths } from '../../lib/content';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const ko = lang === 'ko';
+const name = ko ? '박상혁 교수' : 'Professor Sang Hyeok Park';
+const intro = ko
+  ? '경상국립대학교 산업경영학과에서 창업과 정보기술을 연구하며 창업대학원과 기술경영학과에서 학생들을 가르칩니다.'
+  : 'I study entrepreneurship and information technology at Gyeongsang National University, teaching in Industrial Management, Entrepreneurship and Management of Technology.';
+const themes = ko ? [
+  ['지역에서 창업 기회는 어떻게 생기는가?', '20여 년간 창업과 정보기술을 연구했습니다. 진주·경남의 창업가와 대학, 금융기관이 어떻게 협력하는지 현장 인터뷰와 네트워크 분석으로 살펴봅니다.', '연구·프로젝트', 'research/'],
+  ['아이디어를 어떻게 검증할까?', '디자인씽킹과 액션러닝을 활용합니다. 학생들은 현장의 문제를 정의하고 팀원들과 질문을 주고받으며 고객과 수익 구조에 관한 가설을 검토합니다.', '창업대학원 알아보기', 'academics/entrepreneurship/'],
+  ['AI와 함께 연구할 때 무엇을 확인할까?', '생성형 AI가 만든 요약을 원문과 대조하고, 근거를 다시 찾을 수 있도록 정리합니다. 대학원 공개 강의에서 이 과정을 직접 따라 해 볼 수 있습니다.', '공개 강의 보기', 'teaching/2026-fall-consulting-research/week-03/']
+] : [
+  ['How do local opportunities emerge?', 'For over two decades I have studied entrepreneurship and information technology. I use interviews and network analysis to study how founders, universities and financial institutions work together in Jinju and Gyeongnam.', 'Research and projects', 'research/'],
+  ['How do we test a business idea?', 'Through design thinking and action learning, students define a problem in the field and question each other’s assumptions about customers and revenue.', 'Explore the graduate program', 'academics/entrepreneurship/'],
+  ['How can researchers check AI output?', 'In a public graduate lesson, we compare AI summaries with original sources and organize the evidence for future use.', 'View the lesson', 'teaching/2026-fall-consulting-research/week-03/']
+];
+---
+<BaseLayout lang={lang} title={name + ' | UnXLab · ' + site.university[lang]} description={intro}>
+  <section class="section section--tinted">
+    <div class="container profile">
+      <img src="/images/park-sang-hyeok.jpg" width="450" height="560" alt={name} />
+      <div>
+        <p class="eyebrow">UnXLab · {ko ? '연구책임자' : 'Principal Investigator'}</p>
+        <h1>{name}</h1>
+        <p class="muted">{ko ? 'Sang Hyeok Park, Ph.D. · 액션러닝 코치' : '박상혁 · Ph.D. in Business Administration · Action Learning Coach'}</p>
+        <p class="lede">{intro}</p>
+        <p>{ko ? '한국외국어대학교 경영학 학사·석사 · 한양대학교 경영학 박사' : 'BA and MA, Hankuk University of Foreign Studies · PhD, Hanyang University'}</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#contact">{ko ? '연구·진학 문의' : 'Contact'}</a>
+          <a class="btn btn--ghost" href={site.profiles.scholar.url[lang]}>Google Scholar ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <h2>{ko ? '연구와 수업을 잇는 세 가지 질문' : 'Three questions behind my work'}</h2>
+      <div class="grid grid--3">
+        {themes.map(([title, body, label, path], i) => <article class="panel">
+          <p class="eyebrow">0{i+1}</p><h3>{title}</h3><p>{body}</p>
+          <a href={'/' + lang + '/' + path}>{label} →</a>
+        </article>)}
+      </div>
+      <p class="small muted">Google Scholar · {ko ? '인용' : 'Citations'} {scholar.metrics[0].all} · h-index {scholar.metrics[1].all} · {scholar.checked[lang]}</p>
+    </div>
+  </section>
+  <section class="section section--tinted">
+    <div class="container grid grid--2">
+      <div>
+        <h2>{ko ? '주요 저서' : 'Selected books'}</h2>
+        {books.map(book => <p>{book.year} · <strong>{ko ? book.title : book.titleEn}</strong><br/><span class="small muted">{ko ? book.authors : book.authorsEn} · {book.publisher[lang]}</span></p>)}
+        <a href={'/' + lang + '/research/#books'}>{ko ? '저서 소개' : 'About the books'} →</a>
+      </div>
+      <div id="contact">
+        <h2>{ko ? '연구·진학 문의' : 'Get in touch'}</h2>
+        <p>{ko ? '관심 주제와 함께 연구하거나 배우고 싶은 내용을 간단히 적어 보내주세요.' : 'Please describe your interests and what you would like to study or explore together.'}</p>
+        <p><a href={'mailto:' + site.email}>{site.email}</a> · <a href="tel:+82557723664">{site.phone}</a></p>
+        <p>{site.office[lang]}</p>
+        <a href={site.profiles.youtube.url[lang]}>YouTube ↗</a> · <a href={site.profiles.naverBlog.url[lang]}>Naver Blog ↗</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .profile { display:grid; gap:clamp(1.4rem,5vw,4rem); align-items:center }
+  .profile img { width:9rem; height:auto; border-radius:var(--radius-sm); }
+  @media(min-width:720px){.profile{grid-template-columns: minmax(12rem,26%) 1fr}.profile img{width:100%}}
+  .panel {display:flex; flex-direction:column}
+  .panel a {margin-top:auto}
+  h3 {line-height:1.45; text-wrap:balance}
+</style>

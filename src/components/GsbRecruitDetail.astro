@@ -31,18 +31,14 @@ const programLinks = [
 <article class="recruit-detail" id={gsb2027.anchor} aria-labelledby="gsb-2027-detail-title">
   <header class="recruit-detail__head">
     <p class="card__kicker">
-      <span>{ko ? '2027학년도 신입생 추가모집' : '2027 additional admission'}</span>
+      <span class="tag tag--amber" data-intake-status aria-live="polite">{gsb2027.tag[lang]}</span>
     </p>
     <h2 id="gsb-2027-detail-title">{gsb2027.title[lang]}</h2>
     <p class="lede">{gsb2027.lead[lang]}</p>
     <p><strong>{gsb2027.schedule[0].label[lang]}:</strong> {gsb2027.schedule[0].period[lang]} (KST)</p>
-    <div class="recruit-detail__actions" data-recruit-actions data-opens-at={gsb2027.opensAt} data-closes-at={gsb2027.closesAt}>
-      <a class="btn btn--primary" data-recruit-notice data-admission-metric="notice" href={gsb2027.officialNoticeUrl} rel="noopener" target="_blank">
-        {gsb2027.actions.notice[lang]} ↗
-      </a>
-      <a class="btn btn--ghost" data-recruit-apply data-admission-metric="apply" href={gsb2027.applyUrl} rel="noopener" target="_blank">
-        {gsb2027.actions.apply[lang]} ↗
-      </a>
+    <div class="recruit-detail__actions">
+      <a hidden data-apply-link class="btn btn--primary" data-admission-metric="apply" href={gsb2027.applyUrl} rel="noopener" target="_blank">{gsb2027.actions.apply[lang]} ↗</a>
+      <a class="btn btn--primary" data-recruit-notice data-admission-metric="notice" href={gsb2027.officialNoticeUrl} rel="noopener" target="_blank">{gsb2027.actions.notice[lang]} ↗</a>
     </div>
     <p class="small">
       <a href={gsb2027.contacts[0].href}>
@@ -73,9 +69,12 @@ const programLinks = [
 
     <section class="recruit-overview__guide" aria-labelledby="gsb-2027-program-title">
       <h3 id="gsb-2027-program-title">{ko ? '창업학과에서 무엇을 배우나요?' : 'What will I study?'}</h3>
-      <p>{ko
-        ? '창업을 준비하거나 초기 사업을 운영하면서 아이디어를 구체화하고 싶은 분이 살펴볼 만한 석사과정입니다. 다른 기업의 창업사례를 분석하고, 팀 프로젝트에서 내 아이디어의 고객과 수익구조를 검토해 사업모델로 발전시킵니다.'
-        : 'This master’s program is worth exploring if you are preparing to start a venture or developing an early-stage business. Study how other ventures began, then use a team project to refine your target customer and revenue model.'}</p>
+      <p>{ko ? '창업사례를 분석하고 팀 프로젝트에서 자신의 아이디어를 검토합니다. 지금 고민하는 문제를 수업의 질문으로 바꿔 보세요.' : 'Study startup cases and test an idea with a team. Bring a question from your own work.'}</p>
+      <ul class="questions">
+        <li><strong>{ko ? '예비창업자' : 'Aspiring founders'}</strong> · {ko ? '첫 고객은 누구이며 무엇을 물어봐야 할까?' : 'Who is my first customer and what should I ask?'}</li>
+        <li><strong>{ko ? '사업자' : 'Business owners'}</strong> · {ko ? '고객이 다시 구매하려면 수익모델을 어떻게 바꿔야 할까?' : 'How could a different revenue model encourage repeat purchases?'}</li>
+        <li><strong>{ko ? '직장인' : 'Working professionals'}</strong> · {ko ? '우리 회사의 업무 문제를 신사업 기회로 바꿀 수 있을까?' : 'Could a problem at work become a business opportunity?'}</li>
+      </ul>
       <p class="small muted">{ko ? '지원 자격과 제출 방법은 공식 모집요강에서, 교과목과 이수 기준은 아래 학교 자료에서 확인할 수 있습니다.' : 'Check the official notice for eligibility and how to submit documents. The university pages below cover courses and degree requirements.'}</p>
       <ul class="recruit-guide__links">
         {programLinks.map((link) => (
@@ -89,6 +88,17 @@ const programLinks = [
     </section>
   </div>
 
+  <div class="tools">
+    <a href="/images/gsb-2027-recruit.png" download>{ko ? '모집 포스터 다운로드' : 'Download poster (Korean)'} ↓</a>
+    <a href="#gsb-2027-faq">{ko ? '지원 전 질문 보기' : 'Applicant FAQ'} ↓</a>
+    <button type="button" data-share hidden>{ko ? '모집 안내 공유' : 'Share this page'}</button>
+    <span role="status" data-result></span>
+  </div>
+  <nav class="quick" aria-label={ko ? '입학 바로가기' : 'Admissions shortcuts'}>
+    <a href={gsb2027.contacts[0].href}>{ko ? '학과 전화 문의' : 'Call department'}</a>
+    <a data-notice-only href={gsb2027.officialNoticeUrl} data-admission-metric="notice">{ko ? '공식 모집요강' : 'Official notice'} ↗</a>
+    <a hidden data-apply-link href={gsb2027.applyUrl} data-admission-metric="apply">{ko ? '원서접수' : 'Apply online'} ↗</a>
+  </nav>
   <section class="recruit-video" aria-labelledby="gsb-2027-video-title">
     <figure class="recruit-video__figure">
       <div class="recruit-video__frame">
@@ -172,6 +182,7 @@ const programLinks = [
       : 'In the public lesson from Entrepreneurship Consulting Research, students practice checking AI summaries against original sources and design a research folder and index they can reuse.'}</p>
     <div class="recruit-sample__links">
       <a href={`/${lang}/teaching/2026-fall-consulting-research/week-03/`}>{ko ? '공개 강의 보기' : 'View the public lesson'} →</a>
+      <a href={`/${lang}/professor/`}>{ko ? '교수 소개' : 'Professor profile'} →</a>
       <a href={`/${lang}/research/`}>{ko ? '연구·논문 보기' : 'View research and publications'} →</a>
     </div>
   </section>
@@ -274,21 +285,37 @@ const programLinks = [
   .recruit-sample h3 { margin: 0 0 .45rem; font-size: 1.05rem; }
   .recruit-sample p { margin: 0 0 .6rem; }
 </style>
-
+<style>
+  .questions {padding-inline-start:1.15rem}
+  .questions li {margin:.45rem 0}
+  .tools {display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;align-items:center;margin-block:1rem}
+  .tools button {background:var(--teal-weak);color:var(--teal);border:0;padding:.65rem 1rem;border-radius:2rem;cursor:pointer;font:inherit}
+  .quick {display:none}
+  @media(max-width:720px){
+    .quick {display:grid;grid-template-columns:1fr 1fr;position:fixed;bottom:0;left:0;right:0;z-index:20;background:white;padding:.55rem .8rem calc(.55rem + env(safe-area-inset-bottom));box-shadow:0 -3px 18px #101a2b14;gap:.45rem}
+    .quick a {display:grid;place-items:center;min-height:46px;border-radius:2rem;background:var(--ink);color:white;text-decoration:none;font-size:.92rem}
+    .quick a:first-child {background:var(--teal-weak);color:var(--teal)}
+    :global(body:has(.quick)) {padding-bottom:calc(5rem + env(safe-area-inset-bottom))}
+    :global(html:has(.quick)) {scroll-padding-bottom:6rem}
+  }
+</style>
 <script>
-  for (const actions of document.querySelectorAll<HTMLElement>('[data-recruit-actions]')) {
-    const opens = Date.parse(actions.dataset.opensAt ?? '');
-    const closes = Date.parse(actions.dataset.closesAt ?? '');
-    const now = Date.now();
-    const notice = actions.querySelector('[data-recruit-notice]');
-    const apply = actions.querySelector('[data-recruit-apply]');
-    if (!notice || !apply || !Number.isFinite(opens) || !Number.isFinite(closes)) continue;
-    if (now >= opens && now < closes) {
-      notice.classList.replace('btn--primary', 'btn--ghost');
-      apply.classList.replace('btn--ghost', 'btn--primary');
-      actions.prepend(apply);
-    } else {
-      apply.remove();
-    }
+  const button = document.querySelector<HTMLButtonElement>('[data-share]');
+  const result = document.querySelector('[data-result]');
+  if (button && result && (navigator.share || navigator.clipboard)) {
+    button.hidden = false;
+    button.onclick = async () => {
+      const url = location.origin + location.pathname + '#gsb-2027';
+      const ko = document.documentElement.lang.startsWith('ko');
+      try {
+        if (navigator.share) await navigator.share({ title:document.title, url });
+        else {
+          await navigator.clipboard.writeText(url);
+          result.textContent = ko ? '링크를 복사했습니다.' : 'Link copied.';
+        }
+      } catch (err) {
+        if (!(err instanceof DOMException && err.name === 'AbortError')) result.textContent = url;
+      }
+    };
   }
 </script>

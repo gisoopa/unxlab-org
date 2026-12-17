@@ -13,6 +13,7 @@ const year = new Date().getFullYear();
 
 const siteLinks = [
   { label: T.nav.home, href: localePath(lang) },
+  { label: lang === 'ko' ? '박상혁 교수' : 'Professor', href: localePath(lang, 'professor') },
   { label: T.nav.academics, href: localePath(lang, 'academics') },
   { label: T.nav.teaching, href: localePath(lang, 'teaching') },
   { label: T.nav.research, href: localePath(lang, 'research') },

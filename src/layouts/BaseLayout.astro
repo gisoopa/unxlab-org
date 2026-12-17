@@ -51,7 +51,7 @@ const personSchema = {
     url: 'https://www.gnu.ac.kr',
   },
   email: `mailto:${site.email}`,
-  url: site.url,
+  url: new URL('/' + lang + '/professor/', site.url).href,
   image: new URL('/images/park-sang-hyeok-square.jpg', site.url).href,
   sameAs: [
     site.profiles.scholar.url.en,
@@ -137,6 +137,9 @@ const personSchema = {
         if (action !== 'detail' && action !== 'notice' && action !== 'apply') return;
         document.dispatchEvent(new CustomEvent('unxlab:admissions-click', { detail: { action } }));
       });
+    </script>
+    <script>
+      import '../lib/intake';
     </script>
   </body>
 </html>

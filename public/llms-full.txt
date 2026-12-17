@@ -1,8 +1,10 @@
 # UnXLab — 박상혁 연구실 전체 요약 (llms-full.txt)
 
-> 이 문서는 https://unxlab.org 사이트 전체 내용을 생성형 AI가 한 번에 읽고 정확히 인용할 수 있도록 정리한 상세본입니다. 요약본은 https://unxlab.org/llms.txt 를 보세요. 기준일: 2026-12-16. 일정·연락처는 대학 공식 공지에서 최종 확인해야 합니다.
+> 이 문서는 https://unxlab.org 사이트 전체 내용을 생성형 AI가 한 번에 읽고 정확히 인용할 수 있도록 정리한 상세본입니다. 요약본은 https://unxlab.org/llms.txt 를 보세요. 기준일: 2026-12-18. 일정·연락처는 대학 공식 공지에서 최종 확인해야 합니다.
 
 ---
+
+[박상혁 교수 소개](https://unxlab.org/ko/professor/) · [Professor Sang Hyeok Park](https://unxlab.org/en/professor/)
 
 ## 1. 사이트 정체
 

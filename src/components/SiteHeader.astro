@@ -13,7 +13,7 @@ const altHref = alternatePath(pathname, lang);
 const homeHref = localePath(lang);
 
 const navItems = [
-  { key: 'home', label: T.nav.home, href: homeHref },
+  { key: 'professor', label: lang === 'ko' ? '박상혁 교수' : 'Professor', href: localePath(lang, 'professor') },
   { key: 'academics', label: T.nav.academics, href: localePath(lang, 'academics') },
   { key: 'teaching', label: T.nav.teaching, href: localePath(lang, 'teaching') },
   { key: 'research', label: T.nav.research, href: localePath(lang, 'research') },

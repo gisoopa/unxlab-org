@@ -22,6 +22,18 @@ const officePhone = gsb2027.contacts[1];
 
 export const gsb2027Faq: FaqItem[] = [
   {
+    q: { ko: '직장과 병행하려면 무엇을 확인해야 하나요?', en: 'Can I study while working?' },
+    a: { ko: `학과 사무실(${deptPhone.value})에 이번 학기 수업 요일과 시작 시간, 출석 기준, 현장실습 일정을 문의하세요. 특히 내동캠퍼스까지의 퇴근 후 이동 시간을 고려하세요.`, en: `Ask the department (${deptPhone.value}) about class times, attendance and fieldwork. Allow for the commute to Naedong Campus.` },
+  },
+  {
+    q: { ko: '아직 사업을 시작하지 않았어도 공부할 수 있나요?', en: 'Is the program relevant before launching a venture?' },
+    a: { ko: '예비창업자도 고객과 사업모델을 구체화하는 사례연구에 참여할 수 있습니다. 관심 있는 고객과 해결하고 싶은 문제를 한 문장으로 정리해 보세요. 지원 자격은 공식 모집요강에서 확인하세요.', en: 'Aspiring founders can explore customer needs and business models through case studies. Describe a customer and problem in one sentence, then check eligibility in the official notice.' },
+  },
+  {
+    q: { ko: '지원 전에 AI를 활용한 수업을 살펴볼 수 있나요?', en: 'Can I preview a lesson on working with AI?' },
+    a: { ko: '아래 박상혁 교수의 공개 강의에서 AI 요약을 원문과 대조하고 연구자료를 정리하는 방법을 살펴볼 수 있습니다. 실제 개설 과목은 해당 학기 시간표를 확인하세요.', en: 'The sample lesson below shows how to check AI summaries against original sources and organize research materials. Consult the semester timetable for actual offerings.' },
+  },
+  {
     q: {
       ko: '2027학년도 추가모집 접수 일정과 방법이 어떻게 되나요?',
       en: 'When and how do I apply for the 2027 additional intake?',
@@ -78,8 +90,8 @@ export const gsb2027Faq: FaqItem[] = [
 export const gsb2027FaqIntro = {
   title: { ko: '자주 묻는 질문', en: 'Frequently asked questions' },
   lead: {
-    ko: '지원 전에 가장 많이 확인하는 다섯 가지를 모았습니다. 답은 이 사이트에 공개된 모집 안내와 학과 소개 범위 안에서 정리했고, 최종 기준은 창업대학원 공식 공지입니다.',
-    en: 'The five things applicants check most. Answers stay within the recruitment details and department description published here; the official graduate school notice remains the final authority.',
+    ko: '지원 일정과 수업, 직장 병행에 관한 질문을 모았습니다. 답은 이 사이트에 공개된 모집 안내와 학과 소개 범위 안에서 정리했고, 최종 기준은 창업대학원 공식 공지입니다.',
+    en: 'Questions about applying and studying while working. Answers stay within the recruitment details and department description published here; the official graduate school notice remains the final authority.',
   },
   note: {
     ko: '일정·연락처가 바뀌면 이 페이지도 함께 갱신합니다. 기준일 2026년 12월.',

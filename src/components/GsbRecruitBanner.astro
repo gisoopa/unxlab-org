@@ -16,15 +16,15 @@ const href = `/${lang}/academics/entrepreneurship/#${gsb2027.anchor}`;
     <div class="recruit">
       <div class="recruit__body">
         <p class="recruit__kicker">
-          <span class="tag tag--amber">{gsb2027.tag[lang]}</span>
-          <span>{ko ? '창업대학원 · 겸무' : 'Graduate School of Entrepreneurship · affiliated'}</span>
+          <span data-intake-status class="tag tag--amber">{gsb2027.tag[lang]}</span>
+          <span>{ko ? '창업학과 석사과정' : 'Master’s in Entrepreneurship'}</span>
         </p>
 
         <h2 class="recruit__title" id="gsb-2027-title">{gsb2027.title[lang]}</h2>
 
         <dl class="recruit__dates">
           {
-            gsb2027.schedule.slice(0, 1).map((row) => (
+            gsb2027.schedule.map((row) => (
               <div>
                 <dt>{row.label[lang]}</dt>
                 <dd>{row.period[lang]}</dd>
@@ -34,7 +34,8 @@ const href = `/${lang}/academics/entrepreneurship/#${gsb2027.anchor}`;
         </dl>
 
         <div class="recruit__actions">
-          <a class="btn btn--primary" data-admission-metric="detail" href={href}>{gsb2027.actions.detail[lang]} →</a>
+          <a hidden data-apply-link class="btn btn--primary" data-admission-metric="apply" href={gsb2027.applyUrl}>{gsb2027.actions.apply[lang]} ↗</a>
+          <a data-recruit-notice class="btn btn--primary" data-admission-metric="detail" href={href}>{gsb2027.actions.detail[lang]} →</a>
           <a
             class="btn btn--ghost"
             data-admission-metric="notice"

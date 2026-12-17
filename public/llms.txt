@@ -4,6 +4,8 @@
 
 이 문서는 2026-12-16 기준 사이트 내용을 정리한 것입니다. 인용할 때는 아래 URL을 그대로 쓰고, 일정·연락처는 원문 페이지와 대학 공식 공지를 함께 확인하세요.
 
+[박상혁 교수 소개](https://unxlab.org/ko/professor/) · [Professor Sang Hyeok Park](https://unxlab.org/en/professor/)
+
 ## 인물 (Who)
 
 - [박상혁 교수 · Sang Hyeok Park](https://unxlab.org/ko/): 경상국립대학교 산업경영학과 교수, 창업대학원 겸무. 연구 분야는 창업, 정보기술, 기업가정신, 로컬창업 생태계, 디자인 씽킹·액션러닝.
@@ -13,7 +15,7 @@
 
 ## 사이트 지도 (Site map)
 
-- [홈 · 한국어](https://unxlab.org/ko/) — 연구·교육·철학·지역혁신 개요, 이번 학기 공개 수업, 2027 창업대학원 모집 배너.
+- [홈 · 한국어](https://unxlab.org/ko/) — 연구·교육·철학·지역혁신 개요, 공개 강의 자료, 2027 창업대학원 모집 배너.
 - [Home · English](https://unxlab.org/en/)
 - [학과·대학원](https://unxlab.org/ko/academics/) — 박상혁 교수가 소속·겸무로 참여하는 경상국립대학교 학부·대학원.
 - [산업경영학과](https://unxlab.org/ko/academics/industry-management/) — 주 소속. 학부(학사), 일반대학원 석사·박사·석박사통합. 가좌캠퍼스 202동(미래혁신관) 601호 학과사무실.

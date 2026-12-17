@@ -1,8 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ComingSoonLabel from '../../components/ComingSoonLabel.astro';
 import PageHead from '../../components/PageHead.astro';
-import { site, type Lang } from '../../data/site';
+import { type Lang } from '../../data/site';
 import { t, localePath } from '../../i18n/ui';
 import { langPaths } from '../../lib/content';
 
@@ -24,7 +23,7 @@ const T = t(lang);
     eyebrow="Lab"
     crumbs={[
       { label: lang === 'ko' ? '홈' : 'Home', href: localePath(lang) },
-      { label: 'Lab' },
+      { label: T.nav.lab },
     ]}
   />
 
@@ -32,37 +31,19 @@ const T = t(lang);
     <div class="container">
       <p class="soon-badge">◷ {T.lab.soon}</p>
 
-      <div class="grid grid--2" style="margin-top:1.5rem">
-        <div>
-          <h2>{T.lab.whyTitle}</h2>
-          <p class="lede">{T.lab.whyBody}</p>
-          <p class="small muted">
-            {lang === 'ko'
-              ? '주소는 labs.unxlab.org 이며, 준비가 끝나면 이 페이지에서 바로 연결합니다.'
-              : 'The address is labs.unxlab.org; once ready, this page will link straight to it.'}
-          </p>
-        </div>
-
-        <div class="panel">
-          <p class="panel__title">{lang === 'ko' ? '운영 원칙' : 'Operating rules'}</p>
-          <ul class="objectives">
-            <li>{lang === 'ko' ? 'API 키는 서버에서만 보관하고 브라우저에 노출하지 않습니다.' : 'API keys stay on the server and never reach the browser.'}</li>
-            <li>{lang === 'ko' ? '접속 코드와 호출 한도로 비용을 통제합니다.' : 'Access codes and call limits keep cost under control.'}</li>
-            <li>{lang === 'ko' ? '수강생 데이터는 실험 서비스에 저장하지 않습니다.' : 'Student data is not stored in the experimental service.'}</li>
-          </ul>
-          <p class="small" style="margin-top:0.8rem">
-            <ComingSoonLabel
-              emoji={site.lab.badge.emoji}
-              label={site.lab.badge.label[lang]}
-              meta={`${site.lab.domain} · ${site.lab.badge.note[lang]}`}
-            />
-          </p>
-        </div>
+      <h2 style="margin-top:1.5rem">{lang === 'ko' ? '지금 해 볼 수 있는 두 가지 실습' : 'Two exercises to try now'}</h2>
+      <div class="grid grid--2">
+        <article class="panel">
+          <h3>{lang === 'ko' ? 'AI 요약 검증하기' : 'Check an AI summary'}</h3>
+          <p>{lang === 'ko' ? '논문 요약에서 핵심 주장 하나를 고르세요. 원문에서 근거를 찾고 AI가 빠뜨린 연구 조건을 기록해 보세요.' : 'Choose one claim from a summary, locate its source and identify any missing conditions.'}</p>
+          <a href={localePath(lang, 'teaching/2026-fall-consulting-research/week-03')}>{lang === 'ko' ? '공개 강의로 실습하기' : 'Follow the lesson'} →</a>
+        </article>
+        <article class="panel">
+          <h3>{lang === 'ko' ? 'AI와 사람의 역할 나누기' : 'Decide what to delegate'}</h3>
+          <p>{lang === 'ko' ? '반복 업무 하나를 고르고 자료 수집, 초안 작성, 사실 확인, 최종 판단 중 어디까지 AI에 맡길지 정해 보세요.' : 'Pick a recurring task and decide who gathers evidence, drafts, verifies and makes the final decision.'}</p>
+          <a href={localePath(lang, 'blog')}>{lang === 'ko' ? 'AI 에이전트 활용 사례 보기' : 'Read about AI agents'} →</a>
+        </article>
       </div>
-
-      <p style="margin-top:2rem">
-        <a class="btn btn--ghost" href={localePath(lang)}>← {lang === 'ko' ? '홈으로' : 'Home'}</a>
-      </p>
     </div>
   </section>
 </BaseLayout>

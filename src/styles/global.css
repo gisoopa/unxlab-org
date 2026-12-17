@@ -2573,3 +2573,21 @@ a.card:hover {
 .news-card .card__meta {
   margin-top: auto;
 }
+
+/* Keep the professor link and the language switch visible on tablets. */
+@media (max-width: 1179px) { .brand__sub { display:none } }
+@media (min-width:901px) and (max-width:1050px) {
+  .nav { gap:.85rem; font-size:.88rem }
+}
+@media(max-width:900px){
+  .nav.is-open {max-height:calc(100dvh - var(--header-h));overflow-y:auto}
+}
+.hero h1 { text-wrap:balance; word-break:keep-all }
+.hero h1 span { display:block }
+@media(max-width:540px){
+  .hero h1 {font-size:clamp(1.65rem,7.6vw,2.45rem)}
+  .hero__actions {gap:.55rem}
+  .hero__actions [data-hero-admission] {width:100%}
+  .hero__actions .btn {padding-inline:.85rem}
+}
+[data-apply-link][hidden], [data-notice-only][hidden] {display:none!important}

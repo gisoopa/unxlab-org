@@ -8,6 +8,7 @@
 export const gsb2027 = {
   anchor: 'gsb-2027',
   opensAt: '2027-01-04T09:00:00+09:00',
+  documentsCloseAt: '2027-01-08T18:00:00+09:00',
   closesAt: '2027-01-08T16:00:00+09:00',
   officialNoticeUrl:
     'https://www.gnu.ac.kr/gsb/na/ntt/selectNttInfo.do?mi=2679&bbsId=1283&nttSn=9651585',

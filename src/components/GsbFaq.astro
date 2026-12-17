@@ -27,7 +27,7 @@ const ko = lang === 'ko';
           <p>{item.a[lang]}</p>
           {item.links && (
             <p class="gsb-faq__links">
-              <a href={gsb2027.applyUrl} rel="noopener" target="_blank">
+              <a hidden data-apply-link data-admission-metric="apply" href={gsb2027.applyUrl} rel="noopener" target="_blank">
                 {gsb2027.actions.apply[lang]} ↗
               </a>
               <a href={gsb2027.officialNoticeUrl} rel="noopener" target="_blank">

@@ -22,10 +22,10 @@ const weekly = latestIssue;
 const weeklyEdition = weekly ? weekly[lang] : undefined;
 
 const title = ko
-  ? 'UnXLab · 박상혁 연구실 (경상국립대학교)'
+  ? '박상혁 교수 연구실 UnXLab | 경상국립대학교 창업대학원·AI·기업가정신'
   : 'UnXLab · Sang Hyeok Park Lab, Gyeongsang National University';
 const description = ko
-  ? '경상국립대학교 박상혁 교수의 연구실 UnXLab. 창업·기업가정신, AI 업무혁신(AX), 지역창업 생태계를 연구하고 수업·지역 프로젝트·주간 웹신문으로 기록을 공개합니다. 영리 사업화는 별도 법인 주식회사 언엑스랩(unxlab.kr)에서 수행합니다.'
+  ? '경상국립대학교 박상혁 교수의 창업대학원 입학 안내, 기업가정신과 AI 전환(AX) 연구, 디자인씽킹 공개 강의 자료와 지역창업 주간 웹신문을 만나보세요.'
   : 'UnXLab, the research lab of Prof. Sang Hyeok Park at Gyeongsang National University: entrepreneurship, AI-driven work transformation (AX) and regional startup ecosystems, published through teaching, regional projects and a weekly paper. Commercial work is carried out by the separate company UnXLab Co., Ltd. (unxlab.kr).';
 
 const admissionsHref = `/${lang}/academics/entrepreneurship/#${gsb2027.anchor}`;
@@ -149,12 +149,12 @@ const contactRoutes = ko
   ? [
       { label: '수업·대학원 지도', note: '수강, 진학 상담, 지도학생 문의', value: site.email, href: `mailto:${site.email}` },
       { label: '학술·지역 연구', note: '공동연구, 자문, 강연·심포지엄', value: site.email, href: `mailto:${site.email}` },
-      { label: '기업 AX·PoC', note: '실증·PoC·협업 문의는 별도 법인 주식회사 언엑스랩', value: '주식회사 언엑스랩 (unxlab.kr) · 준비 중', href: null },
+      { label: '기업 AX·PoC', note: '공동연구는 연구실에서, 사업화·계약은 별도 법인에서 담당합니다.', value: '산학협력 안내 →', href: `/${lang}/research/#join` },
     ]
   : [
       { label: 'Teaching and supervision', note: 'Courses, graduate admissions, supervision', value: site.email, href: `mailto:${site.email}` },
       { label: 'Research and region', note: 'Joint research, advice, lectures and symposia', value: site.email, href: `mailto:${site.email}` },
-      { label: 'Corporate AX and PoC', note: 'Pilots and partnerships: the separate company UnXLab Co., Ltd.', value: 'UnXLab Co., Ltd. (unxlab.kr) · in preparation', href: null },
+      { label: 'Corporate AX and PoC', note: 'Contact the lab for joint research. UnXLab Co., Ltd. handles contracts.', value: 'Explore partnerships →', href: `/${lang}/research/#join` },
     ];
 ---
 
@@ -163,10 +163,10 @@ const contactRoutes = ko
     <div class="container hero__grid">
       <div>
         <p class="eyebrow">{home.eyebrow}</p>
-        <h1>{home.title}</h1>
+        <h1>{ko ? <><span>AI와 기업가정신으로</span> 지역과 조직의 혁신을 설계합니다.</> : home.title}</h1>
         <p class="hero__lead">{home.lead}</p>
         <div class="hero__actions">
-          <a class="btn btn--primary" data-admission-metric="detail" href={admissionsHref}>
+          <a class="btn btn--primary" data-hero-admission data-admission-metric="detail" href={admissionsHref}>
             {home.ctaAdmissions} →
           </a>
           {weekly && (
@@ -174,7 +174,7 @@ const contactRoutes = ko
           )}
           <a class="btn btn--ghost" href={localePath(lang, 'teaching')}>{home.ctaTeaching}</a>
         </div>
-        <p class="hero__note small muted">
+        <p data-intake-summary class="hero__note small muted">
           {ko
             ? `원서접수 ${gsb2027.schedule[0].period.ko} · 공식 모집요강 확인`
             : `Applications ${gsb2027.schedule[0].period.en} · see the official notice`}
@@ -189,7 +189,7 @@ const contactRoutes = ko
               alt={ko ? '박상혁 교수 프로필 사진' : 'Portrait of Prof. Sang Hyeok Park'}
               width="600"
               height="750"
-              decoding="async"
+              decoding="auto"
             />
           </div>
           <div class="id-card__ident">
@@ -212,7 +212,7 @@ const contactRoutes = ko
           <span>{scholar.checked[lang]}</span>
         </p>
         <div class="id-card__actions">
-          <a href="#about">{home.idLinks} →</a>
+          <a href={localePath(lang, 'professor')}>{home.idLinks} →</a>
           <a href={localePath(lang, 'research')}>{T.nav.research} →</a>
         </div>
       </aside>
@@ -238,7 +238,7 @@ const contactRoutes = ko
                 <span class="tag tag--amber">{weeklyEdition.label}</span>
               </p>
               <h3 class="card__title">{weeklyEdition.headline}</h3>
-              <p class="card__text card__text--clamp">{weeklyEdition.deck}</p>
+              <p class="card__text card__text--clamp">{weeklyEdition.deck.split(/(?<=[.!?])\s/)[0]}</p>
               <p class="card__meta">
                 {formatIssueDate(weekly.date, lang)} · {home.weeklyMore} →
               </p>
@@ -428,6 +428,7 @@ const contactRoutes = ko
         </details>
 
         <p class="about-links">
+          <a href={localePath(lang, 'professor')}>{home.idLinks} →</a>
           <a class="btn btn--primary" href={site.profiles.scholar.url[lang]} rel="noopener" target="_blank">
             Google Scholar ↗
           </a>
