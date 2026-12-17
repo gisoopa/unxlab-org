@@ -139,7 +139,7 @@ const ui = {
     },
     blog: {
       title: '블로그',
-      lead: 'AX 엔지니어와 DINO Engineering, 지역에서 배운 것을 글로 남깁니다. 전문은 네이버 블로그에 있고, 여기에는 골자와 원문 링크를 둡니다.',
+      lead: 'AX 엔지니어와 DINO Engineering, AI 에이전트로 만든 것과 지역에서 배운 것을 글로 남깁니다. 전문은 네이버 블로그에 있고, 여기에는 골자와 카드뉴스, 원문 링크를 둡니다.',
       featured: '공개한 글',
       original: '네이버 블로그 원문 보기',
       allPosts: '네이버 블로그 전체 글',
@@ -151,6 +151,10 @@ const ui = {
       policyTitle: '발행 방식',
       policyBody:
         '네이버 블로그와 드롭박스 원고는 요약과 원문 링크로 연결합니다. 공개 승인된 글만 이 사이트에 실립니다.',
+      readFull: '네이버 블로그에서 전체 글 읽기',
+      deckTitle: '카드뉴스 6장 보기',
+      deckMeta: '6장 · 한국어',
+      archiveLabel: '지난 글',
     },
     weekly: {
       masthead: 'UNXLab 주간 웹신문',
@@ -312,7 +316,7 @@ const ui = {
     },
     blog: {
       title: 'Blog',
-      lead: 'Essays on AX engineers, DINO Engineering and what the region teaches — summarised here, published in full on Naver Blog.',
+      lead: 'Essays on AX engineers, DINO Engineering, what AI agents build and what the region teaches — summarised here with card news, published in full on Naver Blog.',
       featured: 'Published writing',
       original: 'Read the original on Naver Blog',
       allPosts: 'All posts on Naver Blog',
@@ -324,6 +328,10 @@ const ui = {
       policyTitle: 'Publishing policy',
       policyBody:
         'Naver Blog and Dropbox drafts are linked as summaries plus the original text. Only approved, public pieces appear on this site.',
+      readFull: 'Read full post on Naver Blog (Korean)',
+      deckTitle: 'View 6-slide Korean visual deck',
+      deckMeta: '6 cards · Korean',
+      archiveLabel: 'Earlier post',
     },
     weekly: {
       masthead: 'UNXLab Weekly',

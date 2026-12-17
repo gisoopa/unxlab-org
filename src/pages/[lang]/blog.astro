@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHead from '../../components/PageHead.astro';
+import CardDeck from '../../components/CardDeck.astro';
 import { site, type Lang } from '../../data/site';
 import { t, localePath } from '../../i18n/ui';
 import { langPaths } from '../../lib/content';
@@ -11,7 +12,198 @@ const { lang } = Astro.props as { lang: Lang };
 const T = t(lang);
 const blogUrl = site.profiles.naverBlog.url[lang];
 
-const post =
+type Slide = { src: string; alt: string };
+
+type PostText = {
+  id: string;
+  title: string;
+  navLabel: string;
+  date: string;
+  tag: string;
+  url: string;
+  lead: string;
+  summary: string[];
+  quote?: string;
+  slides: Slide[];
+};
+
+const posts: PostText[] =
+  lang === 'ko'
+    ? [
+        {
+          id: 'post-unxlab-org',
+          title: '개인 연구실 홈페이지 unxlab.org 제작기 — 에이전트와 옵시디언으로 집을 짓다',
+          navLabel: 'unxlab.org 제작기',
+          date: '2026-12-17',
+          tag: '홈페이지 제작 · AI 에이전트 · 옵시디언',
+          url: 'https://blog.naver.com/gisoopa/224519706159',
+          lead: '12월 13일 밤에 구상을 꺼냈고, 이틀 만에 홈페이지 하나가 세상에 나왔습니다. 직접 HTML을 친 시간은 거의 없습니다. 제가 한 일은 기준을 세우고 결정하는 일이었습니다.',
+          summary: [
+            '가장 먼저 부딪힌 질문은 경계였습니다. 기술창업과 AX 사업화를 맡는 법인 주식회사 언엑스랩(unxlab.kr)과, 강의·연구·철학·지역혁신·실험을 모두 품는 연구실 우산 UNXLab(unxlab.org)을 둘로 나눴습니다. 경계를 먼저 그으니 무엇을 넣고 무엇을 뺄지가 선명해졌습니다.',
+            '기술 스택의 선택 기준은 옵시디언과의 궁합이었습니다. 두 외부 에이전트가 공통으로 추천한 Astro + Markdown + Cloudflare Pages를 골랐습니다. 옵시디언 볼트의 .md 노트가 별도 CMS 없이 그대로 홈페이지 원고로 이어지고, 바이브코딩 실험은 labs.unxlab.org로 분리해 본체를 가볍게 두었습니다.',
+            '도메인 신청(가비아 3년 68,970원)부터 GitHub 푸시, Cloudflare Pages 자동 배포(CI/CD), 검색·AI 구조(주요 AI 크롤러 15종 허용, llms.txt와 llms-full.txt, FAQPage·EducationalOccupationalProgram 스키마), 22초 세로형 쇼츠 임베드까지 에이전트가 끝까지 밀고 나갔습니다. 며칠 뒤 Google Search Console에서 unxlab.org 수집이 시작됐다는 메일이 왔습니다.',
+            '돌아보면 홈페이지는 코딩 기술의 전시장이 아니라, 한 연구자가 쌓아 둔 지식이 에이전트라는 손발을 거쳐 세상과 만나는 출구입니다. 총괄 비서가 맥락을 잡고, 외부 에이전트가 구조를 설계하고, 그 바닥에는 옵시디언 볼트가 있었습니다.',
+          ],
+          quote: '내가 한 일은 기준을 세우고 결정하는 것, 홈페이지란 연구자가 쌓은 지식이 에이전트를 거쳐 세상과 만나는 출구.',
+          slides: [
+            {
+              src: '/images/blog/unxlab-org-build/card_01.png',
+              alt: '카드뉴스 1/6 표지 — 이틀 만에 개인 연구실 홈페이지를 짓다. AI 에이전트 × 옵시디언, 12.13 밤 구상에서 12.15 새벽 오픈까지',
+            },
+            {
+              src: '/images/blog/unxlab-org-build/card_02.png',
+              alt: '카드뉴스 2/6 결정 01 경계 — 왜 회사와 별도의 집을 지었나. 연구·교육·철학·지역혁신·실험을 품는 상위 우산 UNXLab(.org)과 순수 영리·AX 사업화를 담당하는 법인 언엑스랩(.kr)의 분리',
+            },
+            {
+              src: '/images/blog/unxlab-org-build/card_03.png',
+              alt: '카드뉴스 3/6 결정 02 기술 스택 — 선택 기준은 옵시디언과의 궁합. Astro + Markdown + Cloudflare Pages, 옵시디언 볼트의 .md 노트와 실험 공간 labs.unxlab.org 분리',
+            },
+            {
+              src: '/images/blog/unxlab-org-build/card_04.png',
+              alt: '카드뉴스 4/6 결정 03 자동화 — 도메인부터 배포까지 클릭은 에이전트에게. 가비아 도메인 신청, 폰 미니앱 미리보기, GitHub 푸시, Cloudflare Pages 자동 배포',
+            },
+            {
+              src: '/images/blog/unxlab-org-build/card_05.png',
+              alt: '카드뉴스 5/6 결정 04 검색과 AI — 사람 검색과 AI 검색 모두에게 읽히게. AI 크롤러 15종 허용 robots.txt, llms.txt, FAQPage·EducationalOccupationalProgram 구조화 데이터, 22초 쇼츠 임베드',
+            },
+            {
+              src: '/images/blog/unxlab-org-build/card_06.png',
+              alt: '카드뉴스 6/6 마무리 — 홈페이지는 에이전트와 옵시디언의 출구. 내가 한 일은 HTML이 아니라 기준을 세우고 결정하는 일, 소요 2일·27개 정적 페이지·도메인 3년 68,970원',
+            },
+          ],
+        },
+        {
+          id: 'post-ai-entrepreneurship',
+          title: 'AI 시대의 기업가정신, 실행자는 바뀌어도 기억은 남는다',
+          navLabel: 'AI 시대의 기업가정신',
+          date: '2026-12-16',
+          tag: '기업가정신 · 진주 · AI 에이전트',
+          url: 'https://blog.naver.com/gisoopa/224519447356',
+          lead: '출시 50일에 이용자 70만 명, 직원은 여섯 명. 12월 15일 진주 K-기업가정신센터 상남관에서 열린 토크콘서트에서 20분간 한 발표를 정리했습니다. 앞의 두 발표가 과거와 현재를 다뤘고, 제 몫은 미래였습니다.',
+          summary: [
+            '사람 수가 조건이던 시대는 지나가고 있습니다. 여섯 명이 70만 명이 쓰는 서비스를 만듭니다. 경쟁력은 인원이 아니라 에이전트에게 준 세계관, 곧 헌법과 매뉴얼에서 나옵니다.',
+            '혼자 또는 작은 팀으로 일하는 사람에게 필요한 다섯 가지 힘을 로컬 다이노(Local DINO)로 정리했습니다. 찾기·만들기·잇기·다듬기, 그리고 현장에서 끝까지 풀기입니다. 다 갖출 필요는 없습니다. 작업실은 독립하고, 연대는 흩어진 작업실을 잇고, 강점 하나를 내놓고 동료의 강점 하나를 빌리는 지브라 연대 — "따로 또 같이"로 채웁니다.',
+            'AI로 넘어간 실행은 찾고, 정리하고, 비교하고, 쓰는 일입니다. 사람에게 남은 실행은 무엇을 할지 정하고, 어떻게 할지 설계하고, 결과가 맞는지 판단하는 일, 그리고 선을 넘는 일입니다. 데미스 허사비스가 체스에서 바둑으로, 바둑에서 단백질 구조로 넘어가 노벨화학상까지 간 것처럼요.',
+            '실행자는 바뀝니다. 오늘의 AI는 내일 다른 AI로 바뀌고, 직원도 떠나고 옵니다. 남는 것은 데이터(기억)와 프로세스(구조)입니다. 진주는 남명 조식의 경(敬)과 의(義)로 그 둘을 두 글자에 담아 두었습니다. 경은 세계관, 의는 선을 넘는 실행입니다. 그래서 발표의 마지막 장에는 "이번 실행자는 진주다"라고 적었습니다.',
+          ],
+          quote: '기억과 구조는 이미 있다. 남은 것은 실행이다.',
+          slides: [
+            {
+              src: '/images/blog/ai-entrepreneurship/card_01.png',
+              alt: '카드뉴스 1/6 표지 — AI 시대의 기업가정신, 실행자는 바뀌어도 기억은 남는다. 진주 K-기업가정신 토크콘서트 12.15, 70만 명이 쓰는 앱과 직원 6명',
+            },
+            {
+              src: '/images/blog/ai-entrepreneurship/card_02.png',
+              alt: '카드뉴스 2/6 1부 세계관과 연대 — 사람 수가 아니라 세계관이다. 로컬 다이노 다섯 가지 힘(찾기·만들기·잇기·다듬기·현장에서 끝까지 풀기)과 지브라 연대(따로 또 같이)',
+            },
+            {
+              src: '/images/blog/ai-entrepreneurship/card_03.png',
+              alt: '카드뉴스 3/6 2부 기억과 구조 — 실행자는 바뀌고 데이터와 프로세스는 남는다. 데이터는 기억, 프로세스는 구조, 실행자는 AI와 직원',
+            },
+            {
+              src: '/images/blog/ai-entrepreneurship/card_04.png',
+              alt: '카드뉴스 4/6 3부 선을 넘는 실행 — AI로 넘어간 실행은 찾고 정리하고 비교하고 쓰는 일, 사람에게 남은 실행은 정하고 설계하고 판단하고 선을 넘는 일. 데미스 허사비스의 사례',
+            },
+            {
+              src: '/images/blog/ai-entrepreneurship/card_05.png',
+              alt: '카드뉴스 5/6 4부 진주의 두 글자 — 남명 조식의 경(敬)은 세계관, 의(義)는 선을 넘는 실행',
+            },
+            {
+              src: '/images/blog/ai-entrepreneurship/card_06.png',
+              alt: '카드뉴스 6/6 마무리 — 이번 실행자는 진주다. 기억과 구조는 이미 있고 남은 것은 실행, 두 가지 질문과 함께',
+            },
+          ],
+        },
+      ]
+    : [
+        {
+          id: 'post-unxlab-org',
+          title: 'Building a Personal Lab Website (unxlab.org) in Two Days with AI Agents and Obsidian',
+          navLabel: 'Building unxlab.org',
+          date: '2026-12-17',
+          tag: 'Web build · AI agents · Obsidian',
+          url: 'https://blog.naver.com/gisoopa/224519706159',
+          lead: 'The idea came on the night of 13 December; two days later the site was live. Almost no HTML was typed by hand — the work was setting criteria and making decisions, then letting a team of agents carry them through.',
+          summary: [
+            'The first question was a boundary: the commercial AX venture (UNXLab Inc., unxlab.kr) was separated from the wider research and education umbrella (UNXLab, unxlab.org) that holds teaching, research, philosophy, regional innovation and experiments. Drawing that line first made clear what belongs on the site and what does not.',
+            'The technology was chosen for its fit with Obsidian. Both external agents recommended Astro + Markdown + Cloudflare Pages: notes in the Obsidian vault become site copy as .md files without a separate CMS, and vibe-coded experiments live on a separate labs.unxlab.org subdomain so the main site stays light.',
+            'Agents carried the rest through — the domain registration (Gabia, three years for ₩68,970), the GitHub push, Cloudflare Pages CI/CD on every push to main, the SEO/GEO layer (robots.txt allowing 15 AI crawlers, llms.txt and llms-full.txt, FAQPage and EducationalOccupationalProgram schema) and a 22-second vertical Shorts embed. Days later, Google Search Console reported that unxlab.org had begun to be indexed.',
+            'Looking back, the site is not a showcase of coding skill but an exit through which a researcher’s accumulated knowledge reaches the world, with agents as its hands and the Obsidian vault underneath.',
+          ],
+          quote:
+            'My part was setting the criteria and deciding; a website is where a researcher’s knowledge meets the world through agents.',
+          slides: [
+            {
+              src: '/images/blog/unxlab-org-build/card_01.png',
+              alt: 'Card news 1/6, Korean — building a personal lab website in two days with AI agents and Obsidian, from an idea on the night of 13 December to launch before dawn on 15 December',
+            },
+            {
+              src: '/images/blog/unxlab-org-build/card_02.png',
+              alt: 'Card news 2/6, Korean — decision 01, the boundary between the research and education umbrella UNXLab (.org) and the company UNXLab Inc. (.kr) for commercial AX work',
+            },
+            {
+              src: '/images/blog/unxlab-org-build/card_03.png',
+              alt: 'Card news 3/6, Korean — decision 02, choosing Astro + Markdown + Cloudflare Pages for its fit with the Obsidian vault, with experiments on labs.unxlab.org',
+            },
+            {
+              src: '/images/blog/unxlab-org-build/card_04.png',
+              alt: 'Card news 4/6, Korean — decision 03, automating the domain registration, phone preview, GitHub push and Cloudflare Pages deployment',
+            },
+            {
+              src: '/images/blog/unxlab-org-build/card_05.png',
+              alt: 'Card news 5/6, Korean — decision 04, being readable to people and to AI: 15 crawlers in robots.txt, llms.txt, structured data and a 22-second Shorts embed',
+            },
+            {
+              src: '/images/blog/unxlab-org-build/card_06.png',
+              alt: 'Card news 6/6, Korean — closing: a website is the exit of agents and Obsidian; two days, 27 static pages, ₩68,970 for a three-year domain',
+            },
+          ],
+        },
+        {
+          id: 'post-ai-entrepreneurship',
+          title: 'Entrepreneurship in the AI Era: Executors Change, Memory Remains',
+          navLabel: 'Entrepreneurship in the AI era',
+          date: '2026-12-16',
+          tag: 'Entrepreneurship · Jinju · AI agents',
+          url: 'https://blog.naver.com/gisoopa/224519447356',
+          lead: 'An app with 700,000 users fifty days after launch, run by six people. A twenty-minute talk at the Jinju K-Entrepreneurship Talk Concert on 15 December, where the two talks before mine covered the past and the present and mine took the future.',
+          summary: [
+            'Headcount is no longer the condition. Six people serve 700,000 users. Competitiveness comes not from the number of people but from the worldview given to agents — their constitution and manual.',
+            'For people working alone or in small teams, five capabilities make up what Prof. Park calls a Local DINO: discovery, innovation, network, optimisation, and carrying a problem to the end in the field. Nobody needs all five alone. Labs stay independent, solidarity connects them, and each lends one strength for another’s — Zebra Solidarity, “apart, yet together”.',
+            'What AI has taken over is searching, organising, comparing and writing. What remains for people is deciding what to do, designing how, judging whether the result is right — and crossing a boundary. Demis Hassabis moving from chess to Go, and from Go to protein structures, is the example.',
+            'Executors change: today’s AI becomes tomorrow’s, employees leave and arrive. What endures is data (memory) and process (structure). Jinju already holds both in two characters from Nammyeong Jo Sik: Gyeong (敬), the worldview, and Ui (義), boundary-crossing execution. Hence the last slide: “This time, the executor is Jinju.”',
+          ],
+          quote: 'The memory and the structure are already here. What remains is execution.',
+          slides: [
+            {
+              src: '/images/blog/ai-entrepreneurship/card_01.png',
+              alt: 'Card news 1/6, Korean — entrepreneurship in the AI era, executors change but memory remains; Jinju K-Entrepreneurship Talk Concert, 15 December, an app with 700,000 users and six employees',
+            },
+            {
+              src: '/images/blog/ai-entrepreneurship/card_02.png',
+              alt: 'Card news 2/6, Korean — part 1, worldview not headcount: the five Local DINO capabilities and Zebra Solidarity, apart yet together',
+            },
+            {
+              src: '/images/blog/ai-entrepreneurship/card_03.png',
+              alt: 'Card news 3/6, Korean — part 2, memory and structure: data is memory, process is structure, the executor is AI and staff and changes first',
+            },
+            {
+              src: '/images/blog/ai-entrepreneurship/card_04.png',
+              alt: 'Card news 4/6, Korean — part 3, boundary-crossing execution: what AI took over versus what remains for people, and Demis Hassabis',
+            },
+            {
+              src: '/images/blog/ai-entrepreneurship/card_05.png',
+              alt: 'Card news 5/6, Korean — part 4, Jinju’s two characters: Gyeong (敬) as worldview and Ui (義) as boundary-crossing execution, from Nammyeong Jo Sik',
+            },
+            {
+              src: '/images/blog/ai-entrepreneurship/card_06.png',
+              alt: 'Card news 6/6, Korean — closing: this time the executor is Jinju, with two questions for the reader’s own place',
+            },
+          ],
+        },
+      ];
+
+const dinoPost =
   lang === 'ko'
     ? {
         title: '창업 교육의 종말? 이제는 AX 엔지니어를 기른다 — DINO Engineering',
@@ -91,6 +283,8 @@ const post =
           'The heaviest word in this framework is self-reliance. An outside expert who installs a system and leaves leaves only dependence behind. A region’s AX lasts only when its own practitioners can ask and verify for themselves.',
         figureCaption: 'The DINO Engineering framework — four capabilities and the Facilitation Loop (UnXLab, 2026)',
       };
+
+const archiveEntries = [...posts.map((p) => ({ id: p.id, label: p.navLabel, date: p.date })), { id: 'post-dino-engineering', label: lang === 'ko' ? 'DINO Engineering' : 'DINO Engineering', date: dinoPost.date }];
 ---
 
 <BaseLayout
@@ -108,63 +302,123 @@ const post =
     ]}
   />
 
-  <section class="section" aria-labelledby="post-title">
+  <section class="section" aria-label={T.blog.featured}>
     <div class="container">
       <p class="eyebrow">{T.blog.featured}</p>
-      <h2 id="post-title" style="max-width:34ch;margin-top:0.4rem">{post.title}</h2>
-      <p class="post-meta">
-        <span>{T.blog.published} {post.date}</span>
-        <span>{lang === 'ko' ? '네이버 블로그' : 'Naver Blog'}</span>
-        <span>{lang === 'ko' ? 'AX 엔지니어 · DINO Engineering' : 'AX engineer · DINO Engineering'}</span>
-      </p>
+      <nav aria-label={lang === 'ko' ? '이 페이지의 글' : 'Posts on this page'}>
+        <ul class="blog-index">
+          {
+            archiveEntries.map((entry) => (
+              <li>
+                <a href={`#${entry.id}`}>
+                  <span class="blog-index__date">{entry.date}</span>
+                  <span>{entry.label}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
 
-      <p class="lede" style="max-width:62ch">{post.lead}</p>
+      {
+        posts.map((post, idx) => (
+          <article class="blog-post" id={post.id}>
+            <p class="post-meta">
+              <span>
+                {T.blog.published} {post.date}
+              </span>
+              <span>Naver Blog</span>
+              <span>{post.tag}</span>
+            </p>
+            <h2 class="blog-post__title">{post.title}</h2>
+            <p class="lede blog-post__lead">{post.lead}</p>
 
-      <figure class="post-figure">
-        <img
-          src="/images/dino-engineering-diagram.webp"
-          alt={lang === 'ko' ? 'DINO Engineering 프레임워크 구조도' : 'DINO Engineering framework diagram'}
-          width="1400"
-          height="798"
-          loading="lazy"
-        />
-        <figcaption>{post.figureCaption}</figcaption>
-      </figure>
+            {lang === 'ko' ? (
+              <CardDeck slides={post.slides} lang={lang} label={post.title} index={idx} />
+            ) : (
+              <details class="deck-toggle">
+                <summary>
+                  <span>{T.blog.deckTitle}</span>
+                  <span class="deck-toggle__meta">{T.blog.deckMeta}</span>
+                </summary>
+                <CardDeck slides={post.slides} lang={lang} label={post.title} mode="gallery" />
+              </details>
+            )}
 
-      <div class="prose">
-        {post.summary.map((paragraph) => <p>{paragraph}</p>)}
-      </div>
+            <div class="prose" style="margin-top:1.4rem">
+              {post.summary.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+              {post.quote && <blockquote>{post.quote}</blockquote>}
+            </div>
 
-      <h3 class="phil-sub">{lang === 'ko' ? '네 영역' : 'The four areas'}</h3>
-      <div class="grid grid--4">
-        {
-          post.dino.map((item) => (
-            <article class="dino-card">
-              <span class="dino-card__letter">{item.letter}</span>
-              <h4>{item.title}</h4>
-              <p>{item.body}</p>
-            </article>
-          ))
-        }
-      </div>
+            <div class="post-actions">
+              <a class="btn btn--primary" href={post.url} rel="noopener" target="_blank">
+                {T.blog.readFull} ↗
+              </a>
+            </div>
+          </article>
+        ))
+      }
 
-      <div class="prose" style="margin-top:1.2rem">
-        <p>
-          <strong>{post.principleTitle}</strong>
+      <article class="blog-post" id="post-dino-engineering">
+        <p class="blog-post__archive-label">{T.blog.archiveLabel}</p>
+        <p class="post-meta">
+          <span>
+            {T.blog.published} {dinoPost.date}
+          </span>
+          <span>{lang === 'ko' ? '네이버 블로그' : 'Naver Blog'}</span>
+          <span>{lang === 'ko' ? 'AX 엔지니어 · DINO Engineering' : 'AX engineer · DINO Engineering'}</span>
         </p>
-        <p>{post.principleBody}</p>
-        <blockquote>{post.quote}</blockquote>
-        <p>{post.closing}</p>
-      </div>
+        <h2 class="blog-post__title">{dinoPost.title}</h2>
+        <p class="lede blog-post__lead">{dinoPost.lead}</p>
 
-      <div class="post-actions">
-        <a class="btn btn--primary" href={post.url} rel="noopener" target="_blank">
-          {T.blog.original} ↗
-        </a>
-        <a class="btn btn--ghost" href={blogUrl} rel="noopener" target="_blank">
-          {T.blog.allPosts} ↗
-        </a>
-      </div>
+        <figure class="post-figure">
+          <img
+            src="/images/dino-engineering-diagram.webp"
+            alt={lang === 'ko' ? 'DINO Engineering 프레임워크 구조도' : 'DINO Engineering framework diagram'}
+            width="1400"
+            height="798"
+            loading="lazy"
+          />
+          <figcaption>{dinoPost.figureCaption}</figcaption>
+        </figure>
+
+        <div class="prose">
+          {dinoPost.summary.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+
+        <h3 class="phil-sub">{lang === 'ko' ? '네 영역' : 'The four areas'}</h3>
+        <div class="grid grid--4">
+          {
+            dinoPost.dino.map((item) => (
+              <article class="dino-card">
+                <span class="dino-card__letter">{item.letter}</span>
+                <h4>{item.title}</h4>
+                <p>{item.body}</p>
+              </article>
+            ))
+          }
+        </div>
+
+        <div class="prose" style="margin-top:1.2rem">
+          <p>
+            <strong>{dinoPost.principleTitle}</strong>
+          </p>
+          <p>{dinoPost.principleBody}</p>
+          <blockquote>{dinoPost.quote}</blockquote>
+          <p>{dinoPost.closing}</p>
+        </div>
+
+        <div class="post-actions">
+          <a class="btn btn--primary" href={dinoPost.url} rel="noopener" target="_blank">
+            {T.blog.original} ↗
+          </a>
+          <a class="btn btn--ghost" href={blogUrl} rel="noopener" target="_blank">
+            {T.blog.allPosts} ↗
+          </a>
+        </div>
+      </article>
     </div>
   </section>
 

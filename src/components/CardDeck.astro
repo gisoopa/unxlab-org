@@ -1,0 +1,134 @@
+---
+/**
+ * 카드뉴스 덱 — 한국어 페이지에서는 6장 캐러셀, 영문 페이지에서는 접힘 갤러리로 씁니다.
+ */
+export interface Slide {
+  src: string;
+  alt: string;
+}
+
+interface Props {
+  slides: Slide[];
+  lang: 'ko' | 'en';
+  label: string;
+  mode?: 'carousel' | 'gallery';
+  index?: number;
+}
+
+const { slides, lang, label, mode = 'carousel', index = 0 } = Astro.props;
+const prevLabel = lang === 'ko' ? '이전 카드' : 'Previous card';
+const nextLabel = lang === 'ko' ? '다음 카드' : 'Next card';
+const hint = lang === 'ko' ? '옆으로 넘겨 보세요' : 'Swipe or use the arrows';
+const galleryHint = lang === 'ko' ? '카드를 누르면 크게 열립니다' : 'Tap a card to open it full size';
+---
+
+{
+  mode === 'gallery' ? (
+    <div class="deck-gallery-wrap">
+      <div class="deck-gallery">
+        {slides.map((slide, i) => (
+          <a class="deck-gallery__item" href={slide.src} target="_blank" rel="noopener">
+            <img
+              src={slide.src}
+              alt={slide.alt}
+              width="1080"
+              height="1350"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="deck-gallery__num">{i + 1}</span>
+          </a>
+        ))}
+      </div>
+      <p class="deck__hint">{galleryHint}</p>
+    </div>
+  ) : (
+    <div class="deck" data-deck aria-roledescription="carousel" aria-label={label} id={`deck-${index}`}>
+      <div class="deck__track" data-deck-track tabindex="0">
+        {slides.map((slide, i) => (
+          <figure class="deck__slide" data-deck-slide>
+            <img
+              src={slide.src}
+              alt={slide.alt}
+              width="1080"
+              height="1350"
+              loading={i === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+            />
+          </figure>
+        ))}
+      </div>
+      <div class="deck__bar">
+        <button class="deck__btn" type="button" data-deck-prev aria-label={prevLabel}>
+          <span aria-hidden="true">←</span>
+        </button>
+        <span class="deck__counter" data-deck-counter aria-live="polite">
+          <span data-deck-index>1</span> / {slides.length}
+        </span>
+        <button class="deck__btn" type="button" data-deck-next aria-label={nextLabel}>
+          <span aria-hidden="true">→</span>
+        </button>
+        <span class="deck__hint">{hint}</span>
+      </div>
+    </div>
+  )
+}
+
+<script>
+  const setupDeck = (deck: HTMLElement) => {
+    const track = deck.querySelector<HTMLElement>('[data-deck-track]');
+    const slides = Array.from(deck.querySelectorAll<HTMLElement>('[data-deck-slide]'));
+    const prev = deck.querySelector<HTMLButtonElement>('[data-deck-prev]');
+    const next = deck.querySelector<HTMLButtonElement>('[data-deck-next]');
+    const indexEl = deck.querySelector<HTMLElement>('[data-deck-index]');
+    if (!track || slides.length === 0 || !prev || !next || !indexEl) return;
+
+    const step = () => {
+      if (slides.length < 2) return track.clientWidth;
+      const a = slides[0].getBoundingClientRect();
+      const b = slides[1].getBoundingClientRect();
+      return Math.max(1, Math.round(b.left - a.left));
+    };
+
+    const go = (i: number) => {
+      const target = Math.max(0, Math.min(slides.length - 1, i));
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      track.scrollTo({ left: target * step(), behavior: reduce ? 'auto' : 'smooth' });
+    };
+
+    const sync = () => {
+      const current = Math.min(slides.length - 1, Math.round(track.scrollLeft / step()));
+      indexEl.textContent = String(current + 1);
+      prev.disabled = current === 0;
+      next.disabled = current === slides.length - 1;
+    };
+
+    prev.addEventListener('click', () => go(Math.round(track.scrollLeft / step()) - 1));
+    next.addEventListener('click', () => go(Math.round(track.scrollLeft / step()) + 1));
+
+    track.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        go(Math.round(track.scrollLeft / step()) + 1);
+      }
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        go(Math.round(track.scrollLeft / step()) - 1);
+      }
+    });
+
+    let frame = 0;
+    track.addEventListener('scroll', () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        sync();
+      });
+    });
+
+    window.addEventListener('resize', sync);
+    sync();
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-deck]').forEach(setupDeck);
+</script>
