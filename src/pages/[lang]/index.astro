@@ -182,11 +182,24 @@ const contactRoutes = ko
       </div>
 
       <aside class="id-card" aria-label={ko ? '교수 정보' : 'Professor'}>
-        <p class="id-card__role">{home.idRole}</p>
-        <p class="id-card__name">
-          {ko ? site.professor.ko : site.professor.en}
-          <span>{ko ? `${site.professor.en}, Ph.D.` : 'Ph.D.'}</span>
-        </p>
+        <div class="id-card__head">
+          <div class="id-card__photo">
+            <img
+              src="/images/park-sang-hyeok.jpg"
+              alt={ko ? '박상혁 교수 프로필 사진' : 'Portrait of Prof. Sang Hyeok Park'}
+              width="800"
+              height="1000"
+              decoding="async"
+            />
+          </div>
+          <div class="id-card__ident">
+            <p class="id-card__role">{home.idRole}</p>
+            <p class="id-card__name">
+              {ko ? site.professor.ko : site.professor.en}
+              <span>{ko ? `${site.professor.en}, Ph.D.` : 'Ph.D.'}</span>
+            </p>
+          </div>
+        </div>
         <ul class="id-card__lines">
           {site.professor.profileLines[lang].map((line) => <li>{line}</li>)}
         </ul>

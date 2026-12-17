@@ -450,13 +450,37 @@ hr {
   margin-top: 1.9rem;
 }
 
-/* 아이덴티티 카드 (사진 대신 명함형 정보 카드) */
+/* 아이덴티티 카드 (명함형 정보 카드 + 프로필 사진) */
 .id-card {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 1.5rem 1.45rem;
   box-shadow: var(--shadow);
+}
+
+/* 사진과 이름·직함을 한 줄에 두는 명함 머리 */
+.id-card__head {
+  display: grid;
+  grid-template-columns: 5.4rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+}
+
+.id-card__photo {
+  aspect-ratio: 4 / 5;
+  border-radius: calc(var(--radius) - 4px);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: var(--paper-2);
+  box-shadow: 0 1px 2px rgba(16, 26, 43, 0.06);
+}
+
+.id-card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
 }
 
 .id-card__role {
@@ -2221,6 +2245,79 @@ a.card:hover {
 .id-card__actions a {
   text-decoration: underline;
   text-underline-offset: 0.18em;
+}
+
+/* 연구 페이지 — 연구책임자(PI) 소개 */
+.pi {
+  display: grid;
+  gap: clamp(1.3rem, 3.5vw, 2.25rem);
+  align-items: center;
+}
+
+@media (min-width: 780px) {
+  .pi {
+    grid-template-columns: 11.5rem minmax(0, 1fr);
+  }
+}
+
+.pi__photo {
+  width: 100%;
+  max-width: 11.5rem;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: var(--paper-2);
+  box-shadow: var(--shadow);
+}
+
+.pi__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+.pi__name {
+  margin: 0;
+  font-size: 1.45rem;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+}
+
+.pi__name span {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.pi__role {
+  margin: 0.5rem 0 0;
+  font-size: 0.92rem;
+  color: var(--ink-2);
+}
+
+.pi__lead {
+  margin: 0.55rem 0 0;
+  max-width: 62ch;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.pi__links {
+  margin: 0.7rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.6rem;
+  align-items: baseline;
+}
+
+.pi__links span {
+  color: var(--line-strong);
 }
 
 .news-card {

@@ -52,6 +52,7 @@ const personSchema = {
   },
   email: `mailto:${site.email}`,
   url: site.url,
+  image: new URL('/images/park-sang-hyeok-square.jpg', site.url).href,
   sameAs: [
     site.profiles.scholar.url.en,
     site.profiles.facebook.url.ko,

@@ -157,6 +157,43 @@ const metricLine = scholar.metrics
   />
 
   <section class="section section--tight">
+    <div class="container pi">
+      <div class="pi__photo">
+        <img
+          src="/images/park-sang-hyeok.jpg"
+          alt={ko ? '박상혁 교수 프로필 사진' : 'Portrait of Prof. Sang Hyeok Park'}
+          width="800"
+          height="1000"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="pi__body">
+        <p class="eyebrow">Principal Investigator</p>
+        <h2 class="pi__name">
+          {ko ? site.professor.ko : site.professor.en}
+          <span>{ko ? `${site.professor.en}, Ph.D.` : 'Ph.D.'}</span>
+        </h2>
+        <p class="pi__role">
+          {ko
+            ? '경상국립대학교 산업경영학과 교수 · 창업대학원·기술경영학과 겸무'
+            : 'Professor, Dept. of Industrial Management, Gyeongsang National University · Graduate School of Entrepreneurship and MOT'}
+        </p>
+        <p class="pi__lead">
+          {ko
+            ? '창업과 정보기술, 지역 창업 생태계를 20여 년간 연구해 왔고, 최근에는 생성형 AI가 지역 기업·공공기관의 일을 바꾸는 과정(AX)을 현장 기록과 함께 다룹니다. 연구의 재료는 늘 지역의 실제 문제입니다.'
+            : 'For two decades his research has followed entrepreneurship, information technology and regional startup ecosystems; more recently it examines how generative AI changes the actual work of regional firms and public institutions (AX). The material is always a real problem in the region.'}
+        </p>
+        <p class="small pi__links">
+          <a href={site.profiles.scholar.url[lang]} rel="noopener" target="_blank">Google Scholar ↗</a>
+          <span aria-hidden="true">·</span>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
     <div class="container">
       <div
         class="note-box note-box--teal"
