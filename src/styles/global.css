@@ -2456,3 +2456,23 @@ a.card:hover {
 .ecosystem-strip p {
   margin: 0;
 }
+
+/* 홈 — 연구 분야 2×2, 최신 소식 카드 하단 정렬 */
+.research-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 760px) {
+  .research-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.news-card {
+  height: 100%;
+}
+
+.news-card .card__meta {
+  margin-top: auto;
+}
