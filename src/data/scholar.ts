@@ -6,6 +6,19 @@
  *  · 프로필 이름 박상혁 (Park Sanghyeok) / 소속 경상국립대학교 / gnu.ac.kr 이메일 인증
  *  · 관심 분야 창업, 정보기술
  *  · 인용 924(2021년 이후 341) · h-index 10(7) · i10-index 11(6)
+ *
+ * 저서 서지 확인 경로 (2026-12-18 확인)
+ *  · 『AI 창업 퍼실리테이터』 박상혁·이명관, 커뮤니케이션북스, 2026 — 원고 판권면
+ *    (AI문고, 드라이브 `원고_AI 창업 퍼실리테이터.hwp`)
+ *  · 『지브라와 유니콘: 기업의 경제, 사회, 지역 가치』 조희정·송인방·박상혁, 더가능연구소, 2025
+ *    — 교보문고·국회도서관 서지(ISBN 9791199589902, 2025-12-20)
+ *  · 『제3의 창업 시대: 로컬, 청년, 사회』 송인방·조희정·박상혁, 더가능연구소, 2022
+ *    — 교보문고·국립청소년정책연구원 서지(ISBN 9791197529078, 2022-04-20)
+ *
+ * 영문 표기 원칙
+ *  · 지은이 영문 이름은 `Park, S. H.`(사이트 표기 Sang Hyeok Park)처럼 성·이니셜로 적습니다.
+ *  · 한국어 논문의 제목·학술지명은 이 페이지를 위해 옮긴 것이며, 공식 영문 제목이 아닙니다.
+ *    (화면 하단에 그 사실을 한 줄로 밝힙니다.)
  */
 import type { Lang } from './site';
 
@@ -19,12 +32,30 @@ export interface Publication {
   cites?: number;
   note?: L;
   featured?: boolean;
+  /** 영문판 표기 — 한국어 논문의 제목·지은이·학술지명을 영문으로 옮긴 값 */
+  titleEn?: string;
+  authorsEn?: string;
+  venueEn?: string;
+}
+
+export interface Book {
+  title: string;
+  subtitle?: string;
+  authors: string;
+  publisher: Partial<L>;
+  year: string;
+  series?: L;
+  note?: L;
+  titleEn?: string;
+  subtitleEn?: string;
+  authorsEn?: string;
 }
 
 export const scholar = {
   url: 'https://scholar.google.com/citations?user=43mQTacAAAAJ',
   label: 'Google Scholar',
   profileName: '박상혁 (Park Sanghyeok)',
+  profileNameEn: 'Sang Hyeok Park',
   checked: { ko: '2026년 12월 확인', en: 'checked Dec 2026' },
   interests: {
     ko: ['창업', '정보기술', '기업가정신', '로컬창업 생태계', '디자인 씽킹·액션러닝'],
@@ -57,8 +88,12 @@ export const scholar = {
     },
     {
       title: '판교테크노밸리의 지속가능한 혁신 클러스터 영향요인에 관한 통합연구',
+      titleEn:
+        'An integrated study of the factors that sustain an innovation cluster: the case of Pangyo Techno Valley',
       authors: '박정선, 박상혁, 홍성신',
+      authorsEn: 'J. Park, S. H. Park, S. Hong',
       venue: '벤처창업연구 15(1), 71–94',
+      venueEn: 'Journal of Business Venturing Research 15(1), 71–94',
       year: '2020',
       cites: 28,
       note: {
@@ -68,15 +103,21 @@ export const scholar = {
     },
     {
       title: '근거이론에 따른 창업교육 인식에 관한 고찰',
+      titleEn: 'A grounded-theory study of how entrepreneurship education is perceived',
       authors: '설병문, 박상혁, 박종복, 김상표',
+      authorsEn: 'B. Seol, S. H. Park, J. Park, S. Kim',
       venue: '벤처창업연구 9(3), 23–32',
+      venueEn: 'Journal of Business Venturing Research 9(3), 23–32',
       year: '2014',
       cites: 25,
     },
     {
       title: '사회 혁신을 위한 디자인 씽킹과 액션러닝의 통합모형',
+      titleEn: 'An integrated model of design thinking and action learning for social innovation',
       authors: '박상혁, 오승희, 박정선, 이명관',
+      authorsEn: 'S. H. Park, S. Oh, J. Park, M. Lee',
       venue: '벤처창업연구 11(2), 89–100',
+      venueEn: 'Journal of Business Venturing Research 11(2), 89–100',
       year: '2016',
       cites: 23,
       featured: true,
@@ -99,16 +140,65 @@ export const scholar = {
     },
     {
       title: '사회연결망분석을 통한 신협의 로컬창업 생태계 협력 거버넌스 구조연구',
+      titleEn:
+        'A social network analysis of cooperative governance in a credit union’s local startup ecosystem',
       authors: '이명관, 오승희, 박상혁',
+      authorsEn: 'M. Lee, S. Oh, S. H. Park',
       venue: '창의정책(정책연구) 15, 140–163',
+      venueEn: 'Creativity and Policy (policy research) 15, 140–163',
       year: '2026',
       featured: true,
       note: {
         ko: '아름다운마을연구소 이명관 선임연구원과 함께 낸 최근 논문 — 지역 금융협동조합이 로컬창업 생태계에서 맡는 중개 역할을 분석했습니다.',
-        en: 'A recent paper with Dr. Myeonggwan Lee of the Beautiful Village Institute, on the brokering role local credit unions play in the startup ecosystem.',
+        en: 'A recent paper with Dr Lee Myeong-gwan of the Beautiful Village Institute, on the brokering role local credit unions play in the startup ecosystem.',
       },
     },
   ] as Publication[],
 };
 
 export const featuredPublications = scholar.publications.filter((p) => p.featured);
+
+/** 저서 — 출판사·연도까지 확인된 책만 싣습니다. 확인되지 않은 서지는 넣지 않습니다. */
+export const books: Book[] = [
+  {
+    title: 'AI 창업 퍼실리테이터',
+    titleEn: 'The AI Startup Facilitator',
+    authors: '박상혁, 이명관',
+    authorsEn: 'Park, S. H., & Lee, M.',
+    publisher: { ko: '커뮤니케이션북스', en: 'CommunicationBooks' },
+    series: { ko: 'AI문고', en: 'AI mungo series' },
+    year: '2026',
+    note: {
+      ko: '생성형 AI를 사람의 자리를 대신하는 도구가 아니라 사고를 증폭하는 ‘협업 준노드’로 다루는 창업교육 방법을 정리했습니다.',
+      en: 'A method for entrepreneurship education that treats generative AI as a collaborative quasi-node that widens human thinking rather than a substitute for the facilitator.',
+    },
+  },
+  {
+    title: '지브라와 유니콘',
+    subtitle: '기업의 경제, 사회, 지역 가치',
+    titleEn: 'Zebras and Unicorns',
+    subtitleEn: 'The economic, social and regional value of firms',
+    authors: '조희정, 송인방, 박상혁',
+    authorsEn: 'Cho, H., Song, I., & Park, S. H.',
+    publisher: { ko: '더가능연구소' },
+    year: '2025',
+    note: {
+      ko: '유니콘 신화 바깥의 기업 형태와, 지역에 유용한 기업이 하는 역할을 다룹니다. 2022년 『제3의 창업 시대』의 후속 저서입니다.',
+      en: 'Firm forms beyond the unicorn story, and what locally useful companies do for a region — a sequel to “The Third Startup Era” (2022).',
+    },
+  },
+  {
+    title: '제3의 창업 시대',
+    subtitle: '로컬, 청년, 사회',
+    titleEn: 'The Third Startup Era',
+    subtitleEn: 'Local, youth, society',
+    authors: '송인방, 조희정, 박상혁',
+    authorsEn: 'Song, I., Cho, H., & Park, S. H.',
+    publisher: { ko: '더가능연구소' },
+    year: '2022',
+    note: {
+      ko: '제조업·IT 벤처에 이은 제3의 창업 주체로 로컬의 청년을 놓고, 지역에서 만들어지는 일곱 가지 창업 유형을 정리했습니다.',
+      en: 'Puts young people in the regions at the center of a third wave of founding, and sets out seven types of local venture that emerged there.',
+    },
+  },
+];

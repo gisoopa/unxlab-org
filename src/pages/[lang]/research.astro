@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHead from '../../components/PageHead.astro';
 import { site, type Lang } from '../../data/site';
-import { scholar } from '../../data/scholar';
+import { scholar, books } from '../../data/scholar';
 import { t, localePath } from '../../i18n/ui';
 import { langPaths } from '../../lib/content';
 
@@ -11,6 +11,7 @@ export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const T = t(lang);
 const R = T.research;
+const ko = lang === 'ko';
 
 const works =
   lang === 'ko'
@@ -50,11 +51,99 @@ const works =
           body: 'Statistics and news data to read how a regional startup ecosystem is wired; the 2026 credit-union study used the same approach.',
         },
       ];
+
+/** 함께하는 방식 — 세 갈래의 합류·협력 트랙. 개인 사례·이름은 동의 전이므로 넣지 않습니다. */
+const tracks = ko
+  ? [
+      {
+        label: 'Track 01 · 예비 대학원생',
+        title: '예비 대학원생',
+        body: '창업대학원 창업학과와 산업경영·기술경영 대학원 과정에서 함께 연구할 사람을 찾습니다. 수업의 재료는 지역의 실제 문제입니다.',
+        expects: [
+          '현장에서 문제를 직접 확인하려는 태도',
+          '인용한 원문과 자기 해석을 구분하는 습관',
+          '한 학기 이상 붙잡고 갈 자기 연구 주제',
+        ],
+        topics: '로컬창업 생태계 · 기업가정신 교육 · AI 활용 업무혁신(AX)',
+      },
+      {
+        label: 'Track 02 · 지역·현장 연구 파트너',
+        title: '지역·현장 연구 파트너',
+        body: '기관·연구자와 함께 지역 창업·문화 생태계와 공공정책을 연구합니다. 현장 조사부터 공동 집필까지 같이 합니다.',
+        expects: [
+          '현장 자료에 접근할 수 있는 자리',
+          '공동 연구·보고서 수행 경험',
+          '공개할 수 있는 기록의 경계에 대한 합의',
+        ],
+        topics: '지역 창업·문화 생태계 · 지방소멸 · 정책 설계',
+      },
+      {
+        label: 'Track 03 · 기업 AX·PoC 협력',
+        title: '기업 AX·PoC 협력',
+        body: '제조·유통 기업의 업무가 AI로 바뀌는 과정을 작은 실증으로 확인합니다. 실증과 계약은 별도 법인 주식회사 언엑스랩에서 진행합니다.',
+        expects: [
+          '현업 담당자와 실제 업무 데이터',
+          '한 학기 안에 확인할 수 있는 과제 범위',
+          '결과를 공개하지 않는다는 전제',
+        ],
+        topics: '제조 AI 실증 · 데이터 무결성 · 업무 재설계',
+      },
+    ]
+  : [
+      {
+        label: 'Track 01 · Prospective graduate students',
+        title: 'Prospective graduate students',
+        body: 'We are looking for people to research with us in the Graduate School of Entrepreneurship and in the industrial management and MOT graduate programs. The material is real regional problems.',
+        expects: [
+          'A habit of checking a problem in the field rather than at a desk',
+          'The discipline to keep a cited source, an AI summary and your own reading apart',
+          'A research question you can carry for a semester or more',
+        ],
+        topics: 'Local startup ecosystems · entrepreneurship education · AI work transformation (AX)',
+      },
+      {
+        label: 'Track 02 · Regional and field research partners',
+        title: 'Regional and field research partners',
+        body: 'With institutions and researchers we study regional startup and culture ecosystems and public policy, from field research through to joint writing.',
+        expects: [
+          'Access to the field and its records',
+          'Experience of joint research or reports',
+          'Agreement on where the public record ends',
+        ],
+        topics: 'Regional startup and culture ecosystems · regional decline · policy design',
+      },
+      {
+        label: 'Track 03 · Corporate AX and PoC',
+        title: 'Corporate AX and PoC partnerships',
+        body: 'We test how AI changes the actual work of manufacturing and retail firms, in small pilots. Pilots and contracts are run by the separate company UnXLab Co., Ltd.',
+        expects: [
+          'A working team and its real data',
+          'A task that can be checked within a semester',
+          'An understanding that results stay confidential',
+        ],
+        topics: 'Manufacturing AI pilots · data integrity · work redesign',
+      },
+    ];
+
+const booksLead = ko
+  ? '지역과 기업, 창업교육을 다룬 저서입니다. 출판사와 연도는 서지로 확인한 값만 적었습니다.'
+  : 'Books on the region, the firm and entrepreneurship education. Korean-language titles are given in English translation.';
+
+const pubTitle = (p: (typeof scholar.publications)[number]) => (ko ? p.title : p.titleEn ?? p.title);
+const pubAuthors = (p: (typeof scholar.publications)[number]) => (ko ? p.authors : p.authorsEn ?? p.authors);
+const pubVenue = (p: (typeof scholar.publications)[number]) => (ko ? p.venue : p.venueEn ?? p.venue);
+const metricLine = scholar.metrics
+  .map((metric, i) => {
+    const head = i === 0 ? (ko ? '인용' : 'Citations') : metric.label[lang];
+    const tail = i === 0 ? (ko ? `2021년 이후 ${metric.recent}` : `${metric.recent} since 2021`) : `${metric.recent}`;
+    return `${head} ${metric.all.toLocaleString()} (${tail})`;
+  })
+  .join(' · ');
 ---
 
 <BaseLayout
   lang={lang}
-  title={`${R.title} · ${lang === 'ko' ? 'UnXLab 박상혁 연구실' : 'UnXLab'}`}
+  title={`${R.title} · ${ko ? 'UnXLab 박상혁 연구실' : 'UnXLab'}`}
   description={R.lead}
 >
   <PageHead
@@ -62,62 +151,84 @@ const works =
     lede={R.lead}
     eyebrow="Research"
     crumbs={[
-      { label: lang === 'ko' ? '홈' : 'Home', href: localePath(lang) },
+      { label: ko ? '홈' : 'Home', href: localePath(lang) },
       { label: R.title },
     ]}
   />
 
-  <section class="section">
+  <section class="section section--tight">
     <div class="container">
-      <div class="split">
-        <div>
-          <h2>{R.interestsTitle}</h2>
-          <ul class="chip-list" style="margin-top:0.9rem">
-            {scholar.interests[lang].map((keyword) => <li>{keyword}</li>)}
-          </ul>
-          <p class="small muted" style="margin-top:1rem">
-            {lang === 'ko'
-              ? '구글 스칼라 프로필의 관심 분야와 제가 쓴 논문의 주제를 함께 정리했습니다.'
-              : 'Taken from the interests on the Scholar profile together with the subjects of the papers.'}
-          </p>
-          <p style="margin-top:1.4rem">
-            <a
-              class="btn btn--primary"
-              href={site.profiles.scholar.url[lang]}
-              rel="noopener"
-              target="_blank"
-            >
-              {R.openScholar} ↗
-            </a>
-          </p>
-        </div>
-
-        <aside class="split__aside">
-          <div class="panel">
-            <p class="panel__title">{R.metricsTitle}</p>
-            <ul class="materials">
-              {
-                scholar.metrics.map((metric) => (
-                  <li>
-                    <strong>{metric.all.toLocaleString()}</strong>
-                    <span class="note">
-                      {metric.label[lang]} · {R.metricsRecent} {metric.recent}
-                    </span>
-                  </li>
-                ))
-              }
-            </ul>
-            <p class="small muted" style="margin:0.9rem 0 0">{R.metricsNote}</p>
-            <p class="small muted" style="margin:0.35rem 0 0">
-              {scholar.checked[lang]} · {scholar.profileName}
-            </p>
-          </div>
-        </aside>
+      <div
+        class="note-box note-box--teal"
+        style="display:flex;flex-wrap:wrap;gap:1rem 1.4rem;align-items:center;justify-content:space-between;margin-top:0"
+      >
+        <p style="margin:0">
+          <strong>Google Scholar</strong> · {metricLine}
+          <span class="small muted" style="display:block;margin-top:0.2rem">
+            {scholar.checked[lang]} · {ko ? scholar.profileName : scholar.profileNameEn}
+          </span>
+        </p>
+        <p style="margin:0;display:flex;flex-wrap:wrap;gap:0.6rem">
+          <a class="btn btn--primary" href={site.profiles.scholar.url[lang]} rel="noopener" target="_blank">
+            {R.openScholar} ↗
+          </a>
+          <a class="btn btn--ghost" href="#books">{ko ? '저서 보기' : 'Books'} ↓</a>
+        </p>
       </div>
     </div>
   </section>
 
-  <section class="section section--tinted">
+  <section class="section">
+    <div class="container">
+      <h2>{R.interestsTitle}</h2>
+      <ul class="chip-list" style="margin-top:0.9rem">
+        {scholar.interests[lang].map((keyword) => <li>{keyword}</li>)}
+      </ul>
+      <p class="small muted" style="margin-top:1rem">
+        {ko
+          ? '구글 스칼라 프로필의 관심 분야와 제가 쓴 논문의 주제를 함께 정리했습니다.'
+          : 'Taken from the interests on the Scholar profile together with the subjects of the papers.'}
+      </p>
+      <p class="small muted" style="margin-top:0.35rem">{R.metricsNote}</p>
+    </div>
+  </section>
+
+  <section class="section section--tinted" id="books">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Books</p>
+        <h2>{ko ? '저서' : 'Books and monographs'}</h2>
+        <p class="lede">{booksLead}</p>
+      </div>
+
+      <div class="grid grid--3">
+        {
+          books.map((book) => (
+            <article class="panel">
+              <p class="card__kicker">
+                {book.year}
+                {book.series && <span class="tag tag--teal">{book.series[lang]}</span>}
+              </p>
+              <h3 style="margin:0.35rem 0 0.3rem;font-size:1.05rem;line-height:1.45">
+                {ko ? `『${book.title}』` : `“${book.titleEn ?? book.title}”`}
+              </h3>
+              {(ko ? book.subtitle : book.subtitleEn) && (
+                <p class="small" style="margin:0 0 0.4rem;color:var(--muted)">
+                  {ko ? book.subtitle : book.subtitleEn}
+                </p>
+              )}
+              <p class="small" style="margin:0;color:var(--muted)">
+                {[ko ? book.authors : book.authorsEn, book.publisher[lang], book.year].filter(Boolean).join(' · ')}
+              </p>
+              {book.note && <p class="small" style="margin:0.6rem 0 0">{book.note[lang]}</p>}
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Publications</p>
@@ -137,9 +248,9 @@ const works =
                   </span>
                 )}
               </p>
-              <h3 style="margin:0.35rem 0 0.4rem;font-size:1rem;line-height:1.45">{paper.title}</h3>
+              <h3 style="margin:0.35rem 0 0.4rem;font-size:1rem;line-height:1.45">{pubTitle(paper)}</h3>
               <p class="small" style="margin:0;color:var(--muted)">
-                {paper.authors} · {paper.venue}
+                {pubAuthors(paper)} · {pubVenue(paper)}
               </p>
               {paper.note && <p class="small" style="margin:0.5rem 0 0">{paper.note[lang]}</p>}
             </article>
@@ -148,11 +259,66 @@ const works =
       </div>
 
       <p class="small muted" style="margin-top:1rem">
+        {ko
+          ? '인용 수는 구글 스칼라 기준입니다. 국내 학술지는 DBpia·KCI에서도 확인할 수 있습니다.'
+          : 'Titles, author names and journal names of Korean-language papers are translated for this page; citation counts are from Google Scholar, and the Korean originals are indexed in DBpia and KCI.'}
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tinted" id="join">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Join us</p>
+        <h2>{ko ? '함께하는 방식 — 이런 분을 찾습니다' : 'How we work together — who we are looking for'}</h2>
+        <p class="lede">
+          {ko
+            ? '연구실 합류와 산학협력은 세 갈래로 열려 있습니다. 맡는 일은 다르지만, 확인하는 태도는 같습니다.'
+            : 'There are three ways in: graduate study, regional research partnerships and corporate pilots. The work differs; the habit of checking does not.'}
+        </p>
+      </div>
+
+      <div class="grid grid--3">
         {
-          lang === 'ko'
-            ? '인용 수는 구글 스칼라 기준입니다. 국내 학술지는 DBpia·KCI에서도 확인할 수 있습니다.'
-            : 'Citation counts are from Google Scholar; domestic journals are also indexed in DBpia and KCI.'
+          tracks.map((track) => (
+            <article class="principle">
+              <p class="card__kicker">{track.label}</p>
+              <h3 style="margin-top:0.5rem">{track.title}</h3>
+              <p>{track.body}</p>
+              <p class="small" style="margin-bottom:0.3rem">
+                <strong>{ko ? '기대하는 것' : 'What we look for'}</strong>
+              </p>
+              <ul class="objectives" style="margin-bottom:0.8rem">
+                {track.expects.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+              <p class="small muted" style="margin:0">
+                {ko ? '주제' : 'Topics'}: {track.topics}
+              </p>
+            </article>
+          ))
         }
+      </div>
+
+      <div class="note-box" style="margin-top:1.6rem">
+        <p style="margin:0 0 0.4rem">
+          <strong>{ko ? '문의는 세 줄이면 충분합니다' : 'Three lines are enough'}</strong>
+        </p>
+        <p style="margin:0 0 0.5rem">
+          {ko
+            ? '① 소속과 이름 ② 관심 주제 ③ 함께 하려는 일(기간·형태)을 적어 보내주세요. 어느 트랙인지 몰라도 괜찮습니다. 확인한 뒤 답장드립니다.'
+            : 'Who you are, what you want to work on, and what you would like to do together — a period and a form. You do not need to know which track fits; we will reply once we have read it.'}
+        </p>
+        <p style="margin:0">
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+      </div>
+
+      <p class="small muted" style="margin-top:1rem">
+        {ko
+          ? '졸업생·재학생 사례와 구성원 소개는 동의 절차를 거쳐 순차 공개합니다.'
+          : 'Profiles of current and former students are published in turn, once each person has agreed.'}
       </p>
     </div>
   </section>
@@ -167,7 +333,7 @@ const works =
         <p><strong>{site.network.beautifulVillage.name[lang]}</strong></p>
         <p>{R.networkBody}</p>
         <p class="small muted">
-          {lang === 'ko'
+          {ko
             ? '위치: 내동캠퍼스(진주시 내동면) · 박상혁 교수 연구실(가좌캠퍼스)과 별도 운영'
             : 'Location: Naedong Campus (Naedong-myeon, Jinju) — run separately from Prof. Park’s lab on Gajwa Campus.'}
         </p>
@@ -198,13 +364,13 @@ const works =
       </div>
 
       <div class="note-box" style="margin-top:1.6rem">
-        {lang === 'ko'
+        {ko
           ? '연구 성과의 사업화·계약 정보는 이 사이트가 아니라 별도 법인 홈페이지에서 다룹니다. 공개 가능한 학술 기록만 이곳에 남깁니다.'
-          : 'Commercialisation and contract details belong to the separate company site, not here. Only academic records that may be public are kept on this page.'}
+          : 'Commercialization and contract details belong to the separate company site, not here. Only academic records that may be public are kept on this page.'}
       </div>
 
       <p style="margin-top:2rem">
-        <a class="btn btn--ghost" href={localePath(lang)}>← {lang === 'ko' ? '홈으로' : 'Home'}</a>
+        <a class="btn btn--ghost" href={localePath(lang)}>← {ko ? '홈으로' : 'Home'}</a>
       </p>
     </div>
   </section>
