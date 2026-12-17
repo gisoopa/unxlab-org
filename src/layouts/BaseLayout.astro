@@ -112,6 +112,17 @@ const personSchema = {
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0c1a2b" />
 
+    <!-- Google tag (gtag.js) — GA4 UnXLab.org (G-DV1D99N826) -->
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-DV1D99N826"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'G-DV1D99N826');
+    </script>
+
     <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
     {
       extraSchemas.map((schema) => (
@@ -130,7 +141,7 @@ const personSchema = {
     </main>
     <SiteFooter lang={lang} />
     <script>
-      // Integration hook only: no cookies, network calls, or collection.
+      // 사이트 클릭 → 커스텀 이벤트(unxlab:admissions-click) 발행.
       document.addEventListener('click', (event) => {
         if (!(event.target instanceof Element)) return;
         const link = event.target.closest('a');
@@ -148,6 +159,31 @@ const personSchema = {
         if (action !== 'detail' && action !== 'notice' && action !== 'apply') return;
         document.dispatchEvent(new CustomEvent('unxlab:admissions-click', { detail: { action } }));
       });
+
+      // 커스텀 이벤트(unxlab:interest, unxlab:admissions-click) → GA4 이벤트.
+      // gtag는 평면 파라미터만 받으므로 detail 값을 문자열·숫자·불리언으로 정리해 넘깁니다.
+      type GaParam = string | number | boolean;
+      const gaParams = (detail: unknown): Record<string, GaParam> => {
+        const out: Record<string, GaParam> = {};
+        if (detail && typeof detail === 'object') {
+          for (const [key, value] of Object.entries(detail as Record<string, unknown>)) {
+            if (value == null) continue;
+            if (typeof value === 'string') out[key] = value.slice(0, 100);
+            else if (typeof value === 'number' || typeof value === 'boolean') out[key] = value;
+            else out[key] = JSON.stringify(value).slice(0, 100);
+          }
+        } else if (detail != null) {
+          out.value = String(detail).slice(0, 100);
+        }
+        return out;
+      };
+      const sendGaEvent = (name: string, event: Event) => {
+        const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+        if (typeof gtag !== 'function') return;
+        gtag('event', name, gaParams((event as CustomEvent).detail));
+      };
+      document.addEventListener('unxlab:interest', (event) => sendGaEvent('interest', event));
+      document.addEventListener('unxlab:admissions-click', (event) => sendGaEvent('admissions_click', event));
     </script>
     <script>
       import '../lib/intake';
