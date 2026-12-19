@@ -1,8 +1,8 @@
-# UnXLab — 박상혁 연구실 (Sang Hyeok Park Lab)
+# UnXLab — 박상혁 연구실 (Sanghyeok Park Lab)
 
-> UnXLab(unxlab.org)은 경상국립대학교 산업경영학과 박상혁 교수(Sang Hyeok Park)의 연구·교육·철학과 지역혁신 활동을 한곳에 모은 학술 허브입니다. 학과·대학원 안내, 공개 강의안, 연구 목록, 2027학년도 창업대학원 석사과정 추가모집 일정을 담고 있으며, 모든 페이지를 한국어(/ko/)와 영어(/en/)로 제공합니다. UnXLab is the research, teaching and regional-innovation hub of Prof. Sang Hyeok Park at Gyeongsang National University, Korea; every page exists in Korean and English.
+> UnXLab(unxlab.org)은 경상국립대학교 산업경영학과 박상혁 교수(영문 표기 `Sanghyeok Park`, 사이트 페이지 표기 `Sang Hyeok Park`)의 연구·교육·철학과 지역혁신 활동을 한곳에 모은 학술 허브입니다. 학과·대학원 안내, 공개 강의안, 연구 목록, 블로그 카드뉴스 아카이브(5편), 2027학년도 창업대학원 석사과정 추가모집 일정을 담고 있으며, 모든 페이지를 한국어(/ko/)와 영어(/en/)로 제공합니다. UnXLab is the research, teaching and regional-innovation hub of Prof. Sanghyeok Park (spelled Sang Hyeok Park on the site pages) at Gyeongsang National University, Korea; every page exists in Korean and English.
 
-이 문서는 2026-12-16 기준 사이트 내용을 정리한 것입니다. 인용할 때는 아래 URL을 그대로 쓰고, 일정·연락처는 원문 페이지와 대학 공식 공지를 함께 확인하세요.
+이 문서는 2026-12-20 기준 사이트 내용을 정리한 것입니다. 인용할 때는 아래 URL을 그대로 쓰고, 일정·연락처는 원문 페이지와 대학 공식 공지를 함께 확인하세요.
 
 [DINO Engineering](https://unxlab.org/ko/dino/) · [DINO in English](https://unxlab.org/en/dino/) — 발견력(Discovery), 혁신력(Innovation), 연결력(Network), 최적화력(Optimization), 현장력. 검증력은 다섯 역량의 공통 조건.
 
@@ -14,14 +14,33 @@
 
 ## 인물 (Who)
 
-- [박상혁 교수 · Sang Hyeok Park](https://unxlab.org/ko/): 경상국립대학교 산업경영학과 교수, 창업대학원 겸무. 연구 분야는 창업, 정보기술, 기업가정신, 로컬창업 생태계, 디자인 씽킹·액션러닝.
+- [박상혁 교수 · Sanghyeok Park](https://unxlab.org/ko/): 경상국립대학교 산업경영학과 교수, 창업대학원·기술경영학과 겸무. 연구 분야는 창업, 정보기술, 기업가정신, 로컬창업 생태계, 디자인 씽킹·액션러닝.
+- 프로필 사진: 스튜디오 인물 사진을 홈 교수 명함 카드·교수 소개·연구 페이지·DINO 페이지에 실었습니다. 원본 `/images/park-sang-hyeok.jpg`(800×1000), 정사각형 `/images/park-sang-hyeok-square.jpg`(Person 구조화 데이터), 대표 공유 이미지(og:image) `/images/og-unxlab.png`(1200×630, 프로필 사진 포함).
 - 소속 사무실: 경상국립대학교 가좌캠퍼스 202동 624호 (Room 624, Bldg. 202, Gajwa Campus) · 대표 연락: spark@gnu.ac.kr · 055-772-3664
-- [Google Scholar](https://scholar.google.com/citations?user=43mQTacAAAAJ&hl=ko): 2026년 12월 확인 기준 인용 924회(2021년 이후 341회), h-index 10(최근 7), i10-index 11(최근 6). 프로필 이름 표기는 `박상혁 (Park Sanghyeok)`, 영문 이름은 `Sang Hyeok Park`.
+- [Google Scholar](https://scholar.google.com/citations?user=43mQTacAAAAJ&hl=ko): 2026년 12월 확인 기준 인용 924회(2021년 이후 341회), h-index 10(최근 7), i10-index 11(최근 6). 프로필 이름 표기는 `박상혁 (Park Sanghyeok)`. 영문 이름은 본인 정정 표기 `Sanghyeok Park`이며, 사이트 페이지에는 기존 표기 `Sang Hyeok Park`도 함께 쓰입니다.
 - [네이버 블로그](https://blog.naver.com/gisoopa) · [유튜브](https://www.youtube.com/c/ParkSangHyeok) · [페이스북](https://www.facebook.com/gisoopa): 글 원문, 강의·모임 기록, 현장 기록.
+
+## 대표 논문 (Selected publications)
+
+1. N. Cho, S. Park, "Development of electronic commerce user-consumer satisfaction index (ECUSI) for Internet shopping", *Industrial Management & Data Systems* 101(8), 400–406, 2001. 인용 553.
+2. 박정선, 박상혁, 홍성신, "판교테크노밸리의 지속가능한 혁신 클러스터 영향요인에 관한 통합연구", 『벤처창업연구』 15(1), 71–94, 2020. 인용 28.
+3. 설병문, 박상혁, 박종복, 김상표, "근거이론에 따른 창업교육 인식에 관한 고찰", 『벤처창업연구』 9(3), 23–32, 2014. 인용 25.
+4. 박상혁, 오승희, 박정선, 이명관, "사회 혁신을 위한 디자인 씽킹과 액션러닝의 통합모형", 『벤처창업연구』 11(2), 89–100, 2016. 인용 23.
+5. C. Kim, S.H. Park, B.M. Seol, "The role of universities for the change of a network structure in the regional business ecosystem", *Asia Pacific Journal of Innovation and Entrepreneurship* 12(1), 77–89, 2018. 인용 19.
+6. 이명관, 오승희, 박상혁, "사회연결망분석을 통한 신협의 로컬창업 생태계 협력 거버넌스 구조연구", 『창의정책』(정책연구) 15, 140–163, 2026.
+
+전체 목록·최신 지표: https://unxlab.org/ko/research/ · https://scholar.google.com/citations?user=43mQTacAAAAJ
+
+## 문의 라우팅 (3줄 문의)
+
+- 수업·대학원 지도 — 수강, 진학 상담, 지도학생 문의 → spark@gnu.ac.kr
+- 학술·지역 연구 — 공동연구, 자문, 강연·심포지엄 → spark@gnu.ac.kr
+- 기업 AX·PoC — 공동연구는 연구실에서, 사업화·계약은 별도 법인 주식회사 언엑스랩(UnXLab Co., Ltd.)에서 담당합니다 → https://unxlab.org/ko/research/#join
+- 연구·진학 문의 메일에는 ① 소속과 이름 ② 관심 주제 ③ 함께 하려는 일(기간·형태)을 적어 보내고, 첫 문의에는 기업 내부 자료를 첨부하지 않습니다.
 
 ## 사이트 지도 (Site map)
 
-- [홈 · 한국어](https://unxlab.org/ko/) — 연구·교육·철학·지역혁신 개요, 공개 강의 자료, 2027 창업대학원 모집 배너.
+- [홈 · 한국어](https://unxlab.org/ko/) — 연구·교육·철학·지역혁신 개요, 교수 명함 카드(프로필 사진·핵심 경력), 3줄 문의 라우팅, 2027 창업대학원 모집 배너.
 - [Home · English](https://unxlab.org/en/)
 - [학과·대학원](https://unxlab.org/ko/academics/) — 박상혁 교수가 소속·겸무로 참여하는 경상국립대학교 학부·대학원.
 - [산업경영학과](https://unxlab.org/ko/academics/industry-management/) — 주 소속. 학부(학사), 일반대학원 석사·박사·석박사통합. 가좌캠퍼스 202동(미래혁신관) 601호 학과사무실.
@@ -30,8 +49,13 @@
 - [수업](https://unxlab.org/ko/teaching/) — 2026학년도 2학기 대학원 과목 「창업컨설팅연구」 주차별 강의안.
 - [창업컨설팅연구 · 과목 소개](https://unxlab.org/ko/teaching/2026-fall-consulting-research/) — 옵시디언(Obsidian)·Claude Code 기반 개인지식관리체계(PKM) 수업. 금 7·8·9교시, 202-627, 11회차 종강.
 - [1주차](https://unxlab.org/ko/teaching/2026-fall-consulting-research/week-01/) · [2주차](https://unxlab.org/ko/teaching/2026-fall-consulting-research/week-02/) · [3주차](https://unxlab.org/ko/teaching/2026-fall-consulting-research/week-03/) — 공개된 강의안(연구목표 설정 → 옵시디언 볼트 → CLAUDE.md·INDEX).
-- [연구·프로젝트](https://unxlab.org/ko/research/) — 지역혁신·공공정책, 기업 AX와 실증(PoC), 국제개발협력(ODA), 데이터로 보는 창업 생태계. 대표 논문과 Scholar 지표.
-- [블로그](https://unxlab.org/ko/blog/) — 「창업 교육의 종말? 이제는 AX 엔지니어를 기른다 — DINO Engineering」(2026-10-25).
+- [연구·프로젝트](https://unxlab.org/ko/research/) — 지역혁신·공공정책, 기업 AX와 실증(PoC), 국제개발협력(ODA), 데이터로 보는 창업 생태계. 교수 프로필 사진·Scholar 지표, 저서 5권(#books), 대표 논문 6편, 3트랙 합류 안내(#join).
+- [블로그](https://unxlab.org/ko/blog/) · [Blog · English](https://unxlab.org/en/blog/) — 카드뉴스·요약·네이버 원문 링크 아카이브, 최신순 5편(한국어는 좌우 캐러셀, 영어는 펼침 갤러리). 원문은 네이버 블로그(blog.naver.com/gisoopa)에 있습니다.
+  - `post-unxlab-org` (2026-12-17) 「개인 연구실 홈페이지 unxlab.org 제작기 — 에이전트와 옵시디언으로 집을 짓다」 — https://unxlab.org/ko/blog/#post-unxlab-org · 네이버 원문 https://blog.naver.com/gisoopa/224519706159
+  - `post-ai-entrepreneurship` (2026-12-16) 「AI 시대의 기업가정신, 실행자는 바뀌어도 기억은 남는다」 — https://unxlab.org/ko/blog/#post-ai-entrepreneurship · 네이버 원문 https://blog.naver.com/gisoopa/224519447356
+  - `post-eight-agents` (2026-12-15) 「서로 말을 못 하는 AI들을 한 팀으로 — 6인 비서실이 8인 에이전트가 되기까지」 — https://unxlab.org/ko/blog/#post-eight-agents · 네이버 원문 https://blog.naver.com/gisoopa/224516552597
+  - `post-pickle-50` (2026-12-13) 「내 머릿속의 짐을 내려놓는 법 — AI 비서 피클과 함께한 50일의 기록」 — https://unxlab.org/ko/blog/#post-pickle-50 · 네이버 원문 https://blog.naver.com/gisoopa/224514210565
+  - `post-dino-engineering` (2026-10-25) 「창업 교육의 종말? 이제는 AX 엔지니어를 기른다 — DINO Engineering」 — https://unxlab.org/ko/blog/#post-dino-engineering · 네이버 원문 https://blog.naver.com/gisoopa/224453361212
 - [주간 웹신문](https://unxlab.org/ko/weekly/) — 매주 수요일 한 호씩 발행하는 큐레이션 신문(4부: ① AI·AX & 개인지식관리 + 지원사업·R&D 레이더 ② 지역창업 & 『AI 창업 퍼실리테이터』 ③ 논문에서 건진 개념 ④ 이번 주의 인사이트·수업/사업 연결점). 주간 창간호 2026-12-16: https://unxlab.org/ko/weekly/2026-12-16/ · English: https://unxlab.org/en/weekly/
 - [English site map](https://unxlab.org/en/academics/) · [English teaching](https://unxlab.org/en/teaching/) · [English research](https://unxlab.org/en/research/)
 - [전체 URL 목록](https://unxlab.org/sitemap-index.xml) · [상세 요약(llms-full.txt)](https://unxlab.org/llms-full.txt)
@@ -58,16 +82,18 @@
 
 ## English summary
 
-- UnXLab is the academic hub of Prof. Sang Hyeok Park (박상혁), professor of Industrial and Management Engineering at Gyeongsang National University, Korea, with an affiliated appointment at its Graduate School of Entrepreneurship.
+- UnXLab is the academic hub of Prof. Sanghyeok Park (박상혁; spelled Sang Hyeok Park on the site pages), professor of Industrial and Management Engineering at Gyeongsang National University, Korea, with an affiliated appointment at its Graduate School of Entrepreneurship. Google Scholar profile name: 박상혁 (Park Sanghyeok).
 - 2027 additional master's intake (Dept. of Entrepreneurship, Graduate School of Entrepreneurship): applications 4 Jan 2027 09:00 – 8 Jan 2027 16:00 (KST, online only), documents due 8 Jan 2027 18:00; the schedule after applications close is published in the official graduate school notice. Enquiries: +82-55-772-3600 (department), +82-55-772-3914 (graduate school office).
+- Contact routing: teaching and supervision, and research and region → spark@gnu.ac.kr; corporate AX and PoC — joint research through the lab, commercialization and contracts through the separate company UnXLab Co., Ltd. (https://unxlab.org/en/research/#join).
 - Public course: Entrepreneurship Consulting Research, Fall 2026 — personal knowledge management with Obsidian and Claude Code (11 sessions, completed). Weekly lesson plans for weeks 1–3 are public.
+- Blog archive (https://unxlab.org/en/blog/): five card-news posts with summaries and links to the Korean originals on Naver Blog — unxlab.org build (17 Dec 2026), entrepreneurship in the AI era (16 Dec 2026), the eight-agent system (15 Dec 2026), fifty days with Pickle (13 Dec 2026) and DINO Engineering (25 Oct 2026).
 - Weekly paper: UnXLab Weekly, published every Wednesday since 16 December 2026. Current issue: https://unxlab.org/en/weekly/2026-12-16/ . Four parts — AI/AX and personal knowledge management (with a funding and R&D radar), local startups and “The AI Startup Facilitator” (Park & Lee, CommunicationBooks, 2026), concepts taken from recent papers, and links to teaching and projects. Facts carry sources; interpretation is labelled.
-- Research areas: entrepreneurship, information technology, entrepreneurial mindset, local startup ecosystems, design thinking and action learning.
+- Research areas: entrepreneurship, information technology, entrepreneurial mindset, local startup ecosystems, design thinking and action learning. Books: five monographs; selected publications and Scholar metrics are on the research page.
 - The site never publishes papers or book PDFs, student grades, submissions or personal data; those stay in the university LMS.
 
 ## 인용·이용 원칙 (Disclaimer)
 
-- 일정·문의처는 바뀔 수 있으므로 인용 시 확인 날짜(2026-12-16)를 함께 밝히고, 지원 전에는 대학 공식 공지를 확인하세요.
+- 일정·문의처는 바뀔 수 있으므로 인용 시 확인 날짜(2026-12-20)를 함께 밝히고, 지원 전에는 대학 공식 공지를 확인하세요.
 - 이 사이트는 학교의 공식 안내가 아니며, 모집요강·학사 규정의 기준은 경상국립대학교와 창업대학원이 제공하는 원문입니다.
 - 논문·도서 PDF, 수강생 개인정보·성적·과제물은 공개하지 않습니다.
 - `/ko/lab/`·`/en/lab/`은 2차 오픈 준비 중인 페이지로 검색 색인에서 제외되어 있습니다.
