@@ -55,6 +55,14 @@ export const site = {
       },
       note: { ko: '강의·모임 기록', en: 'Lectures and archive' },
     },
+    instagram: {
+      label: 'Instagram',
+      url: {
+        ko: 'https://www.instagram.com/gisoopa/',
+        en: 'https://www.instagram.com/gisoopa/',
+      },
+      note: { ko: '카드뉴스·현장 사진', en: 'Card news and field photos' },
+    },
     naverBlog: {
       label: '네이버 블로그',
       labelEn: 'Naver Blog',
