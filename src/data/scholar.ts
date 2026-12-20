@@ -236,4 +236,32 @@ export const books: Book[] = [
       en: 'Puts young people in the regions at the center of a third wave of founding, and sets out seven types of local venture that emerged there.',
     },
   },
+  {
+    published: '2022-03-25', yes24: '108205478', isbn: '9788970937854', width: 877,
+    title: '4차 산업혁명 시대의 경영정보시스템',
+    titleEn: 'Management Information Systems in the Era of the Fourth Industrial Revolution',
+    authors: '노규성, 조남재, 김의창, 남수현, 박상혁, 박성택, 이서령, 최광돈',
+    authorsEn: 'Noh, K. S., Cho, N., Kim, E. C., Nam, S. H., Park, S. H., Park, S. T., Lee, S. R., & Choi, K. D.',
+    publisher: { ko: '광문각', en: 'Kwangmoonkag' },
+    year: '2022',
+    note: {
+      ko: '경영정보학을 처음 배우는 학생을 위한 교재입니다. 디지털 기술이 기업의 경쟁력과 가치 창출에 어떻게 기여하는지를 다룹니다.',
+      en: 'An introductory textbook on management information systems, showing how digital technology contributes to a firm’s competitiveness and value creation.',
+    },
+  },
+  {
+    published: '2020-03-30', yes24: '89400823', isbn: '9791190444071', width: 877,
+    title: '정보시스템 분석 및 설계',
+    subtitle: 'e-Biz 시스템 개발 지침서',
+    titleEn: 'Information Systems Analysis and Design',
+    subtitleEn: 'A guide to developing e-business systems',
+    authors: '정대율, 박상혁, 박기호, 오창규',
+    authorsEn: 'Jeong, D. Y., Park, S. H., Park, K. H., & Oh, C. G.',
+    publisher: { ko: '컴원미디어', en: 'Comone Media' },
+    year: '2020',
+    note: {
+      ko: '시스템 분석가를 준비하는 학습자를 위한 교재입니다. 구조적 분석·설계 기법을 중심으로 정보공학, 객체지향, 웹 기반 개발 방법론을 함께 다룹니다.',
+      en: 'A textbook for future systems analysts, centered on structured analysis and design and also covering information engineering, object-oriented and web-based development methods.',
+    },
+  },
 ];

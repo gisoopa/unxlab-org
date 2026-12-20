@@ -6,7 +6,7 @@
 
 [DINO Engineering](https://unxlab.org/ko/dino/) · [DINO in English](https://unxlab.org/en/dino/) — 발견력(Discovery), 혁신력(Innovation), 연결력(Network), 최적화력(Optimization), 현장력. 검증력은 다섯 역량의 공통 조건.
 
-[주요 저서](https://unxlab.org/ko/research/#books) — 로컬은 완성되지 않는다(2026), 관계기업, 기부로 지역을 만나다(2026), AI 창업 퍼실리테이터(2026), 지브라와 유니콘(2025), 제3의 창업 시대(2022).
+[주요 저서](https://unxlab.org/ko/research/#books) — 로컬은 완성되지 않는다(2026), 관계기업, 기부로 지역을 만나다(2026), AI 창업 퍼실리테이터(2026), 지브라와 유니콘(2025), 제3의 창업 시대(2022), 4차 산업혁명 시대의 경영정보시스템(2022), 정보시스템 분석 및 설계(2020).
 
 박상혁 교수는 경영정보시스템(MIS)을 전공하고 LG CNS에서 근무했습니다.
 
