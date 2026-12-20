@@ -39,6 +39,15 @@ export const site = {
       },
       note: { ko: '논문·인용 지표', en: 'Papers and citations' },
     },
+    orcid: {
+      label: 'ORCID',
+      id: '0009-0001-3992-2577',
+      url: {
+        ko: 'https://orcid.org/0009-0001-3992-2577',
+        en: 'https://orcid.org/0009-0001-3992-2577',
+      },
+      note: { ko: '연구자 식별번호', en: 'Researcher identifier' },
+    },
     facebook: {
       label: 'Facebook',
       url: {

@@ -18,6 +18,7 @@
 - 프로필 사진: 스튜디오 인물 사진을 홈 교수 명함 카드·교수 소개·연구 페이지·DINO 페이지에 실었습니다. 원본 `/images/park-sang-hyeok.jpg`(800×1000), 정사각형 `/images/park-sang-hyeok-square.jpg`(Person 구조화 데이터), 대표 공유 이미지(og:image) `/images/og-unxlab.png`(1200×630, 프로필 사진 포함).
 - 소속 사무실: 경상국립대학교 가좌캠퍼스 202동 624호 (Room 624, Bldg. 202, Gajwa Campus) · 대표 연락: spark@gnu.ac.kr · 055-772-3664
 - [Google Scholar](https://scholar.google.com/citations?user=43mQTacAAAAJ&hl=ko): 2026년 12월 확인 기준 인용 924회(2021년 이후 341회), h-index 10(최근 7), i10-index 11(최근 6). 프로필 이름 표기는 `박상혁 (Park Sanghyeok)`. 영문 이름은 본인 정정 표기 `Sanghyeok Park`이며, 사이트 페이지에는 기존 표기 `Sang Hyeok Park`도 함께 쓰입니다.
+- [ORCID](https://orcid.org/0009-0001-3992-2577): 연구자 식별번호 0009-0001-3992-2577.
 - [네이버 블로그](https://blog.naver.com/gisoopa) · [유튜브](https://www.youtube.com/c/ParkSangHyeok) · [페이스북](https://www.facebook.com/gisoopa): 글 원문, 강의·모임 기록, 현장 기록.
 
 ## 대표 논문 (Selected publications)
