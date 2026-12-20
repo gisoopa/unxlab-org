@@ -6,11 +6,11 @@ export const site = {
   name: 'UnXLab',
   fullName: {
     ko: 'UnXLab · 박상혁 연구실',
-    en: 'UnXLab · Sang Hyeok Park Lab',
+    en: 'UnXLab · Sanghyeok Park Lab',
   },
   professor: {
     ko: '박상혁',
-    en: 'Sang Hyeok Park',
+    en: 'Sanghyeok Park',
     /** 영문 학위 표기 — 교수 카드·구조화 데이터에 함께 씁니다. */
     degree: { ko: '경영학 박사', en: 'Ph.D. in Business Administration' },
     /** 첫 화면 교수 카드에 그대로 들어가는 핵심 경력 3~4줄 */

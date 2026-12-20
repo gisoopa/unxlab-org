@@ -4,7 +4,7 @@ title: "Entrepreneurship Consulting Research, Fall 2026 — Personal Knowledge M
 code: Fri 7–9 · Room 202-627
 semester: Fall 2026
 status: Completed · 11 sessions
-instructor: Sang Hyeok Park
+instructor: Sanghyeok Park
 summary: A graduate course in which students build their own research space with Obsidian and Claude Code, turn what they read into C·P·E notes, and carry that structure through to a research question and a research proposal.
 isSample: false
 assessment:

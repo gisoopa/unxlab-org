@@ -55,7 +55,7 @@ const ui = {
       ecosystem: '생태계',
       university: '대학',
       principle: '논문·도서 PDF 직접 배포, 과제 제출, 성적, 수강생 개인정보는 대학 LMS에만 둡니다.',
-      rights: '© 2026 UnXLab · 박상혁 연구실 (Sang Hyeok Park Lab)',
+      rights: '© 2026 UnXLab · 박상혁 연구실 (Sanghyeok Park Lab)',
     },
     home: {
       eyebrow: '경상국립대학교 · 산업경영학과',
@@ -244,18 +244,18 @@ const ui = {
     },
     footer: {
       separation:
-        'UnXLab.org is the research, teaching and regional-innovation hub of Prof. Sang Hyeok Park at Gyeongsang National University. For-profit technology venturing and AX commercialization are carried out by the separate company UnXLab Co., Ltd. (unxlab.kr).',
+        'UnXLab.org is the research, teaching and regional-innovation hub of Prof. Sanghyeok Park at Gyeongsang National University. For-profit technology venturing and AX commercialization are carried out by the separate company UnXLab Co., Ltd. (unxlab.kr).',
       siteMap: 'Site',
       ecosystem: 'Ecosystem',
       university: 'University',
       principle:
         'PDFs of papers and books, assignment submission, grades and student personal data remain on the university LMS only.',
-      rights: '© 2026 UnXLab · Sang Hyeok Park Lab',
+      rights: '© 2026 UnXLab · Sanghyeok Park Lab',
     },
     home: {
       eyebrow: 'Gyeongsang National University · Dept. of Industrial Management',
       title: 'AI and entrepreneurship for regional and organizational innovation.',
-      lead: 'UnXLab is the research lab of Prof. Sang Hyeok Park at Gyeongsang National University. We study entrepreneurship, AI-driven work transformation (AX) and regional startup ecosystems, and we solve field problems together with students, companies and local institutions through design thinking and action learning.',
+      lead: 'UnXLab is the research lab of Prof. Sanghyeok Park at Gyeongsang National University. We study entrepreneurship, AI-driven work transformation (AX) and regional startup ecosystems, and we solve field problems together with students, companies and local institutions through design thinking and action learning.',
       ctaAdmissions: '2027 graduate admissions',
       ctaWeekly: 'Latest weekly paper',
       ctaTeaching: 'Teaching archive',
@@ -278,7 +278,7 @@ const ui = {
       philosophyLead:
         'Field execution brings Discovery, Innovation, Network and Optimization together. All five capabilities require verification.',
       philosophyMore: 'The three transformations and working principles',
-      aboutTitle: 'Sang Hyeok Park',
+      aboutTitle: 'Sanghyeok Park',
       aboutLead:
         'Prof. Park holds his primary appointment in Industrial Management at Gyeongsang National University, with affiliated appointments at the Graduate School of Entrepreneurship and the Department of Management of Technology. Two decades of research on entrepreneurship and information technology now center on how AI changes the actual work of regional firms and public institutions.',
       aboutMore: 'Full profile and the lab',
@@ -390,7 +390,7 @@ const ui = {
       sources: 'Sources',
       note: 'Editor’s note',
       byline: 'Published by',
-      bylineRole: 'Prof. Sang Hyeok Park · Graduate School of Entrepreneurship, GNU / UnXLab',
+      bylineRole: 'Prof. Sanghyeok Park · Graduate School of Entrepreneurship, GNU / UnXLab',
       newer: 'Next issue',
       older: 'Previous issue',
       empty: 'No issue has been published yet.',

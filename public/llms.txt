@@ -1,6 +1,6 @@
 # UnXLab — 박상혁 연구실 (Sanghyeok Park Lab)
 
-> UnXLab(unxlab.org)은 경상국립대학교 산업경영학과 박상혁 교수(영문 표기 `Sanghyeok Park`, 사이트 페이지 표기 `Sang Hyeok Park`)의 연구·교육·철학과 지역혁신 활동을 한곳에 모은 학술 허브입니다. 학과·대학원 안내, 공개 강의안, 연구 목록, 블로그 카드뉴스 아카이브(6편), 2027학년도 창업대학원 석사과정 추가모집 일정을 담고 있으며, 모든 페이지를 한국어(/ko/)와 영어(/en/)로 제공합니다. UnXLab is the research, teaching and regional-innovation hub of Prof. Sanghyeok Park (spelled Sang Hyeok Park on the site pages) at Gyeongsang National University, Korea; every page exists in Korean and English.
+> UnXLab(unxlab.org)은 경상국립대학교 산업경영학과 박상혁 교수(영문 표기 `Sanghyeok Park`, 여권·이전 표기 `Sang Hyeok Park`)의 연구·교육·철학과 지역혁신 활동을 한곳에 모은 학술 허브입니다. 학과·대학원 안내, 공개 강의안, 연구 목록, 블로그 카드뉴스 아카이브(6편), 2027학년도 창업대학원 석사과정 추가모집 일정을 담고 있으며, 모든 페이지를 한국어(/ko/)와 영어(/en/)로 제공합니다. UnXLab is the research, teaching and regional-innovation hub of Prof. Sanghyeok Park (also written Sang Hyeok Park, as on his passport and earlier pages) at Gyeongsang National University, Korea; every page exists in Korean and English.
 
 이 문서는 2026-12-20 기준 사이트 내용을 정리한 것입니다. 인용할 때는 아래 URL을 그대로 쓰고, 일정·연락처는 원문 페이지와 대학 공식 공지를 함께 확인하세요.
 
@@ -10,14 +10,14 @@
 
 박상혁 교수는 경영정보시스템(MIS)을 전공하고 LG CNS에서 근무했습니다.
 
-[박상혁 교수 소개](https://unxlab.org/ko/professor/) · [Professor Sang Hyeok Park](https://unxlab.org/en/professor/)
+[박상혁 교수 소개](https://unxlab.org/ko/professor/) · [Professor Sanghyeok Park](https://unxlab.org/en/professor/)
 
 ## 인물 (Who)
 
 - [박상혁 교수 · Sanghyeok Park](https://unxlab.org/ko/): 경상국립대학교 산업경영학과 교수, 창업대학원·기술경영학과 겸무. 연구 분야는 창업, 정보기술, 기업가정신, 로컬창업 생태계, 디자인 씽킹·액션러닝.
 - 프로필 사진: 스튜디오 인물 사진을 홈 교수 명함 카드·교수 소개·연구 페이지·DINO 페이지에 실었습니다. 원본 `/images/park-sang-hyeok.jpg`(800×1000), 정사각형 `/images/park-sang-hyeok-square.jpg`(Person 구조화 데이터), 대표 공유 이미지(og:image) `/images/og-unxlab.png`(1200×630, 프로필 사진 포함).
 - 소속 사무실: 경상국립대학교 가좌캠퍼스 202동 624호 (Room 624, Bldg. 202, Gajwa Campus) · 대표 연락: spark@gnu.ac.kr · 055-772-3664
-- [Google Scholar](https://scholar.google.com/citations?user=43mQTacAAAAJ&hl=ko): 2026년 12월 확인 기준 인용 924회(2021년 이후 341회), h-index 10(최근 7), i10-index 11(최근 6). 프로필 이름 표기는 `박상혁 (Park Sanghyeok)`. 영문 이름은 본인 정정 표기 `Sanghyeok Park`이며, 사이트 페이지에는 기존 표기 `Sang Hyeok Park`도 함께 쓰입니다.
+- [Google Scholar](https://scholar.google.com/citations?user=43mQTacAAAAJ&hl=ko): 2026년 12월 확인 기준 인용 924회(2021년 이후 341회), h-index 10(최근 7), i10-index 11(최근 6). 프로필 이름 표기는 `박상혁 (Park Sanghyeok)`. 영문 이름은 `Sanghyeok Park`으로 통일했으며, 여권·이전 표기는 `Sang Hyeok Park`입니다.
 - [ORCID](https://orcid.org/0009-0001-3992-2577): 연구자 식별번호 0009-0001-3992-2577.
 - [네이버 블로그](https://blog.naver.com/gisoopa) · [유튜브](https://www.youtube.com/c/ParkSangHyeok) · [페이스북](https://www.facebook.com/gisoopa): 글 원문, 강의·모임 기록, 현장 기록.
 
@@ -84,7 +84,7 @@
 
 ## English summary
 
-- UnXLab is the academic hub of Prof. Sanghyeok Park (박상혁; spelled Sang Hyeok Park on the site pages), professor of Industrial and Management Engineering at Gyeongsang National University, Korea, with an affiliated appointment at its Graduate School of Entrepreneurship. Google Scholar profile name: 박상혁 (Park Sanghyeok).
+- UnXLab is the academic hub of Prof. Sanghyeok Park (박상혁; also written Sang Hyeok Park, as on his passport and earlier pages), professor of Industrial and Management Engineering at Gyeongsang National University, Korea, with an affiliated appointment at its Graduate School of Entrepreneurship. Google Scholar profile name: 박상혁 (Park Sanghyeok).
 - 2027 additional master's intake (Dept. of Entrepreneurship, Graduate School of Entrepreneurship): applications 4 Jan 2027 09:00 – 8 Jan 2027 16:00 (KST, online only), documents due 8 Jan 2027 18:00; the schedule after applications close is published in the official graduate school notice. Enquiries: +82-55-772-3600 (department), +82-55-772-3914 (graduate school office).
 - Contact routing: teaching and supervision, and research and region → spark@gnu.ac.kr; corporate AX and PoC — joint research through the lab, commercialization and contracts through the separate company UnXLab Co., Ltd. (https://unxlab.org/en/research/#join).
 - Public course: Entrepreneurship Consulting Research, Fall 2026 — personal knowledge management with Obsidian and Claude Code (11 sessions, completed). Weekly lesson plans for weeks 1–3 are public.

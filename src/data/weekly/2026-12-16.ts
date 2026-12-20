@@ -1266,14 +1266,14 @@ export const issue20261216: WeeklyIssue = {
         group: 'Books and papers',
         items: [
           {
-            label: 'Sang Hyeok Park & Lee Myeong-gwan, “The AI Startup Facilitator”, CommunicationBooks, 2026 (AI-mungo series)',
+            label: 'Sanghyeok Park & Lee Myeong-gwan, “The AI Startup Facilitator”, CommunicationBooks, 2026 (AI-mungo series)',
           },
           {
-            label: 'Song In-bang, Sang Hyeok Park, Byun Chung-gyu & Ko Se-wook, “Effects of a generative AI facilitator in generation-mixed local startup education”, Journal of Digital Industry Information 20(4), 2024',
+            label: 'Song In-bang, Sanghyeok Park, Byun Chung-gyu & Ko Se-wook, “Effects of a generative AI facilitator in generation-mixed local startup education”, Journal of Digital Industry Information 20(4), 2024',
             href: 'https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003149536',
           },
           {
-            label: 'Lee Myeong-gwan, Sang Hyeok Park, Byun Chung-gyu & Song In-bang, “An action research on running and improving an AI-based action-learning startup program: the DINO CAMP case”, Journal of the Korean Entrepreneurship Society 21(1), 2026',
+            label: 'Lee Myeong-gwan, Sanghyeok Park, Byun Chung-gyu & Song In-bang, “An action research on running and improving an AI-based action-learning startup program: the DINO CAMP case”, Journal of the Korean Entrepreneurship Society 21(1), 2026',
           },
           {
             label: 'Oh, S. H., & Park, S. H., “The Impact of Generative AI-Based Information Overload and AI Literacy on Individual Innovation Capability”, IEEE Access 14, 122620–122631, 2026',

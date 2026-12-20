@@ -8,7 +8,7 @@ import { langPaths } from '../../lib/content';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const ko = lang === 'ko';
-const name = ko ? '박상혁 교수' : 'Professor Sang Hyeok Park';
+const name = ko ? '박상혁 교수' : 'Professor Sanghyeok Park';
 const intro = ko
   ? '경상국립대학교 산업경영학과에서 창업과 정보기술을 연구하며 창업대학원과 기술경영학과에서 학생들을 가르칩니다.'
   : 'I study entrepreneurship and information technology at Gyeongsang National University, teaching in Industrial Management, Entrepreneurship and Management of Technology.';
@@ -31,7 +31,7 @@ const themes = ko ? [
       <div>
         <p class="eyebrow">UnXLab · {ko ? '연구책임자' : 'Principal Investigator'}</p>
         <h1>{name}</h1>
-        <p class="muted">{ko ? 'Sang Hyeok Park, Ph.D. · 액션러닝 코치' : '박상혁 · Ph.D. in Business Administration · Action Learning Coach'}</p>
+        <p class="muted">{ko ? 'Sanghyeok Park, Ph.D. · 액션러닝 코치' : '박상혁 · Ph.D. in Business Administration · Action Learning Coach'}</p>
         <p class="lede">{intro}</p>
         <dl class="bio">
           <dt>{ko ? '전공' : 'Field'}</dt><dd>{ko ? '경영정보시스템(MIS)' : 'Management Information Systems (MIS)'}</dd>

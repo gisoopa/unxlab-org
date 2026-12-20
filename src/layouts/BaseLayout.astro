@@ -24,7 +24,7 @@ const defaultShareImage = {
   alt:
     lang === 'ko'
       ? 'UnXLab · 박상혁 연구실 — Your Next Transformation'
-      : 'UnXLab · Sang Hyeok Park Lab — Your Next Transformation',
+      : 'UnXLab · Sanghyeok Park Lab — Your Next Transformation',
 };
 const card = Astro.url.pathname.match(/^\/(?:ko|en)\/(professor|research|dino|blog|weekly)(?:\/|$)/)?.[1];
 const image = shareImage ?? (card ? {
@@ -46,7 +46,7 @@ const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: site.professor.en,
-  alternateName: site.professor.ko,
+  alternateName: [site.professor.ko, 'Sang Hyeok Park'],
   jobTitle: lang === 'ko' ? '교수' : 'Professor',
   affiliation: {
     '@type': 'CollegeOrUniversity',

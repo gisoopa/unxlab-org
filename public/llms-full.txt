@@ -10,13 +10,13 @@
 
 박상혁 교수는 경영정보시스템(MIS)을 전공하고 LG CNS에서 근무했습니다.
 
-[박상혁 교수 소개](https://unxlab.org/ko/professor/) · [Professor Sang Hyeok Park](https://unxlab.org/en/professor/)
+[박상혁 교수 소개](https://unxlab.org/ko/professor/) · [Professor Sanghyeok Park](https://unxlab.org/en/professor/)
 
 ## 1. 사이트 정체
 
 | 항목 | 내용 |
 | --- | --- |
-| 이름 | UnXLab · 박상혁 연구실 (Sang Hyeok Park Lab) |
+| 이름 | UnXLab · 박상혁 연구실 (Sanghyeok Park Lab) |
 | 주소 | https://unxlab.org |
 | 성격 | 경상국립대학교 박상혁 교수의 연구·교육·철학과 지역혁신 활동을 모은 학술 허브 |
 | 언어 | 한국어 `/ko/`(기본), English `/en/` — 모든 페이지 이중 언어, `hreflang`으로 상호 연결 |
@@ -24,12 +24,12 @@
 | 공개하지 않는 것 | 논문·도서 PDF, 과제 제출, 성적, 수강생 개인정보 (모두 대학 LMS 안에서만 다룸) |
 | 준비 중 | `/ko/lab/` · `/en/lab/` — 2차 오픈 예정, 검색 색인 제외(noindex) |
 
-## 2. 인물 — 박상혁 (Sang Hyeok Park)
+## 2. 인물 — 박상혁 (Sanghyeok Park)
 
 - 소속: 경상국립대학교 산업경영학과 교수. 창업대학원 겸무.
 - 사무실: 경상국립대학교 가좌캠퍼스 202동(미래혁신관) 624호 — 영문 표기 `Room 624, Bldg. 202, Gajwa Campus, Gyeongsang National University`
 - 이메일: spark@gnu.ac.kr · 전화: 055-772-3664
-- 영문 이름 표기는 `Sang Hyeok Park`, Google Scholar 프로필 이름은 `박상혁 (Park Sanghyeok)`.
+- 영문 이름 표기는 `Sanghyeok Park`(여권·이전 표기 `Sang Hyeok Park`), Google Scholar 프로필 이름은 `박상혁 (Park Sanghyeok)`.
 - 연구 관심 분야: 창업, 정보기술, 기업가정신, 로컬창업 생태계, 디자인 씽킹·액션러닝 (Entrepreneurship, Information technology, Entrepreneurial mindset, Local startup ecosystem, Design thinking & action learning)
 - Google Scholar: https://scholar.google.com/citations?user=43mQTacAAAAJ — 2026년 12월 확인 기준 인용 924회(2021년 이후 341회), h-index 10(최근 7), i10-index 11(최근 6)
 - 외부 프로필: 네이버 블로그 https://blog.naver.com/gisoopa · 유튜브 https://www.youtube.com/c/ParkSangHyeok · 페이스북 https://www.facebook.com/gisoopa

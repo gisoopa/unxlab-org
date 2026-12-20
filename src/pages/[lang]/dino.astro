@@ -7,7 +7,7 @@ export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const ko = lang === 'ko';
 const t = (kr:string,en:string) => ko ? kr : en;
-const description = t('박상혁 교수의 DINO Engineering은 발견력·혁신력·연결력·최적화력·현장력으로 현장 문제를 해결하는 교육과 연구 방법입니다. 창업과 기업 AI 전환 사례로 적용법을 살펴보세요.', 'Explore how Prof. Sang Hyeok Park teaches discovery, innovation, network, optimization and field execution through entrepreneurship and AI projects.');
+const description = t('박상혁 교수의 DINO Engineering은 발견력·혁신력·연결력·최적화력·현장력으로 현장 문제를 해결하는 교육과 연구 방법입니다. 창업과 기업 AI 전환 사례로 적용법을 살펴보세요.', 'Explore how Prof. Sanghyeok Park teaches discovery, innovation, network, optimization and field execution through entrepreneurship and AI projects.');
 const capabilities = [
   ['D','Discovery',t('발견력','Find the problem'),t('누가 어디에서 막히는가?', 'Where do people get stuck?'),t('현장을 관찰하고 당사자에게 묻습니다. 인터뷰에서 나온 설명을 실제 업무 기록과 대조해 문제를 한 문장으로 씁니다.', 'Observe the work and talk to the people doing it. Compare their accounts with records and write a one-sentence problem statement.'),t('근거가 담긴 문제 정의서','Evidence-based problem statement')],
   ['I','Innovation',t('혁신력','Test an idea'),t('가장 작게 시험할 방법은 무엇인가?', 'What is the smallest useful test?'),t('고객이 직접 써 볼 수 있는 첫 버전을 만듭니다. 한 가지 가설을 고르고 무엇을 관찰하면 판단을 바꿀지 정합니다.', 'Build a first version customers can use. Pick one assumption and decide which observation would change your mind.'),t('시제품과 검증 기준','Prototype and test criteria')],
@@ -26,7 +26,7 @@ const examples = ko ? [
 
 const card='/images/blog/ai-entrepreneurship/card_02.png';
 const portrait='/images/park-sang-hyeok.jpg';
-const title='DINO Engineering | '+ t('박상혁 교수의 현장 문제해결 방법론','Field problem solving with Prof. Sang Hyeok Park');
+const title='DINO Engineering | '+ t('박상혁 교수의 현장 문제해결 방법론','Field problem solving with Prof. Sanghyeok Park');
 ---
 <BaseLayout lang={lang} title={title} description={description}>
   <section class="intro">
@@ -43,7 +43,7 @@ const title='DINO Engineering | '+ t('박상혁 교수의 현장 문제해결 �
       </div>
       <figure class="portrait">
         <a href={portrait} target="_blank" rel="noopener"><img src={portrait} width="800" height="1000" alt={t('박상혁 교수 사진 원본 보기','Open full portrait of Prof. Park')} /></a>
-        <figcaption><a href={'/'+lang+'/professor/'}>{t('박상혁 교수','Sang Hyeok Park, Ph.D.')} →</a><span>{t('경상국립대학교','GNU')} · UnXLab</span></figcaption>
+        <figcaption><a href={'/'+lang+'/professor/'}>{t('박상혁 교수','Sanghyeok Park, Ph.D.')} →</a><span>{t('경상국립대학교','GNU')} · UnXLab</span></figcaption>
       </figure>
     </div>
   </section>

@@ -16,7 +16,7 @@
  *    — 교보문고·국립청소년정책연구원 서지(ISBN 9791197529078, 2022-04-20)
  *
  * 영문 표기 원칙
- *  · 지은이 영문 이름은 `Park, S. H.`(사이트 표기 Sang Hyeok Park)처럼 성·이니셜로 적습니다.
+ *  · 지은이 영문 이름은 `Park, S. H.`(사이트 표기 Sanghyeok Park)처럼 성·이니셜로 적습니다.
  *  · 한국어 논문의 제목·학술지명은 이 페이지를 위해 옮긴 것이며, 공식 영문 제목이 아닙니다.
  *    (화면 하단에 그 사실을 한 줄로 밝힙니다.)
  */
@@ -59,7 +59,7 @@ export const scholar = {
   url: 'https://scholar.google.com/citations?user=43mQTacAAAAJ',
   label: 'Google Scholar',
   profileName: '박상혁 (Park Sanghyeok)',
-  profileNameEn: 'Sang Hyeok Park',
+  profileNameEn: 'Sanghyeok Park',
   checked: { ko: '2026년 12월 확인', en: 'checked Dec 2026' },
   interests: {
     ko: ['창업', '정보기술', '기업가정신', '로컬창업 생태계', '디자인 씽킹·액션러닝'],
