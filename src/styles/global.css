@@ -2034,7 +2034,7 @@ a.card:hover {
 .deck__slide img {
   width: 100%;
   height: auto;
-  aspect-ratio: 1080 / 1350;
+  aspect-ratio: auto 1080 / 1350;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   background: var(--navy);
@@ -2158,7 +2158,7 @@ a.card:hover {
 .deck-gallery__item img {
   width: 100%;
   height: auto;
-  aspect-ratio: 1080 / 1350;
+  aspect-ratio: auto 1080 / 1350;
   transition: transform 0.22s ease;
 }
 
