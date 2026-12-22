@@ -116,7 +116,31 @@ const videoSchema = {
   mainEntityOfPage: canonical,
 };
 
-const extraSchemas = isEntrepreneurship ? [programSchema, faqSchema, videoSchema] : undefined;
+/**
+ * AI 음성 복제 쇼츠(A안) 구조화 데이터 — 화면 임베드와 같은 영상(gsb2027.promoVideoAi).
+ */
+const videoAiSchema = {
+  '@type': 'VideoObject',
+  '@id': `${canonical}#${gsb2027.anchor}-video-ai`,
+  name: gsb2027.promoVideoAi.title,
+  description: gsb2027.promoVideoAi.description[lang],
+  thumbnailUrl: gsb2027.promoVideoAi.thumbnailUrl,
+  uploadDate: gsb2027.promoVideoAi.uploadDate,
+  duration: gsb2027.promoVideoAi.duration,
+  embedUrl: gsb2027.promoVideoAi.schemaEmbedUrl,
+  contentUrl: gsb2027.promoVideoAi.watchUrl,
+  url: gsb2027.promoVideoAi.watchUrl,
+  inLanguage: 'ko-KR',
+  creator: {
+    '@type': 'Person',
+    name: site.professor[lang],
+    alternateName: lang === 'ko' ? site.professor.en : site.professor.ko,
+    sameAs: 'https://www.youtube.com/@ParkSangHyeok',
+  },
+  mainEntityOfPage: canonical,
+};
+
+const extraSchemas = isEntrepreneurship ? [programSchema, faqSchema, videoSchema, videoAiSchema] : undefined;
 ---
 
 <BaseLayout lang={lang} title={title} description={description} shareImage={shareImage} extraSchemas={extraSchemas}>

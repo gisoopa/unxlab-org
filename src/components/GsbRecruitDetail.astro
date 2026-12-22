@@ -131,6 +131,36 @@ const programLinks = [
     </div>
   </section>
 
+  <section class="recruit-video" aria-labelledby="gsb-2027-video-ai-title">
+    <figure class="recruit-video__figure">
+      <div class="recruit-video__frame">
+        <iframe
+          src={gsb2027.promoVideoAi.embedUrl}
+          title={ko
+            ? '이 목소리, AI입니다 — 경상국립대 창업대학원 2027 추가모집 유튜브 쇼츠'
+            : 'YouTube Short: This Voice Is AI — 2027 additional intake, Graduate School of Entrepreneurship'}
+          loading="lazy"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
+      </div>
+      <figcaption>{gsb2027.promoVideoAi.label[lang]}</figcaption>
+    </figure>
+    <div class="recruit-video__text">
+      <p class="card__kicker">
+        <span>{gsb2027.promoVideoAi.sectionTitle[lang]}</span>
+        <span>{ko ? '45초' : '45 sec'}</span>
+      </p>
+      <h3 id="gsb-2027-video-ai-title">{gsb2027.promoVideoAi.heading[lang]}</h3>
+      <p>{gsb2027.promoVideoAi.lead[lang]}</p>
+      <p class="recruit-video__link">
+        <a href={gsb2027.promoVideoAi.watchUrl} rel="noopener" target="_blank">
+          {gsb2027.promoVideoAi.linkLabel[lang]} ↗
+        </a>
+      </p>
+    </div>
+  </section>
+
   <div>
     <div class="recruit-detail__body" id="documents" style="scroll-margin-top:6rem">
       <h3>{gsb2027.scheduleTitle[lang]}</h3>
