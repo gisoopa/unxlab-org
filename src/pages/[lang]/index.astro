@@ -285,6 +285,21 @@ const contactRoutes = ko
     )
   }
 
+  <section class="section section--tight" id="rnd-map" aria-labelledby="rndmap-title">
+    <div class="container">
+      <a class="rnd-banner" href="/ko/rnd-map-2027/">
+        <span class="rnd-banner__kicker">{ko ? '2027 R&D 기회지도 · 공개' : '2027 Korean R&D opportunity map'}</span>
+        <h2 id="rndmap-title">{ko ? '2027 정부 R&D 기회지도' : '2027 Government R&D Opportunity Map'}</h2>
+        <p class="rnd-banner__line">
+          {ko
+            ? '산업부·중기부 통합공고 122개 세부사업 검색 · 기회지도 8종'
+            : 'Search 122 R&D programmes · 8 opportunity-map posters (Korean)'}
+        </p>
+        <span class="rnd-banner__cta">{ko ? '기회지도 열기 →' : 'Open the map →'}</span>
+      </a>
+    </div>
+  </section>
+
   <section class="section section--tinted" id="research" aria-labelledby="research-title">
     <div class="container">
       <div class="section-head">
@@ -523,4 +538,13 @@ const contactRoutes = ko
  .covers img{display:block;width:100%;height:auto;box-shadow:0 4px 12px #11263322}
  summary{cursor:pointer;color:var(--teal)}
  @media(max-width:680px){.section{padding-block:1.8rem}.id-card__lines,.metric-line,.news-card .card__text{display:none}.covers{grid-template-columns:repeat(3,1fr);gap:1rem}}
+/* 2027 R&D 기회지도 배너 */
+ .rnd-banner{position:relative;display:grid;gap:.2rem;padding:1.35rem 1.5rem;border-radius:var(--radius);background:linear-gradient(120deg,#0c1a2b 0%,#123a6b 58%,#1a4f9c 100%);color:#fff;text-decoration:none;box-shadow:var(--shadow);overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
+ .rnd-banner:hover{transform:translateY(-2px);box-shadow:0 16px 34px -18px rgba(12,26,43,.55)}
+ .rnd-banner::after{content:"";position:absolute;right:-40px;top:-70px;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#5aa0ff66,transparent 70%);pointer-events:none}
+ .rnd-banner__kicker{font-size:.76rem;font-weight:700;letter-spacing:.09em;color:#9cc4ff;text-transform:uppercase}
+ .rnd-banner h2{font-size:clamp(1.3rem,2.4vw,1.78rem);font-weight:800;letter-spacing:-.03em;margin:0;color:#fff}
+ .rnd-banner__line{color:#dbe7fb;font-size:.98rem;margin:0}
+ .rnd-banner__cta{margin-top:.5rem;font-weight:700;color:#ffe08a;font-size:.95rem}
+ @media(max-width:680px){.rnd-banner{padding:1.1rem 1.05rem}}
 </style>
