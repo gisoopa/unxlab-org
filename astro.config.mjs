@@ -13,7 +13,7 @@ export default defineConfig({
     mdx(),
     sitemap({
       // public/에 둔 독립 페이지는 자동으로 잡히지 않아 직접 넣음
-      customPages: ['https://unxlab.org/ko/local/'],
+      customPages: ['https://unxlab.org/ko/local/', 'https://unxlab.org/ko/rnd-map-2027/'],
       // 준비 중 페이지·404·옛 주소 리다이렉트는 검색엔진 색인 대상에서 제외
       filter: (page) =>
         !page.includes('/404') && !page.includes('/lab') && !/\/[a-z]{2}\/daily(\/|$)/.test(new URL(page).pathname),
