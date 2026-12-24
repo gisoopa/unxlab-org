@@ -27,8 +27,9 @@ header{background:#fff}
 .bar{height:68px;display:flex;align-items:center;gap:10px}
 .brand{display:inline-flex;align-items:center;gap:10px;font-size:1.35rem;font-weight:850;letter-spacing:-.045em;flex:none}
 .brand img{width:33px;height:33px}
-.lab{font-size:.78rem;font-weight:650;color:#5a7698;border-left:1px solid #d6e1ef;padding-left:12px;margin-left:2px;line-height:1.2;white-space:nowrap;flex:none}
-.lab:hover{color:var(--blue)}
+.lab{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:750;color:#164ad0;background:#eef5ff;border:1px solid #c6daf8;border-radius:999px;padding:5px 11px 5px 9px;margin-left:4px;line-height:1.2;white-space:nowrap;flex:none;transition:background-color .15s,border-color .15s,color .15s}
+.lab:hover{background:#dfeaff;border-color:#9dbcf0;color:#1240b8}
+.lab__arrow{font-weight:700;line-height:1;font-size:.95em}
 nav{margin-left:auto;display:flex;align-items:center;gap:24px;font-size:.975rem}
 nav button{display:inline-flex;align-items:center;gap:7px;font-weight:650}
 nav button:hover{color:var(--blue)}
@@ -229,7 +230,7 @@ footer{background:#f7f9fc;border-top:1px solid #e7edf5;padding:22px 0 26px;font-
 .credit strong{font-weight:800;font-size:.95rem}
 .foot .note{display:flex;gap:7px;align-items:baseline}
 .foot .note svg{width:16px;height:16px;transform:translateY(3px);flex:none}
-.flinks{display:flex;gap:8px;align-items:center;margin-top:4px;font-size:.85rem}
+.flinks{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-top:4px;font-size:.85rem}
 .flinks a{color:#1951cd;font-weight:650}
 .flinks a:hover{text-decoration:underline}
 
@@ -364,12 +365,22 @@ aside h3{font-size:1.15rem;font-weight:800;letter-spacing:-.04em}
   .ptitle{font-size:.8rem}
   .pexp{width:21px;height:21px}
   .pexp svg{width:11px;height:11px}
-  .lab{display:none}
+  .bar{gap:8px}
+  nav{gap:10px}
+  .lab{font-size:.72rem;padding:5px 9px 5px 7px;margin-left:2px;gap:4px}
+}
+@media(max-width:480px){
+  #share span{display:none}
+  #share{padding:7px 9px}
+  .lab{font-size:.7rem;padding:5px 8px 5px 6px}
 }
 @media(max-width:415px){
   .wrap{width:92%}
-  .bar{height:57px}
-  nav{gap:10px}
+  .bar{height:57px;gap:7px}
+  .brand{font-size:1.02rem;gap:5px}
+  .lab{font-size:.67rem;padding:4px 7px 4px 5px;margin-left:2px;gap:3px}
+  nav{gap:8px}
+  nav button{white-space:nowrap}
   nav .outline{padding:7px 9px}
   .lead{max-width:65%}
   .illustration{width:37%;top:-5%}

@@ -295,8 +295,9 @@ hr {
 .nav {
   display: flex;
   align-items: center;
-  gap: 1.35rem;
+  gap: 1rem;
   font-size: 0.94rem;
+  flex-shrink: 0;
 }
 
 .nav__link {
@@ -304,6 +305,7 @@ hr {
   text-decoration: none;
   padding-block: 0.4rem;
   border-bottom: 2px solid transparent;
+  white-space: nowrap;
 }
 
 .nav__link:hover {
@@ -314,6 +316,15 @@ hr {
   color: var(--navy);
   font-weight: 650;
   border-bottom-color: var(--teal);
+}
+
+.nav__link--feature {
+  color: var(--teal);
+  font-weight: 600;
+}
+
+.nav__link--feature:hover {
+  color: #0a544f;
 }
 
 .nav__link--soon {
@@ -330,6 +341,7 @@ hr {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  flex-shrink: 0;
 }
 
 .lang-switch {
@@ -341,6 +353,7 @@ hr {
   font-weight: 650;
   letter-spacing: 0.03em;
   background: var(--surface);
+  white-space: nowrap;
 }
 
 .lang-switch a,
@@ -568,6 +581,18 @@ hr {
 .btn--ghost:hover {
   border-color: var(--navy);
   color: var(--navy);
+}
+
+/* 홈 히어로 — R&D 기회지도 바로가기 (틸 강조 테두리) */
+.btn--rnd {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.btn--rnd:hover {
+  border-color: var(--teal);
+  background: var(--teal-weak);
+  color: #0a544f;
 }
 
 .btn--text {
@@ -2575,7 +2600,7 @@ a.card:hover {
 /* Keep the professor link and the language switch visible on tablets. */
 @media (max-width: 1260px) { .brand__sub { display:none } }
 @media (min-width:901px) and (max-width:1150px) {
-  .nav { gap:.85rem; font-size:.88rem }
+  .nav { gap:.78rem; font-size:.86rem }
 }
 @media(max-width:900px){
   .nav.is-open {max-height:calc(100dvh - var(--header-h));overflow-y:auto}
