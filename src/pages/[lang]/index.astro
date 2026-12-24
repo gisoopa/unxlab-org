@@ -288,16 +288,28 @@ const contactRoutes = ko
 
   <section class="section section--tight" id="rnd-map" aria-labelledby="rndmap-title">
     <div class="container">
-      <a class="rnd-banner" href="/ko/rnd-map-2027/">
-        <span class="rnd-banner__kicker">{ko ? '2027 R&D 기회지도 · 공개' : '2027 Korean R&D opportunity map'}</span>
-        <h2 id="rndmap-title">{ko ? '2027 정부 R&D 기회지도' : '2027 Government R&D Opportunity Map'}</h2>
-        <p class="rnd-banner__line">
-          {ko
-            ? '산업부·중기부 통합공고 122개 세부사업 검색 · 기회지도 8종'
-            : 'Search 122 R&D programmes · 8 opportunity-map posters (Korean)'}
-        </p>
-        <span class="rnd-banner__cta">{ko ? '기회지도 열기 →' : 'Open the map →'}</span>
-      </a>
+      <div class="map-banners">
+        <a class="rnd-banner" href="/ko/rnd-map-2027/">
+          <span class="rnd-banner__kicker">{ko ? '2027 R&D 기회지도 · 공개' : '2027 Korean R&D opportunity map'}</span>
+          <h2 id="rndmap-title">{ko ? '2027 정부 R&D 기회지도' : '2027 Government R&D Opportunity Map'}</h2>
+          <p class="rnd-banner__line">
+            {ko
+              ? '산업부·중기부 통합공고 122개 세부사업 검색 · 기회지도 8종'
+              : 'Search 122 R&D programmes · 8 opportunity-map posters (Korean)'}
+          </p>
+          <span class="rnd-banner__cta">{ko ? '기회지도 열기 →' : 'Open the map →'}</span>
+        </a>
+        <a class="rnd-banner rnd-banner--startup" href="/ko/startup-map-2027/">
+          <span class="rnd-banner__kicker">{ko ? '2027 창업지원 기회지도 · 공개' : '2027 Korean startup support map'}</span>
+          <h2 id="startupmap-title">{ko ? '2027 창업지원 기회지도' : '2027 Startup Support Map'}</h2>
+          <p class="rnd-banner__line">
+            {ko
+              ? '중기부·지방정부 창업지원사업 521개 검색 · 기회지도 8종'
+              : 'Search 521 startup support programmes · 8 opportunity-map posters (Korean)'}
+          </p>
+          <span class="rnd-banner__cta">{ko ? '기회지도 열기 →' : 'Open the map →'}</span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -548,4 +560,12 @@ const contactRoutes = ko
  .rnd-banner__line{color:#dbe7fb;font-size:.98rem;margin:0}
  .rnd-banner__cta{margin-top:.5rem;font-weight:700;color:#ffe08a;font-size:.95rem}
  @media(max-width:680px){.rnd-banner{padding:1.1rem 1.05rem}}
+/* 2027 기회지도 2-up (R&D + 창업지원) */
+ .map-banners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:stretch}
+ .map-banners .rnd-banner{height:100%}
+ .rnd-banner--startup{background:linear-gradient(120deg,#063634 0%,#0b5f59 54%,#0f766e 100%)}
+ .rnd-banner--startup::after{background:radial-gradient(circle at 30% 30%,#5eead466,transparent 70%)}
+ .rnd-banner--startup .rnd-banner__kicker{color:#99f6e4}
+ .rnd-banner--startup .rnd-banner__line{color:#d5fbf3}
+ @media(max-width:760px){.map-banners{grid-template-columns:minmax(0,1fr)}}
 </style>

@@ -30,6 +30,13 @@
     try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {}
   }
 
+  /* 시리즈 전환 탭(창업지원 ↔ R&D) 클릭 추적 */
+  $$('.mapswitch a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      track('map_switch', { from: a.getAttribute('data-map-from') || 'rnd', to: a.getAttribute('data-map-to') || 'startup' });
+    });
+  });
+
   /* 창업대학원 2027 추가모집 배너 — 메인 사이트와 같은 admissions_click / interest 이벤트로 연결 */
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[data-admission-metric]') : null;
