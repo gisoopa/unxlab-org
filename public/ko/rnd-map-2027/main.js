@@ -30,6 +30,15 @@
     try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {}
   }
 
+  /* 창업대학원 2027 추가모집 배너 — 메인 사이트와 같은 admissions_click / interest 이벤트로 연결 */
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-admission-metric]') : null;
+    if (!a) return;
+    var action = a.getAttribute('data-admission-metric');
+    track('interest', { action: action, page: location.pathname, language: document.documentElement.lang });
+    track('admissions_click', { action: action });
+  });
+
   /* ---------- poster gallery (8 original posters) ---------- */
   var POSTERS = [
     { key: 'year', hash: 'p-year', dl: '연간', title: '연간 일정 기회지도', sub: '주요 사업 15개 접수 일정',

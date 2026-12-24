@@ -223,6 +223,22 @@ h2 em{font-size:.94em;margin-left:3px;color:var(--blue)}
 .ref-note{margin-top:12px;font-size:.8rem;color:var(--muted);line-height:1.7}
 .ref-copy{font-size:.79rem;color:#7a8ea8;line-height:1.65;padding:0 4px}
 
+/* ---------- 창업대학원 2027 추가모집 banner (slim, above footer) ---------- */
+.gsb{padding:0 0 44px}
+.gsb-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;padding:20px 26px;border:1px solid #cfe0f7;border-radius:20px;background:linear-gradient(108deg,#f1f7ff 0%,#eaf3ff 46%,#d7e9ff 100%);box-shadow:0 10px 28px #1b56c914}
+.gsb-copy{min-width:0}
+.gsb-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:5px 9px;font-size:.8rem;font-weight:650;color:#315f9e}
+.gsb-tag{display:inline-flex;align-items:center;border-radius:999px;background:#f8f0e1;color:#8a5f24;font-size:.75rem;font-weight:750;line-height:1.3;padding:3px 9px;letter-spacing:-.01em}
+.gsb-title{font-size:1.24rem;font-weight:820;letter-spacing:-.045em;line-height:1.3;margin:8px 0 5px}
+.gsb-date{font-size:.9rem;color:#3e536f;line-height:1.6}
+.gsb-date i{display:inline-block;vertical-align:-3px;margin-right:6px}
+.gsb-date svg{display:inline-block;width:16px;height:16px}
+.gsb-date b{color:var(--blue-d);font-weight:750;font-variant-numeric:tabular-nums}
+.gsb-date .nw{white-space:nowrap}
+.gsb-actions{display:flex;flex-wrap:wrap;gap:8px;flex:none}
+.gsb-actions .primary,.gsb-actions .outline{min-height:44px;padding:0 16px;border-radius:11px;font-size:.92rem;white-space:nowrap}
+.gsb-note{margin:9px 4px 0;font-size:.78rem;color:#7a8ea8;line-height:1.6}
+
 /* ---------- footer (single quiet band) ---------- */
 footer{background:#f7f9fc;border-top:1px solid #e7edf5;padding:22px 0 26px;font-size:.9rem;color:#53657d;line-height:1.65}
 .foot{display:grid;gap:3px}
@@ -343,6 +359,13 @@ aside h3{font-size:1.15rem;font-weight:800;letter-spacing:-.04em}
   .ref-box>summary{padding:12px 14px}
   .all-body,.rules-body{padding:12px}
   .ref-copy{padding:0 2px}
+  .gsb{padding:0 0 30px}
+  .gsb-card{flex-direction:column;align-items:stretch;gap:14px;padding:16px;border-radius:18px}
+  .gsb-title{font-size:1.1rem;margin:7px 0 4px}
+  .gsb-date{font-size:.85rem}
+  .gsb-actions{flex-direction:column;gap:7px}
+  .gsb-actions a{width:100%}
+  .gsb-note{margin:8px 2px 0;font-size:.75rem}
   #viewer[open]{width:100%;height:100dvh;border-radius:0}
   .content{display:block;overflow:auto}
   .frame{overflow-x:auto;overflow-y:hidden;overscroll-behavior:auto}
