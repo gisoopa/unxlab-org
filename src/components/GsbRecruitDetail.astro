@@ -9,6 +9,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const ko = lang === 'ko';
+const mapVideos = [gsb2027.mapVideoRnd, gsb2027.mapVideoStartup];
 const programLinks = [
   {
     title: { ko: '창업학과 소개', en: 'About the department' },
@@ -101,6 +102,50 @@ const programLinks = [
     <a data-notice-only href={gsb2027.officialNoticeUrl} data-admission-metric="notice">{ko ? '공식 모집요강' : 'Official notice'} ↗</a>
     <a hidden data-apply-link href={gsb2027.applyUrl} data-admission-metric="apply">{ko ? '원서접수' : 'Apply online'} ↗</a>
   </nav>
+  <section class="recruit-maps" aria-labelledby="gsb-2027-maps-title">
+    <div class="recruit-maps__head">
+      <p class="card__kicker">
+        <span>{gsb2027.mapShorts.kicker[lang]}</span>
+      </p>
+      <h3 id="gsb-2027-maps-title">{gsb2027.mapShorts.heading[lang]}</h3>
+      <p>{gsb2027.mapShorts.lead[lang]}</p>
+    </div>
+    <div class="recruit-maps__grid">
+      {mapVideos.map((video) => (
+        <section class="recruit-video recruit-video--card" aria-labelledby={`gsb-2027-${video.key}-title`}>
+          <figure class="recruit-video__figure">
+            <div class="recruit-video__frame">
+              <iframe
+                src={video.embedUrl}
+                title={video.iframeTitle[lang]}
+                loading="lazy"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen></iframe>
+            </div>
+            <figcaption>{video.label[lang]}</figcaption>
+          </figure>
+          <div class="recruit-video__text">
+            <p class="card__kicker">
+              <span>{video.sectionTitle[lang]}</span>
+              <span>{video.runtime[lang]}</span>
+            </p>
+            <h4 id={`gsb-2027-${video.key}-title`}>{video.heading[lang]}</h4>
+            <p>{video.lead[lang]}</p>
+            <p class="recruit-video__link">
+              <a href={video.watchUrl} rel="noopener" target="_blank">
+                {video.linkLabel[lang]} ↗
+              </a>
+            </p>
+            <p class="recruit-video__link">
+              <a href={video.mapHref}>{video.mapLinkLabel[lang]} →</a>
+            </p>
+          </div>
+        </section>
+      ))}
+    </div>
+  </section>
+
   <section class="recruit-video" aria-labelledby="gsb-2027-video-title">
     <figure class="recruit-video__figure">
       <div class="recruit-video__frame">
@@ -262,6 +307,34 @@ const programLinks = [
   .recruit-guide__links a, .recruit-sample__links a { text-decoration: underline; text-underline-offset: .18em; }
   .recruit-guide__links span { display: block; margin-top: .15rem; font-size: .875rem; }
   .recruit-sample__links { display: flex; flex-wrap: wrap; gap: .5rem 1.15rem; }
+
+  /* 2027 기회지도 쇼츠 1탄·2탄 — 기존 recruit-video 컴포넌트를 카드(영상 위·설명 아래)로 재사용해 나란히 배치 */
+  .recruit-maps { margin: 0 0 1.5rem; }
+  .recruit-maps__head { margin: 0 0 1rem; }
+  .recruit-maps__head .card__kicker { margin: 0 0 .4rem; }
+  .recruit-maps__head h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
+  .recruit-maps__head p:not(.card__kicker) { margin: 0; }
+  .recruit-maps__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  @media (min-width: 40rem) {
+    .recruit-maps__grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+  }
+  .recruit-video.recruit-video--card {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+  }
+  .recruit-video--card .recruit-video__figure {
+    justify-self: stretch;
+    max-width: 360px;
+    margin-inline: auto;
+  }
+  .recruit-video--card .recruit-video__figure figcaption { text-align: center; }
+  .recruit-video--card .recruit-video__text { align-self: start; }
+  .recruit-video--card .recruit-video__text h4 { margin: 0 0 .5rem; font-size: 1.05rem; }
+  .recruit-video--card .recruit-video__text p:last-child { margin-bottom: 0; }
 
   /* 모집 홍보 쇼츠 — 세로형(9:16) 임베드: 모바일은 폭 360px까지 가운데, 데스크톱은 왼쪽 열에 고정 */
   .recruit-video {

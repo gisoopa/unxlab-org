@@ -140,7 +140,34 @@ const videoAiSchema = {
   mainEntityOfPage: canonical,
 };
 
-const extraSchemas = isEntrepreneurship ? [programSchema, faqSchema, videoSchema, videoAiSchema] : undefined;
+/**
+ * 2027 기회지도 쇼츠 1탄·2탄 — 화면 임베드와 같은 영상(gsb2027.mapVideoRnd · mapVideoStartup).
+ * 제목은 유튜브에 실제로 올라간 제목을 그대로 쓰고, 설명만 국·영문으로 나눔니다.
+ */
+const mapVideoSchemas = [gsb2027.mapVideoRnd, gsb2027.mapVideoStartup].map((video) => ({
+  '@type': 'VideoObject',
+  '@id': `${canonical}#${gsb2027.anchor}-video-${video.key}`,
+  name: video.title,
+  description: video.description[lang],
+  thumbnailUrl: video.thumbnailUrl,
+  uploadDate: video.uploadDate,
+  duration: video.duration,
+  embedUrl: video.schemaEmbedUrl,
+  contentUrl: video.watchUrl,
+  url: video.watchUrl,
+  inLanguage: 'ko-KR',
+  creator: {
+    '@type': 'Person',
+    name: site.professor[lang],
+    alternateName: lang === 'ko' ? site.professor.en : site.professor.ko,
+    sameAs: 'https://www.youtube.com/@ParkSangHyeok',
+  },
+  mainEntityOfPage: canonical,
+}));
+
+const extraSchemas = isEntrepreneurship
+  ? [programSchema, faqSchema, videoSchema, videoAiSchema, ...mapVideoSchemas]
+  : undefined;
 ---
 
 <BaseLayout lang={lang} title={title} description={description} shareImage={shareImage} extraSchemas={extraSchemas}>
