@@ -40,7 +40,7 @@ const facts = [
 ];
 
 const title = isEntrepreneurship
-  ? gsb2027.title[lang]
+  ? gsb2027.seoTitle[lang]
   : `${data.title} · ${lang === 'ko' ? 'UnXLab 박상혁 연구실' : 'UnXLab'}`;
 const description = isEntrepreneurship ? gsb2027.shareDescription[lang] : data.summary;
 const shareImage = isEntrepreneurship ? {
@@ -172,9 +172,11 @@ const extraSchemas = isEntrepreneurship
 
 <BaseLayout lang={lang} title={title} description={description} shareImage={shareImage} extraSchemas={extraSchemas}>
   <PageHead
-    title={data.title}
+    title={isEntrepreneurship && lang === 'ko' ? '경상국립대 창업대학원 2027학년도 추가모집' : data.title}
     lede={isEntrepreneurship ? gsb2027.programSummary[lang] : data.summary}
     eyebrow={lang === 'ko' ? data.titleEn : 'Academics'}
+    points={isEntrepreneurship && lang === 'ko' ? [...gsb2027.heroKeys.ko] : undefined}
+    longTitle={isEntrepreneurship && lang === 'ko'}
     crumbs={[
       { label: lang === 'ko' ? '홈' : 'Home', href: localePath(lang) },
       { label: T.academics.title, href: localePath(lang, 'academics') },

@@ -21,6 +21,8 @@ const siteLinks = [
   { label: T.nav.weekly, href: localePath(lang, 'weekly') },
   { label: T.nav.rndMap, href: '/ko/rnd-map-2027/' },
   { label: T.nav.blog, href: localePath(lang, 'blog') },
+  // 로컬탐방기 — 한국어 전용 독립 페이지(public/ko/local/index.html)
+  ...(lang === 'ko' ? [{ label: '로컬탐방기', href: '/ko/local/' }] : []),
   { label: T.nav.lab, href: localePath(lang, 'lab') },
 ];
 

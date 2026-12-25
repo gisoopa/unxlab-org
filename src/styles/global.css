@@ -1268,8 +1268,49 @@ a.card:hover {
   margin-bottom: 0.5rem;
 }
 
+/* 긴 제목(H1) — 기존 균형을 해치지 않도록 한 단계만 작게 */
+.page-head h1.h1--long {
+  font-size: clamp(1.8rem, 1.15rem + 2.5vw, 2.72rem);
+  letter-spacing: -0.032em;
+}
+
 .page-head .lede {
   max-width: 64ch;
+}
+
+/* 페이지 머리말 아래 3줄 요약 — 핵심 문장을 정적으로 노출(검색·AI 봇 대응) */
+.page-head__keys {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.3rem;
+  max-width: 66ch;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.page-head__keys li {
+  position: relative;
+  padding-left: 1rem;
+}
+
+.page-head__keys li::before {
+  content: '';
+  position: absolute;
+  left: 0.08rem;
+  top: 0.62em;
+  width: 0.34rem;
+  height: 0.34rem;
+  border-radius: 50%;
+  background: var(--teal);
+}
+
+@media (max-width: 640px) {
+  .page-head__keys {
+    font-size: 0.9rem;
+  }
 }
 
 .crumbs {

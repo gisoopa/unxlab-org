@@ -46,6 +46,11 @@ nav button:hover{color:var(--blue)}
 h1{font-size:clamp(2.6rem,4.25vw,3.55rem);font-weight:850;letter-spacing:-.055em;line-height:1.16;margin:14px 0 12px}
 em{font-style:normal;color:var(--blue)}
 .lead{font-size:1.15rem;line-height:1.55;color:#35605a;font-weight:500}
+/* 상단 3줄 요약 — H1 아래 핵심 문장 (검색·AI 봇이 읽는 정적 텍스트) */
+.hero-keys{list-style:none;margin:13px 0 0;padding:0;display:grid;gap:3px;max-width:min(100%,650px);font-size:.93rem;line-height:1.52;color:#2c6e66;font-weight:500;letter-spacing:-.03em}
+.hero-keys li{position:relative;padding-left:13px}
+.hero-keys li:before{content:"";position:absolute;left:1px;top:.64em;width:5px;height:5px;border-radius:50%;background:#14b8a6}
+.intro .hero-keys + .primary{margin-top:18px}
 .primary{color:#fff;background:var(--blue);padding:0 21px;min-height:48px;border-radius:11px;box-shadow:0 4px 10px #0f766e1c;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:650;transition:.18s}
 .primary:hover{background:#0b5f59;color:#fff}
 .intro .primary{margin-top:24px;min-height:50px;font-size:1.04rem;gap:9px}
@@ -224,6 +229,15 @@ h2 em{font-size:.94em;margin-left:3px;color:var(--blue)}
 .rate-list strong{color:var(--blue)}
 .ref-note{margin-top:12px;font-size:.8rem;color:var(--muted);line-height:1.7}
 .ref-copy{font-size:.79rem;color:#7a9a94;line-height:1.65;padding:0 4px}
+/* 정적 전체 목록 표 — JS를 실행하지 않는 크롤러·AI 봇용 (접힘 details 안) */
+.static-body{border-top:1px solid var(--line-2);padding:12px 14px 16px}
+.static-note{margin:0 0 10px;font-size:.8rem;color:var(--muted);line-height:1.6}
+.static-scroll{overflow-x:auto}
+.static-table{width:100%;border-collapse:collapse;font-size:.84rem;line-height:1.5}
+.static-table th,.static-table td{border-bottom:1px solid var(--line-2);padding:7px 9px;text-align:left;vertical-align:top;color:var(--ink-2)}
+.static-table thead th{background:#f0faf7;color:#2c5b57;font-weight:750;font-size:.79rem;white-space:nowrap}
+.static-table td.st-name{color:var(--ink);font-weight:650;min-width:180px}
+.static-table tbody tr:nth-child(even){background:#fbfefd}
 
 /* ---------- 창업대학원 2027 추가모집 banner (slim, above footer) ---------- */
 .gsb{padding:0 0 44px}
@@ -304,6 +318,7 @@ aside h3{font-size:1.15rem;font-weight:800;letter-spacing:-.04em}
 @media(max-width:940px){
   .stage{min-height:255px;padding:28px 0}
   .lead{max-width:380px}
+  .hero-keys{max-width:380px}
   .route{right:-30%}
   h1{font-size:2.28rem}
   .wrap{width:91%}
@@ -329,6 +344,9 @@ aside h3{font-size:1.15rem;font-weight:800;letter-spacing:-.04em}
   h1{font-size:clamp(1.8rem,6.8vw,2.33rem);margin:14px 0 10px}
   h1 em{display:block}
   .lead{font-size:.95rem;max-width:60%;line-height:1.55;letter-spacing:-.04em}
+  .hero-keys{font-size:.82rem;max-width:60%;margin-top:10px;gap:2px}
+  .static-body{padding:10px 10px 12px}
+  .static-table{font-size:.8rem}
   .illustration{width:39%;right:-1%;top:0}
   .illustration img{width:100%;top:1%}
   .route{width:176%;right:-35%}
@@ -408,6 +426,7 @@ aside h3{font-size:1.15rem;font-weight:800;letter-spacing:-.04em}
   nav button{white-space:nowrap}
   nav .outline{padding:7px 9px}
   .lead{max-width:65%}
+  .hero-keys{max-width:65%}
   .illustration{width:37%;top:-5%}
   .actions .primary span{display:none}
 }

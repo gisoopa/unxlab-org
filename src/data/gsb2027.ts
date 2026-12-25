@@ -21,8 +21,26 @@ export const gsb2027 = {
     ko: '경상국립대 창업대학원 창업학과 석사 추가모집',
     en: "Additional master’s intake · Graduate School of Entrepreneurship, Gyeongsang National University",
   },
+  /** 검색 결과 제목(<title>) — 목표 검색어 ‘경상국립대 창업대학원 추가모집’이 앞에 오도록 국문만 길게 씁니다. */
+  seoTitle: {
+    ko: '경상국립대 창업대학원 2027 추가모집 — 창업학과 석사 1.4~1.8 접수',
+    en: "Additional master’s intake · Graduate School of Entrepreneurship, Gyeongsang National University",
+  },
+  /** 상단 3줄 요약 — 페이지 머리말(lede) 아래에 그대로 노출되는 정적 문장. */
+  heroKeys: {
+    ko: [
+      '경상국립대학교 창업대학원 창업학과 석사과정 2027학년도 추가모집 — 특수대학원 2년, 주·야간 수업 모두 가능.',
+      '원서접수 2027. 1. 4.(월) 09:00 ~ 1. 8.(금) 16:00 (KST) · 서류제출 1. 8.(금) 18:00까지 · 인터넷 접수만.',
+      '지원 자격 4년제 학사학위 취득자·취득예정자. 문의 창업학과 055-772-3600 · 대학원 행정실 055-772-3914.',
+    ],
+    en: [
+      '2027 additional intake, master’s program in Entrepreneurship, Graduate School of Entrepreneurship, Gyeongsang National University — two-year special graduate school, daytime and evening classes.',
+      'Applications 4 Jan (Mon) 09:00 – 8 Jan (Fri) 16:00, 2027 (KST) · documents by 8 Jan 18:00 · online only.',
+      'Eligibility: holders or expected holders of a four-year bachelor’s degree. Department 055-772-3600 · Graduate School office 055-772-3914.',
+    ],
+  },
   shareDescription: {
-    ko: '2027년 1월 4~8일 원서접수. 접수 일정, 창업학과 문의처, 박상혁 교수의 공개 수업 사례를 한곳에서 확인하세요.',
+    ko: '경상국립대 창업대학원 창업학과 석사과정 2027학년도 추가모집. 원서접수 2027년 1월 4일(월) 09:00~1월 8일(금) 16:00, 서류제출 1월 8일 18:00. 지원 자격·수업 방식·문의처(055-772-3600)·공식 모집요강을 한곳에서 확인하세요.',
     en: 'Applications: 4–8 January 2027 (KST). See key dates, the department contact, and a sample lesson by Prof. Park.',
   },
   programSummary: {

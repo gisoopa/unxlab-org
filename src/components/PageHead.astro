@@ -9,9 +9,13 @@ interface Props {
   lede?: string;
   eyebrow?: string;
   crumbs?: Crumb[];
+  /** 제목 아래 3줄 요약 등 정적 핵심 문장(선택) */
+  points?: string[];
+  /** 긴 제목(H1)일 때 글자 크기를 한 단계 줄여 한 줄에 가깝게 둡니다(선택) */
+  longTitle?: boolean;
 }
 
-const { title, lede, eyebrow, crumbs = [] } = Astro.props;
+const { title, lede, eyebrow, crumbs = [], points = [], longTitle = false } = Astro.props;
 ---
 
 <header class="page-head">
@@ -29,7 +33,14 @@ const { title, lede, eyebrow, crumbs = [] } = Astro.props;
       )
     }
     {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-    <h1>{title}</h1>
+    <h1 class:list={{ 'h1--long': longTitle }}>{title}</h1>
     {lede && <p class="lede">{lede}</p>}
+    {
+      points.length > 0 && (
+        <ul class="page-head__keys">
+          {points.map((point) => <li>{point}</li>)}
+        </ul>
+      )
+    }
   </div>
 </header>

@@ -32,8 +32,8 @@ export const gsb2027Faq: FaqItem[] = [
     links:true,
   },
   {
-    q: { ko: '직장과 병행하려면 무엇을 확인해야 하나요?', en: 'Can I study while working?' },
-    a: { ko: `학과 사무실(${deptPhone.value})에 이번 학기 수업 요일과 시작 시간, 출석 기준, 현장실습 일정을 문의하세요. 특히 내동캠퍼스까지의 퇴근 후 이동 시간을 고려하세요.`, en: `Ask the department (${deptPhone.value}) about class times, attendance and fieldwork. Allow for the commute to Naedong Campus.` },
+    q: { ko: '창업대학원은 직장인도 다닐 수 있나요? 주·야간 수업이 가능한가요?', en: 'Can I study while working? Are daytime and evening classes both available?' },
+    a: { ko: `주·야간 수업이 모두 가능합니다. 다만 개설 요일과 시작 시간, 출석 기준, 현장실습 일정은 학기마다 다르므로 창업학과 사무실(${deptPhone.value})에 해당 학기 시간표를 문의하세요. 특히 내동캠퍼스까지의 퇴근 후 이동 시간을 고려하세요.`, en: `Both daytime and evening classes are available. Class days, start times, attendance rules and fieldwork vary by semester, so ask the department (${deptPhone.value}) about the timetable for the term you plan to enter. Allow for the commute to Naedong Campus.` },
   },
   {
     q: { ko: '아직 사업을 시작하지 않았어도 공부할 수 있나요?', en: 'Is the program relevant before launching a venture?' },
@@ -45,19 +45,19 @@ export const gsb2027Faq: FaqItem[] = [
   },
   {
     q: {
-      ko: '2027학년도 추가모집 접수 일정과 방법이 어떻게 되나요?',
-      en: 'When and how do I apply for the 2027 additional intake?',
+      ko: '경상국립대 창업대학원 2027 추가모집 원서접수는 언제인가요?',
+      en: 'When is the application period for the 2027 additional intake at Gyeongsang National University’s Graduate School of Entrepreneurship?',
     },
     a: {
-      ko: `원서접수는 ${apply.period.ko}까지이며 인터넷 접수만 합니다. 구비서류는 ${docs.period.ko}까지 제출합니다. 접수는 경상국립대학교 입학 시스템(ais.gnu.ac.kr)에서 처리하며, 접수 이후 전형 일정은 창업대학원 공식 공지에서 확인하시면 됩니다.`,
+      ko: `2027학년도 추가모집 원서접수는 ${apply.period.ko}까지이며 인터넷 접수만 합니다. 구비서류는 ${docs.period.ko}까지 제출합니다. 접수는 경상국립대학교 입학 시스템(ais.gnu.ac.kr)에서 처리하며, 접수 이후 전형 일정은 창업대학원 공식 공지에서 확인하시면 됩니다.`,
       en: `Applications run ${apply.period.en}, online only. Documents are due ${docs.period.en}. Apply online via the university's admissions system (ais.gnu.ac.kr), and the official graduate school notice carries the schedule after applications close.`,
     },
     links: true,
   },
   {
     q: {
-      ko: '수업은 어떤 형태이고 캠퍼스는 어디인가요?',
-      en: 'How are classes run, and where is the campus?',
+      ko: '경상국립대 창업대학원은 어느 캠퍼스에 있나요?',
+      en: 'Where is the Graduate School of Entrepreneurship, Gyeongsang National University, located?',
     },
     a: {
       ko: '창업대학원은 특수대학원 석사과정이고, 창업학과와 6차산업학과가 내동캠퍼스 5층에 있습니다. 창업학과 사무실은 내동캠퍼스 513호, 대학원 행정실은 칠암캠퍼스 23동입니다. 수업은 창업사례연구, 팀별 프로젝트, 현장실습, 해외연수를 함께 쓰는 방식이며, 세부 시간표와 운영 방식은 창업대학원 공식 안내에서 확인하실 수 있습니다.',
