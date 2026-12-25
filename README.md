@@ -1,13 +1,33 @@
-# UnXLab.org — 박상혁 연구실 홈페이지 (Astro)
+# UnXLab.org — UnXLab · 박상혁 교수 연구실 (경상국립대학교 창업대학원 / 산업경영학과)
 
-경상국립대학교 박상혁 교수의 **연구·교육·철학·지역혁신 생태계 허브**입니다.
+**UnXLab · 박상혁 교수 연구실**은 경상국립대학교 창업대학원(창업학과)과 산업경영학과에서 기업가정신·AI 전환(AX)·디자인씽킹·지역혁신을 연구하고 가르치는 **연구·교육·철학·지역혁신 생태계 허브**입니다. 공개 홈페이지: **https://unxlab.org** (한국어 `/ko/` · English `/en/`)
+
+**UnXLab · Sanghyeok Park Lab** is the research, teaching and philosophy platform of Prof. Sanghyeok Park at Gyeongsang National University, Korea (Graduate School of Entrepreneurship · Dept. of Industrial Management) — entrepreneurship, AI transformation (AX), design thinking and regional innovation.
+
 `unxlab.org`는 학술·교육 허브이고, 영리 기술창업·AX 사업화는 별도 법인 **주식회사 언엑스랩**(`unxlab.kr` · `unxlab.co.kr`)이 맡습니다. 이 사이트의 첫 화면과 모든 페이지 하단에 이 관계가 표기되어 있습니다.
 
 - 기술 스택: **Astro 5 + Markdown/MDX(Content Collections) + 내장 i18n + Cloudflare Pages**
 - 언어: 한국어 `/ko/…` · 영어 `/en/…` (루트 `/`는 `/ko/`로 이동)
 - 디자인: Pretendard 기반, 딥 네이비 + 웜 페이퍼 + 틸·앰버 포인트, 모바일 우선 반응형
 
+## 핵심 공개 페이지
+
+| 페이지 | 내용 | 주소 |
+| --- | --- | --- |
+| 홈페이지 (한국어) | 연구실 첫 화면 — 창업대학원 입학 안내, 기업가정신·AX 연구, 주간 웹신문 | https://unxlab.org/ko/ |
+| Home (English) | The same lab hub in English | https://unxlab.org/en/ |
+| 2027 정부 R&D 기회지도 | 산업통상부·중소벤처기업부 R&D 통합공고 122개 세부사업 — 기회지도 8장, 일정·예산·한도 검색 | https://unxlab.org/ko/rnd-map-2027/ |
+| 2027 창업지원 기회지도 | 중소벤처기업부·지방정부 창업지원 통합공고 521개 사업 — 기회지도 8장, 통합 검색 | https://unxlab.org/ko/startup-map-2027/ |
+| 경상국립대 창업대학원 2027 추가모집 | 창업학과 석사과정 추가모집 안내 — 원서접수 2027. 1. 4.(월)~1. 8.(금) (KST) | https://unxlab.org/ko/academics/entrepreneurship/ · [EN](https://unxlab.org/en/academics/entrepreneurship/) |
+| 주간 웹신문 | 매주 수요일 발행 — AI·AX, 지역창업, 논문 그래픽뷰, 인사이트 4부 | https://unxlab.org/ko/weekly/ · [EN](https://unxlab.org/en/weekly/) |
+| 로컬탐방기 | 진주·경남, 호주(시드니·멜버른), 네팔 포카라, 중국 충칭에서 만난 사람과 장소 기록 20편 | https://unxlab.org/ko/local/ |
+| DINO Engineering | 발견력·혁신력·연결력·최적화력·현장력 — 박상혁 교수의 현장 문제해결 방법론 | https://unxlab.org/ko/dino/ |
+| 연구·프로젝트 | 논문·인용 지표, 대표 논문, 지역혁신 연구 프로젝트 | https://unxlab.org/ko/research/ · [EN](https://unxlab.org/en/research/) |
+| 교수 소개 | 박상혁 교수 프로필 | https://unxlab.org/ko/professor/ · [EN](https://unxlab.org/en/professor/) |
+
 ---
+
+> 아래는 이 저장소(사이트 소스)의 개발·운영 안내입니다.
 
 ## 1. 빠른 시작
 
