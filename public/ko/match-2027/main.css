@@ -224,6 +224,7 @@ footer{background:#081625;color:#9db9d1;margin-top:26px;padding:20px 0 28px;font
   .steplist{grid-template-columns:1fr 1fr;align-items:start}
   .step[data-step="3"],.step[data-step="4"]{grid-column:1/-1}
   .opt-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .opt-grid--when{grid-template-columns:repeat(2,minmax(0,1fr))}
   .opt-grid--stage .opt:nth-child(5){grid-column:auto}
   .exec-bar{max-width:560px}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
