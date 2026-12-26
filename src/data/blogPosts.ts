@@ -1,5 +1,5 @@
 /**
- * 블로그 카드뉴스 아카이브 7편(한국어·영문) — 단일 데이터 소스.
+ * 블로그 카드뉴스 아카이브 8편(한국어·영문) — 단일 데이터 소스.
  *
  * - `src/pages/[lang]/blog.astro`(목록, 앵커 `#post-<slug>` 유지)와
  *   `src/pages/[lang]/blog/[slug].astro`(개별 페이지)가 이 파일 하나를 함께 읽습니다.
@@ -63,6 +63,126 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: 'llm-wiki-3-layers',
+    id: 'post-llm-wiki-3-layers',
+    date: '2026-12-26',
+    url: 'https://blog.naver.com/gisoopa/224531131069',
+    ko: {
+      title: 'AI 지식체계를 세 층으로 나눈 이유 — 금고 · 창고 · 책상, 그리고 3개의 스킬',
+      navLabel: 'LLM Wiki 3층 지식체계',
+      tag: '스마트워킹 · LLM Wiki · 옵시디언 · AI 에이전트',
+      lead: '원문을 통째로 넣으면 정보과부하가 오고, 예쁘게 요약해 넣으면 나중에 쓸 정보가 비어 버립니다. “다 넣을까, 다 줄일까” 싸움을 멈추고 금고(L1)·창고(L2)·책상(L3) 세 층으로 나눈 이유, 그리고 그 책상 위를 굴리는 3개의 스킬 paper-digest · paper-link · paper-learn입니다.',
+      summary: [
+        'AI에게 내 자료를 맡길 때 누구나 한 번쯤 겪는 딜레마가 있습니다. 책 한 권을 통째로 던져 주면 씩씩하게 읽긴 하는데 어느새 정보과부하가 옵니다. 느려지고, 예전에 쓴 메모와 저자 주장이 뒤섞이고, 같은 얘기가 두 번 세 번 튀어나옵니다. 그럼 깔끔하게 요약해서 넣어 두면? 이번엔 반대쪽에서 문제가 터집니다. 몇 달 뒤 전혀 다른 질문이 생겼을 때 막상 쓸 정보가 텅 비어 버리는 것입니다. 실제로 제가 쓴 책 『로컬은 완성되지 않는다』로 테스트해 봤더니 딱 이 일이 벌어졌습니다. 키워드 ‘스마트 기버’를 찾았는데 예쁘게 줄여 둔 대표 요약 노트에는 0번, 그런데 전문 파일 안에는 무려 12개 행이나 들어 있었습니다. 요약이 성의 없어서가 아닙니다. 어제의 요약은 내일의 질문을 절대 다 맞힐 수 없기 때문입니다.',
+        '그래서 내가 찾은 답은 단순합니다. “다 넣을까, 다 줄일까” 싸움을 멈추고 층을 나누는 것 — 금고(L1), 창고(L2), 책상(L3)입니다. L1 원본(금고)은 PDF·원고·웹 게시물·영상·음성·사진으로, “진짜 맞아?” 확인할 때 여는 증거라 읽기 전용으로 두고 판본만 챙깁니다. L2 전문 MD(창고)는 원문 전체를 표·그림·쪽 번호까지 순서대로 옮겨 둔 파일로, 요약·해석·분류를 절대 섞지 않는 안전망입니다. L3 지식 노트(책상)는 매일 열고 밑줄 긋고 연결하는 작업 공간으로, 저자의 주장(①~⑨), AI의 [해석](⑩), ⑪ 나의 의견, ⑫ 연관 연결을 한눈에 갈라 둡니다. 원칙은 한 줄입니다. 책 한 권, 논문 한 편 = L2 전문 1개 + L3 지식 노트 1개. 평소에는 가벼운 책상(L3)만 보고, 단서가 빠지면 창고(L2)를 잠깐 열고, 인용이나 숫자를 확정할 때만 금고(L1)에서 도장을 찍습니다. 같은 주장을 책과 블로그에 함께 쓴 사례(56자 이상 똑같은 문장이 나온 블로그 8편·17쌍, 내용 후보 44편)도 하나하나 중복 집계하지 않고, 겹치는 사례는 한 번만 세되 책에서 새로 보탠 조건만 따로 살려 둡니다.',
+        '솔직히 처음엔 “똑똑한 검색기 하나 잘 만들면 끝 아냐?” 하고 생각했습니다. 그래서 논문 노트 194편, 책 8권, 블로그 120편 — 모두 322개 출처(33,583단위)를 색인하는 knowledge-search 실험을 꽤 진지하게 달렸습니다. 결과는 마지막 블라인드 10문항 비교에서 최종 후보가 43/100점(이전 v0.8·v0.9는 각 32점)이었습니다. 점수만 보면 올랐지만, 미리 못 박아 둔 합격선(7승 이상)에는 못 미쳤습니다(v0.9 대비 4승 5무 1패). 그래서 미련 없이 접었습니다. 후보판은 재현용으로만 모셔 두고 운영에 깔지 않았습니다. 대신 아주 비싼 깨달음 하나를 건졌습니다. 자료의 층위가 뒤엉켜 있으면 검색 엔진을 아무리 똑똑하게 고쳐도 엉킨 근거 위에서 춤출 뿐이라는 것입니다. 방향을 180도 틀어, 검색기를 더 만지는 대신 세 층 위에서 일하는 3개의 핵심 스킬을 똑 부러지게 나누는 데 집중했습니다. 원본(L1)을 전문 MD(L2)로 옮기는 변환은 source-to-md가 맡습니다.',
+        '첫째, paper-digest — L2 전문을 읽고 L3 노트의 ①~⑩ 칸을 채우는 꼼꼼한 정리 담당입니다. ⑪ 나의 의견은 무조건 비워 두고 ⑫ 연결도 손대지 않아, 남의 생각과 내 생각, 연결 지도가 한꺼번에 섞이는 걸 원천 차단합니다. 성격이 다른 논문 4편(개념이론·양적·질적·리뷰, 71쪽·표 9개·그림 11개)으로 검증했더니 Nonaka(1994)의 §2.2 표기 오류, Morales-Garcia(2024)의 방법 절(비가중최소제곱·promax)과 결과 절(최대우도·varimax) 불일치, Bender-Salazar(2023)의 관찰 8팀과 면담 6명의 범위 차이, Calispa Aguilar(2021) 예전 노트의 “편수 불일치” 비판 오류까지 잡아냈습니다. 오류를 심어 본 시험에서는 탐지율이 0/12 → 11/12로 뛰었고, 번역 체크 규칙을 하나 더하자 12/12 만점을 통과했습니다. 둘째, paper-link — 오직 ⑫ 연관 자료와 개념 허브만 맡는 연결 담당입니다. 지금 볼트에 엮인 것만 연결 320건, 개념 96개, 블로그 261건. 철칙은 하나, 새 노트를 만들다가 기존에 연결돼 있던 근거 문장을 날리지 않는 것입니다. 기존 인용 문구 15건을 대조해 보니 통째로 덮어쓴 v2.0은 2건만 살아남았지만, 규칙을 손본 v2.1은 11건, 필요한 절만 고치는 부분 보완은 15건 전원이 생존했습니다.',
+        '셋째, paper-learn — L3 노트에서 출발해 한 번에 한 질문씩 던지며 제대로 이해했는지 짚어 주는 학습 동반자입니다. 가장 마음에 드는 규칙은 “학습 대화 전체를 ⑪에 복붙 금지”. AI와 나눈 긴 수다를 그대로 붙여 넣으면 노트가 금세 다시 정보과부하 덩어리가 되기 때문입니다. 이 자료 하나에 대한 내 판단은 내가 OK한 문장만 날짜와 함께 ⑪ 나의 의견에, 여러 자료를 엮어 나온 독자적 주장은 별도 L3 영구 노트로, 공부하며 나눈 대화록은 학습 기록으로 따로 보관합니다(학술 근거 수에는 셈하지 않습니다). AI가 아무리 똑똑해져도 정보과부하와 빈약한 요약 사이의 줄타기는 결국 구조로 풀어야 합니다. 금고(L1)는 잃지 않게 잠그고, 창고(L2)는 건드리지 않게 쌓아 두고, 책상(L3)은 가볍게 비워 둡니다. 그 위에서 paper-digest가 근거를 세우고, paper-link가 맥락을 잇고, paper-learn이 내 머리를 두드려 주면, 남는 건 딱 하나 — 비어 있는 ⑪ 나의 의견 칸입니다. 도구는 내일 또 바뀌겠지만, 내가 직접 채워 넣은 그 빈칸과 세 층의 기억 구조는 오래오래 남을 것입니다.',
+      ],
+      quote: '자료의 층위가 뒤엉켜 있으면, 검색 엔진을 아무리 똑똑하게 고쳐도 엉킨 근거 위에서 춤출 뿐이다.',
+      takeaways: [
+        '원문을 통째로 넣으면 정보과부하, 예쁘게 요약하면 빈약한 요약 — 『로컬은 완성되지 않는다』 키워드 ‘스마트 기버’는 대표 요약 노트에서 0회, 전문 파일에는 12행이었습니다.',
+        '정답은 “다 넣을까, 다 줄일까” 싸움을 멈추고 세 층으로 나누는 것 — 금고(L1 원본)·창고(L2 전문 MD)·책상(L3 지식 노트), 원칙은 책 한 권·논문 한 편 = L2 전문 1개 + L3 지식 노트 1개입니다.',
+        '책상 위를 굴리는 세 스킬 — paper-digest(오류 주입 탐지 0/12 → 12/12), paper-link(기존 인용 근거 15건 전원 보존 15/15), paper-learn(학습 대화는 ⑪에 복붙 금지, 내가 OK한 문장만 날짜와 함께 ⑪로)이 한 칸씩 맡습니다.',
+      ],
+      slides: [
+        {
+          src: '/images/blog/llm-wiki-3-layers/card_01.png',
+          width: 1080,
+          height: 1080,
+          alt: '카드뉴스 1/6 표지 — AI 지식체계를 세 층으로 나눈 이유, 금고 · 창고 · 책상 그리고 3개의 스킬. KNOWLEDGE SYSTEM · LLM WIKI, 2026.12.26 박상혁 교수(경상국립대 / UnXLab)',
+        },
+        {
+          src: '/images/blog/llm-wiki-3-layers/card_02.png',
+          width: 1080,
+          height: 1080,
+          alt: '카드뉴스 2/6 01 THE TENSION — 다 넣으면 터지고, 다 줄이면 빠진다. 정보과부하(원문을 통째로 넣으면: 느려지고 응답이 길어진다·내 메모와 저자 주장이 뒤섞인다·같은 얘기가 두 번 세 번 튀어나온다) vs 빈약한 요약(예쁘게 요약해 넣으면: 몇 달 뒤 전혀 다른 질문 앞에서·막상 쓸 정보가 텅 비어 버린다·빠진 단서는 다시 찾을 수 없다). 실증 · 『로컬은 완성되지 않는다』 키워드 ‘스마트 기버’ 검색 — 대표 요약 노트에서 찾은 횟수 0회 vs 전문 파일 안에 있던 행 수 12행. “요약이 성의 없어서가 아니다. 어제의 요약은 내일의 질문을 절대 다 맞힐 수 없다.” ‘다 넣을까, 다 줄일까’ 싸움을 멈추고 — 층을 나누는 것',
+        },
+        {
+          src: '/images/blog/llm-wiki-3-layers/card_03.png',
+          width: 1080,
+          height: 1080,
+          alt: '카드뉴스 3/6 02 3-LAYER WIKI — 금고 · 창고 · 책상, 세 층이면 숨통이 튼다. L1 금고(원본 보관소, 읽기 전용 — PDF·원고·영상·음성·사진, “진짜 맞아?” 확인할 때 여는 증거, 판본만 챙긴다), L2 창고(원문 전문 MD, 안전망 — 원문 전체를 표·그림·쪽 번호까지 순서대로 옮긴 파일, 요약·해석·분류는 절대 섞지 않는다), L3 책상(지식 노트, 매일 열기 — ①~⑨ 저자 주장·⑩ AI [해석]·⑪ 나의 의견·⑫ 연관 연결을 한눈에 갈라 두는 작업 공간). 원칙: 책 한 권, 논문 한 편 = L2 전문 1개 + L3 지식 노트 1개. 평소엔 책상(L3)만 → 단서가 빠지면 창고(L2) → 인용·숫자 확정 때만 금고(L1)',
+        },
+        {
+          src: '/images/blog/llm-wiki-3-layers/card_04.png',
+          width: 1080,
+          height: 1080,
+          alt: '카드뉴스 4/6 03 THREE SKILLS — 책상 위를 굴리는 3명의 전문가. 변환은 source-to-md, 요약·연결·학습은 성격 다른 스킬 세 개에게 딱 나눠 맡긴다. ① 정리 담당 paper-digest(L2 → L3, L3 노트의 ①~⑩ 칸을 채운다·⑪ 나의 의견·⑫ 연결은 손대지 않는다, 오류 주입 탐지율 0/12 → 11/12 → 12/12, 논문 4편·71쪽·표 9·그림 11 검증) ② 연결 담당 paper-link(L3 ↔ L3, ⑫ 연관 자료·개념 허브만 맡는다·연결 320건·개념 96개·블로그 261건, 기존 인용 근거 15건 보존 2 → 11 → 15/15, 같은 조사 재탕은 두 번 세지 않는다) ③ 학습 담당 paper-learn(L3 → 내 생각, 한 번에 한 질문씩 이해를 점검·“학습 대화 전체를 ⑪에 복붙 금지”, 내 판단 → ⑪ 나의 의견·여러 자료 종합 → L3 영구 노트·대화록은 별도 학습 기록, ⑪에는 내가 OK한 문장만 날짜와 함께). 남의 생각(①~⑩)·내 생각(⑪)·연결 지도(⑫), 섞이는 걸 원천 차단',
+        },
+        {
+          src: '/images/blog/llm-wiki-3-layers/card_05.png',
+          width: 1080,
+          height: 1080,
+          alt: '카드뉴스 5/6 04 WHY IT WORKS — 검색기부터 키웠다가 미련 없이 접었다. 논문 노트 194편·책 8권·블로그 120편 — 322개 출처(33,583단위)를 색인한 knowledge-search 실험(블라인드 10문항 비교·합격선 7승 이상): 322개 색인한 출처(33,583단위), 43/100 최종 후보 점수(v0.8·v0.9 각 32점), 7승 미달(v0.9 대비 4승 5무 1패 → 미련 없이 종료). “자료의 층위가 뒤엉켜 있으면, 검색 엔진을 아무리 똑똑하게 고쳐도 엉킨 근거 위에서 춤출 뿐이다.” 사람이 생각하고, AI가 정리하는 — 경계 3원칙: ① ⑪ 나의 의견·⑫ 연결은 비워 둔다 — AI는 ①~⑩ 정리까지만(paper-digest) ② 기존 근거 문장은 날리지 않는다 — 덮어쓰기 대신 필요한 절만 부분 보완(paper-link) ③ 학습 대화는 ⑪에 복붙 금지 — 내가 OK한 문장만 날짜와 함께 ⑪로(paper-learn)',
+        },
+        {
+          src: '/images/blog/llm-wiki-3-layers/card_06.png',
+          width: 1080,
+          height: 1080,
+          alt: '카드뉴스 6/6 05 CONCLUSION — “도구는 내일 또 바뀌겠지만, 내가 직접 채워 넣은 그 빈칸과 세 층의 기억 구조는 오래오래 남을 것이다.” 결국 핵심은 비어 있는 ⑪ 나의 의견 칸. 금고(L1)는 잃지 않게 잠그고, 창고(L2)는 건드리지 않게 쌓아 두고, 책상(L3)은 가볍게 비워 둔다. 전문 읽기 blog.naver.com/gisoopa/224531131069',
+        },
+      ],
+    },
+    en: {
+      title: 'Why I Split My AI Knowledge System into Three Layers — Vault, Warehouse, Desk, and Three Skills',
+      navLabel: 'LLM Wiki · three layers',
+      tag: 'Smart working · LLM Wiki · Obsidian · AI agents',
+      lead: 'Give an AI the whole book and information overload sets in; tidy it into a neat summary and, months later, the information you need has gone missing. How I stopped fighting “dump it all or cut it all” and split the system into three layers — Vault (L1), Warehouse (L2) and Desk (L3) — with three skills working on top: paper-digest, paper-link and paper-learn.',
+      summary: [
+        'Everyone who hands their material to an AI meets the same dilemma. Give it a whole book and it reads away cheerfully, but before long information overload arrives: it slows down, mixes my old notes with the author’s claims, and the same story pops out two or three times. Tidy it into a neat summary instead and the opposite problem strikes: months later, with a completely different question at hand, the information you need turns out to be empty. I tested this on my own book, “로컬은 완성되지 않는다 (The Local Is Never Finished)”: the keyword “스마트 기버 (smart giver)” appeared 0 times in the tidy representative summary note, yet the full-text file held 12 rows on it. Not because the summary was lazy — yesterday’s summary can never answer all of tomorrow’s questions.',
+        'So the answer is simple: stop fighting “dump it all or cut it all” and split into layers — Vault (L1), Warehouse (L2), Desk (L3). L1, the original (vault), is PDFs, manuscripts, web posts, video, audio and photos: evidence you open to ask “is this really right?”, kept read-only with editions tracked. L2, the full-text Markdown (warehouse), carries the whole original in order down to tables, figures and page numbers; it never mixes in summary, interpretation or classification, and is the safety net for recovering a clue a summary missed. L3, the knowledge note (desk), is the daily workspace where the author’s claims (①–⑨), the AI’s [interpretation] (⑩), ⑪ my opinion and ⑫ related links are kept apart at a glance. One rule: one book or one paper = one L2 full text + one L3 knowledge note. Usually I read only the light Desk (L3); if a clue is missing I open the Warehouse (L2); only to seal a citation or a number do I stamp the Vault (L1). Duplicates got cleaned up too: cases where the same claim appeared in both a book and a blog (8 blog posts, 17 pairs with identical sentences of 56+ characters, 44 content candidates) are counted once, while the conditions the book newly added are kept separately.',
+        'Honestly, at first I thought a smart search engine would be the answer. I ran a knowledge-search experiment indexing 322 sources (33,583 units) — 194 paper notes, 8 books, 120 blog posts. On the final blind comparison of ten questions the best candidate scored 43/100 (v0.8 and v0.9 each scored 32) — up on the score, but short of the pass mark I had fixed in advance (7 wins or more); against v0.9 it was 4 wins, 5 draws, 1 loss. So I dropped it without regret, keeping the candidate for reproduction only. What I took from it was expensive: when the layers of material are tangled, a smarter search engine only dances on tangled evidence. I turned 180 degrees — instead of more search, I split three core skills working on top of the three layers. Converting L1 originals into L2 full text is the job of source-to-md.',
+        'First, paper-digest — the meticulous organizer that reads the L2 text and fills fields ①–⑩ of the L3 note. It always leaves ⑪ my opinion empty and does not touch ⑫ links, so someone else’s thinking, my own thinking and the link map never mix. Tested on four papers of different kinds (conceptual, quantitative, qualitative, review — 71 pages, 9 tables, 11 figures) it caught a §2.2/§2.3 section-reference error in Nonaka (1994), a mismatch between method (p.3, unweighted least squares, promax) and results (p.4, maximum likelihood, varimax) in Morales-Garcia (2024), the difference between 8 teams observed and 6 people interviewed in Bender-Salazar (2023), and corrected a “count mismatch” criticism wrongly attached to a previous note on Calispa Aguilar (2021). In a test with errors planted on purpose the detection rate rose from 0/12 to 11/12, and with one more translation-check rule it passed at 12/12. Second, paper-link — it handles only ⑫ related material and the concept hub: 320 links, 96 concepts and 261 blog posts are tied into the vault today. Its iron rule: never lose an evidence sentence that was already linked. Across 15 existing quoted passages, the wholesale-overwrite v2.0 kept only 2, v2.1 kept 11, and the partial amendment kept all 15.',
+        'Third, paper-learn — it starts from the L3 note and asks one question at a time to check whether I really understood; only when needed does it briefly open L2 or L1. Its rule I like best is “do not paste the whole study conversation into ⑪”: dump the long chat with the AI there and the note quickly becomes an information-overload lump again. My judgement on this one source goes into ⑪ my opinion as only the sentences I approved, with a date; a cross-source claim of my own becomes a separate L3 permanent note; the dialogue itself is kept as a study record (not counted as scholarly evidence). However smart AI becomes, the balancing act between information overload and a thin summary is solved by structure. Lock the Vault (L1) so nothing is lost, stack the Warehouse (L2) without touching it, keep the Desk (L3) light. On top, paper-digest sets the evidence, paper-link joins the context and paper-learn taps my head — and what remains is one thing: the empty ⑪ my opinion field. Tools will change again tomorrow, but the blank I fill in myself and the three-layer memory structure will last a long time.',
+      ],
+      quote: 'When the layers of your material are tangled, no matter how cleverly you fix the search engine, it only dances on tangled evidence.',
+      takeaways: [
+        'Dump the whole original in and you get information overload; tidy it into a neat summary and you get a thin summary — in “로컬은 완성되지 않는다” the keyword “스마트 기버” appeared 0 times in the summary note and as 12 rows in the full text.',
+        'The answer is to stop fighting “dump it all or cut it all” and split into three layers — Vault (L1 originals), Warehouse (L2 full-text Markdown), Desk (L3 knowledge notes); one book or paper = one L2 full text + one L3 note.',
+        'Three skills run on the desk — paper-digest (error-injection detection 0/12 → 12/12), paper-link (all 15 existing quoted passages kept, 15/15) and paper-learn (no study-conversation paste into ⑪; only sentences I approve go to ⑪ with a date).',
+      ],
+      slides: [
+        {
+          src: '/images/blog/llm-wiki-3-layers/card_01.png',
+          width: 1080,
+          height: 1080,
+          alt: 'Card news 1/6, Korean — cover: why I split my AI knowledge system into three layers — vault, warehouse, desk, and three skills; Knowledge System · LLM Wiki; 26 December 2026, Prof. Sanghyeok Park (GNU / UnXLab)',
+        },
+        {
+          src: '/images/blog/llm-wiki-3-layers/card_02.png',
+          width: 1080,
+          height: 1080,
+          alt: 'Card news 2/6, Korean — 01 the tension: dump it all and it breaks, cut it all and it goes thin; information overload from a whole original (slower and longer answers, my notes mixed with the author’s claims, the same story surfacing two or three times) versus a thin summary (months later, before a different question, the information you need is empty; a missed clue cannot be found again); test on “로컬은 완성되지 않는다”, keyword “스마트 기버”: 0 hits in the summary note vs 12 rows in the full-text file; “yesterday’s summary can never answer all of tomorrow’s questions”; stop the fighting and split into layers',
+        },
+        {
+          src: '/images/blog/llm-wiki-3-layers/card_03.png',
+          width: 1080,
+          height: 1080,
+          alt: 'Card news 3/6, Korean — 02 3-layer wiki: vault, warehouse, desk — three layers let it breathe. L1 Vault, the original store (read-only: PDF, manuscript, video, audio, photo; the evidence you open to ask “is this really right?”, keeping editions). L2 Warehouse, the full-text Markdown (safety net: the whole original in order down to tables, figures and page numbers; never mix in summary, interpretation or classification). L3 Desk, the knowledge note (open daily: the author’s claims ①–⑨, AI interpretation ⑩, ⑪ my opinion and ⑫ related links kept apart at a glance). Rule: one book or one paper = one L2 full text + one L3 knowledge note. Usually Desk (L3) only → open Warehouse (L2) when a clue is missing → Vault (L1) only to seal a citation or number',
+        },
+        {
+          src: '/images/blog/llm-wiki-3-layers/card_04.png',
+          width: 1080,
+          height: 1080,
+          alt: 'Card news 4/6, Korean — 03 three skills: three specialists turning the desk. Conversion is source-to-md; summary, linking and study are split among three skills. ① paper-digest (L2 → L3): fills fields ①–⑩ of the L3 note, never touches ⑪ my opinion or ⑫ links; error-injection detection 0/12 → 11/12 → 12/12; tested on 4 papers, 71 pages, 9 tables, 11 figures. ② paper-link (L3 ↔ L3): only ⑫ related material and the concept hub, 320 links, 96 concepts, 261 blog posts; existing quoted evidence on 15 passages preserved: 2 → 11 → 15/15 (v2.0 → v2.1 → partial amendment); the same survey is not counted twice. ③ paper-learn (L3 → my thinking): one question at a time, no pasting the whole study conversation into ⑪; my judgement → ⑪ my opinion, cross-source synthesis → L3 permanent note, dialogue → a separate study record; ⑪ takes only sentences I approved, with a date. Someone else’s thinking (①–⑩), my thinking (⑪) and the link map (⑫) are kept from mixing',
+        },
+        {
+          src: '/images/blog/llm-wiki-3-layers/card_05.png',
+          width: 1080,
+          height: 1080,
+          alt: 'Card news 5/6, Korean — 04 why it works: I grew a search engine first and dropped it without regret. 194 paper notes, 8 books, 120 blog posts — the knowledge-search experiment indexing 322 sources (33,583 units), blind comparison of ten questions, pass mark 7 wins or more: 322 sources indexed, 43/100 best candidate score (v0.8 and v0.9 each 32), short of 7 wins (4 wins, 5 draws, 1 loss against v0.9 → ended without regret). “When the layers of material are tangled, no matter how cleverly you fix the search engine, it only dances on tangled evidence.” People think, AI organizes — three boundary rules: ① leave ⑪ my opinion and ⑫ links empty; AI organizes ①–⑩ only (paper-digest) ② never lose an existing evidence sentence; amend only the needed section instead of overwriting (paper-link) ③ never paste the study conversation into ⑪; only sentences I approve go to ⑪ with a date (paper-learn)',
+        },
+        {
+          src: '/images/blog/llm-wiki-3-layers/card_06.png',
+          width: 1080,
+          height: 1080,
+          alt: 'Card news 6/6, Korean — 05 conclusion: “Tools will change again tomorrow, but the blank I filled in myself and the three-layer memory structure will last a long time.” The point is the empty ⑪ my opinion field. Lock the Vault (L1) so nothing is lost, stack the Warehouse (L2) without touching it, keep the Desk (L3) light. Full post: blog.naver.com/gisoopa/224531131069',
+        },
+      ],
+    },
+  },
   {
     slug: 'local-20-posts',
     id: 'post-local-20-posts',
