@@ -11,6 +11,7 @@
   var lastUrl = null;
   var trackTimer = null;
   var copyTimer = null;
+  var pulseTimer = null;
   var COPY_DEFAULT = null;
 
   function esc(s) {
@@ -46,16 +47,26 @@
     $('#optWhen').innerHTML = M.WHENS.map(function (k) { return optBtn('when', k, M.LABELS.when[k][0], ''); }).join('');
   }
 
+  /* ───────── 옵션 버튼(모든 그룹 복수 선택 · '전체'는 그룹 비우기) ───────── */
   function syncOptions() {
     $$('#steps .opt').forEach(function (b) {
       var kind = b.getAttribute('data-kind'), v = b.getAttribute('data-v'), on = false;
-      if (kind === 'stage') on = state.stage === v;
+      if (kind === 'stage') on = state.stage.indexOf(v) >= 0;
       else if (kind === 'types') on = state.types.indexOf(v) >= 0;
-      else if (kind === 'region') on = state.region === v;
-      else if (kind === 'tech') on = state.tech === v;
-      else if (kind === 'when') on = state.when === v;
+      else if (kind === 'region') on = v === 'all' ? state.region.length === 0 : state.region.indexOf(v) >= 0;
+      else if (kind === 'tech') on = v === 'all' ? state.tech.length === 0 : state.tech.indexOf(v) >= 0;
+      else if (kind === 'when') on = v === 'all' ? state.when.length === 0 : state.when.indexOf(v) >= 0;
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+  }
+
+  /** 그룹 배열에서 값 토글(이미 있으면 해제, 없으면 추가) 후 정규 순서로 정리 */
+  function toggleIn(list, v, allowed) {
+    var next = list.slice();
+    var i = next.indexOf(v);
+    if (i >= 0) next.splice(i, 1);
+    else next.push(v);
+    return M.toList(next, allowed);
   }
 
   /* ───────── 상태 표시(sticky bar) ───────── */
@@ -111,6 +122,7 @@
 
     $('#matchTotal').textContent = total.toLocaleString('ko-KR');
     $('#topN').textContent = list.length;
+    if ($('#execCount')) $('#execCount').textContent = total.toLocaleString('ko-KR');
 
     var cond = M.condSummary(state).map(function (c) { return c.t; });
     var sub;
@@ -165,11 +177,11 @@
       var total = M.filterPrograms(PROGS, state).length;
       var detail = {
         action: 'match_2027',
-        stage: state.stage || 'all',
+        stage: state.stage.join(',') || 'all',
         types: state.types.join(',') || 'all',
-        region: state.region,
-        tech: state.tech,
-        when: state.when,
+        region: state.region.join(',') || 'all',
+        tech: state.tech.join(',') || 'all',
+        when: state.when.join(',') || 'all',
         source: state.source,
         matched: total
       };
@@ -192,18 +204,15 @@
       if (!b) return;
       var kind = b.getAttribute('data-kind'), v = b.getAttribute('data-v');
       if (kind === 'stage') {
-        state.stage = state.stage === v ? '' : v;
+        state.stage = toggleIn(state.stage, v, M.STAGES);
       } else if (kind === 'types') {
-        var i = state.types.indexOf(v);
-        if (i >= 0) state.types.splice(i, 1);
-        else state.types.push(v);
-        state.types = M.TYPES.filter(function (t) { return state.types.indexOf(t) >= 0; });
+        state.types = toggleIn(state.types, v, M.TYPES);
       } else if (kind === 'region') {
-        state.region = v;
+        state.region = v === 'all' ? [] : toggleIn(state.region, v, M.REGIONS);
       } else if (kind === 'tech') {
-        state.tech = v;
+        state.tech = v === 'all' ? [] : toggleIn(state.tech, v, M.TECHS);
       } else if (kind === 'when') {
-        state.when = v;
+        state.when = v === 'all' ? [] : toggleIn(state.when, v, M.WHENS);
       }
       showAll = false;
       update(true);
@@ -235,6 +244,22 @@
     }
     $('#resetBtn').addEventListener('click', resetAll);
     $('#emptyReset').addEventListener('click', resetAll);
+    $('#execReset').addEventListener('click', resetAll);
+
+    /* 실행 버튼 — 결과 영역으로 부드럽게 스크롤 + 강조 펄스 */
+    $('#execBtn').addEventListener('click', function () {
+      var r = $('#results');
+      if (!r) return;
+      if (r.scrollIntoView) r.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      r.classList.remove('is-pulse');
+      void r.offsetWidth;
+      r.classList.add('is-pulse');
+      clearTimeout(pulseTimer);
+      pulseTimer = setTimeout(function () { r.classList.remove('is-pulse'); }, 1400);
+      var total = PROGS ? M.filterPrograms(PROGS, state).length : 0;
+      track('match_2027_exec', { matched: total });
+      try { document.dispatchEvent(new CustomEvent('unxlab:interest', { detail: { action: 'match_2027_exec', matched: total, page: location.pathname } })); } catch (e) {}
+    });
 
     $('#copyBtn').addEventListener('click', copyLink);
 
@@ -265,7 +290,7 @@
       btn.innerHTML = '<span aria-hidden="true">✓</span> 복사됨!';
       msg.classList.remove('is-err');
       msg.textContent = '링크를 복사했습니다 — 같은 조건으로 접속하면 이 결과가 그대로 열립니다. ' + url;
-      track('interest', { action: 'match_2027_copy', stage: state.stage || 'all', types: state.types.join(',') || 'all', region: state.region, tech: state.tech, when: state.when, source: state.source });
+      track('interest', { action: 'match_2027_copy', stage: state.stage.join(',') || 'all', types: state.types.join(',') || 'all', region: state.region.join(',') || 'all', tech: state.tech.join(',') || 'all', when: state.when.join(',') || 'all', source: state.source });
       try { document.dispatchEvent(new CustomEvent('unxlab:interest', { detail: { action: 'match_2027_copy', page: location.pathname } })); } catch (e2) {}
     } else {
       msg.classList.add('is-err');

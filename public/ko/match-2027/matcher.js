@@ -1,6 +1,7 @@
 /* 2027 정부사업 10초 매칭기 — 순수 매칭 로직(브라우저·Node 공용) · UnXLab.org
  * 데이터: /ko/match-2027/data.json (창업지원 522 + 산업부·중기부 R&D 122 = 644건)
  * 원칙: 원천 programs.json 문자열만 사용. 필터 코드(st·ty·rg·tc·wh)는 빌드 스크립트가 사전 계산.
+ * 상태: stage·types·region·tech·when은 모두 배열(그룹 안 OR · 그룹 간 AND), source만 단일 탭.
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -71,8 +72,27 @@
     }
   };
 
+  /** 복수 선택 상태는 모두 배열. 모든 그룹이 빈 배열이면 '조건 없음(전체)'. */
   function defaultState() {
-    return { stage: '', types: [], region: 'all', tech: 'all', when: 'all', source: 'all' };
+    return { stage: [], types: [], region: [], tech: [], when: [], source: 'all' };
+  }
+
+  /**
+   * 문자열·배열 무엇이 들어와도 정규화된 배열로.
+   * 'all'·빈 값·모르는 값은 버리고, allowed 순서로 정렬한다.
+   */
+  function toList(v, allowed) {
+    if (v == null || v === '' || v === 'all') return [];
+    var arr = Array.isArray(v) ? v : [v];
+    var picked = [];
+    for (var i = 0; i < arr.length; i++) {
+      var x = arr[i];
+      if (x == null || x === '' || x === 'all') continue;
+      if (allowed && allowed.indexOf(x) < 0) continue;
+      if (picked.indexOf(x) < 0) picked.push(x);
+    }
+    if (!allowed) return picked;
+    return allowed.filter(function (a) { return picked.indexOf(a) >= 0; });
   }
 
   function isStage(v) { return STAGES.indexOf(v) >= 0; }
@@ -82,34 +102,38 @@
   function isWhen(v) { return WHENS.indexOf(v) >= 0; }
   function isSource(v) { return SOURCES.indexOf(v) >= 0; }
 
-  /** URL query → state (모르는 값·중복은 무시/정규화) */
+  function splitCsv(raw) {
+    return (raw || '').split(',').map(function (x) { return x.trim(); });
+  }
+
+  /** URL query → state. 쉼표로 복수 값(예: ?stage=pre,early)을 받는다. 모르는 값·중복은 무시/정규화. */
   function parseQuery(search) {
     var sp = (typeof search === 'string' ? new URLSearchParams(search.charAt(0) === '?' ? search.slice(1) : search) : search) || new URLSearchParams('');
     var s = defaultState();
-    var st = sp.get('stage') || '';
-    if (isStage(st)) s.stage = st;
-    var ty = (sp.get('types') || '').split(',').map(function (x) { return x.trim(); }).filter(isType);
-    s.types = TYPES.filter(function (t) { return ty.indexOf(t) >= 0; });
-    var rg = sp.get('region') || '';
-    if (isRegion(rg)) s.region = rg;
-    var tc = sp.get('tech') || '';
-    if (isTech(tc)) s.tech = tc;
-    var wh = sp.get('when') || '';
-    if (isWhen(wh)) s.when = wh;
+    s.stage = toList(splitCsv(sp.get('stage')), STAGES);
+    s.types = toList(splitCsv(sp.get('types')), TYPES);
+    s.region = toList(splitCsv(sp.get('region')), REGIONS);
+    s.tech = toList(splitCsv(sp.get('tech')), TECHS);
+    s.when = toList(splitCsv(sp.get('when')), WHENS);
     var sr = sp.get('source') || '';
     if (isSource(sr)) s.source = sr;
     return s;
   }
 
-  /** state → 'stage=pre&types=biz,rnd&region=yeongnam&tech=ai&when=soon' (기본값 생략, 순서 고정, 쉼표 유지) */
+  /** state → 'stage=pre,early&types=biz,rnd&region=yeongnam,sudogwon&tech=ai,mfg&when=soon,h1' (기본값 생략, 순서 고정) */
   function toQuery(state) {
     var parts = [];
-    if (state.stage) parts.push('stage=' + state.stage);
-    if (state.types && state.types.length) parts.push('types=' + TYPES.filter(function (t) { return state.types.indexOf(t) >= 0; }).join(','));
-    if (state.region && state.region !== 'all') parts.push('region=' + state.region);
-    if (state.tech && state.tech !== 'all') parts.push('tech=' + state.tech);
-    if (state.when && state.when !== 'all') parts.push('when=' + state.when);
-    if (state.source && state.source !== 'all') parts.push('source=' + state.source);
+    var st = toList(state.stage, STAGES);
+    if (st.length) parts.push('stage=' + st.join(','));
+    var ty = toList(state.types, TYPES);
+    if (ty.length) parts.push('types=' + ty.join(','));
+    var rg = toList(state.region, REGIONS);
+    if (rg.length) parts.push('region=' + rg.join(','));
+    var tc = toList(state.tech, TECHS);
+    if (tc.length) parts.push('tech=' + tc.join(','));
+    var wh = toList(state.when, WHENS);
+    if (wh.length) parts.push('when=' + wh.join(','));
+    if (state.source && state.source !== 'all' && isSource(state.source)) parts.push('source=' + state.source);
     return parts.join('&');
   }
 
@@ -119,26 +143,49 @@
     return 'mss';
   }
 
-  /** 조건 일치 여부. opts.ignoreSource=true 면 출처 탭을 무시(탭별 건수 계산용) */
+  /**
+   * 조건 일치 여부. opts.ignoreSource=true 면 출처 탭을 무시(탭별 건수 계산용).
+   * 그룹 안: 선택한 값 중 하나라도 맞으면 통과(OR). 그룹 사이: 모두 맞아야(AND).
+   */
   function matches(p, state, opts) {
     if (!(opts && opts.ignoreSource)) {
       if (state.source && state.source !== 'all' && sourceTabOf(p) !== state.source) return false;
     }
-    if (state.stage && p.st.indexOf(state.stage) < 0) return false;
-    if (state.types && state.types.length) {
-      var hit = false;
-      for (var i = 0; i < state.types.length; i++) if (p.ty.indexOf(state.types[i]) >= 0) { hit = true; break; }
-      if (!hit) return false;
+    var stages = toList(state.stage, STAGES);
+    if (stages.length) {
+      var hitStage = false;
+      for (var i = 0; i < stages.length; i++) if (p.st.indexOf(stages[i]) >= 0) { hitStage = true; break; }
+      if (!hitStage) return false;
     }
-    if (state.region && state.region !== 'all') {
-      if (state.region === 'nation') {
-        if (p.rg.indexOf('nation') < 0) return false;
-      } else if (p.rg.indexOf(state.region) < 0 && p.rg.indexOf('nation') < 0) {
-        return false;
+    var types = toList(state.types, TYPES);
+    if (types.length) {
+      var hitType = false;
+      for (var j = 0; j < types.length; j++) if (p.ty.indexOf(types[j]) >= 0) { hitType = true; break; }
+      if (!hitType) return false;
+    }
+    var regs = toList(state.region, REGIONS);
+    if (regs.length) {
+      /* 선택 지역은 전국 공통 사업까지 포함, 'nation'만 고르면 전국 사업만 */
+      var hitRegion = false;
+      for (var k = 0; k < regs.length; k++) {
+        var r = regs[k];
+        if (r === 'nation') { if (p.rg.indexOf('nation') >= 0) { hitRegion = true; break; } }
+        else if (p.rg.indexOf(r) >= 0 || p.rg.indexOf('nation') >= 0) { hitRegion = true; break; }
       }
+      if (!hitRegion) return false;
     }
-    if (state.tech && state.tech !== 'all' && p.tc.indexOf(state.tech) < 0) return false;
-    if (state.when && state.when !== 'all' && p.wh.indexOf(state.when) < 0) return false;
+    var techs = toList(state.tech, TECHS);
+    if (techs.length) {
+      var hitTech = false;
+      for (var m = 0; m < techs.length; m++) if (p.tc.indexOf(techs[m]) >= 0) { hitTech = true; break; }
+      if (!hitTech) return false;
+    }
+    var whens = toList(state.when, WHENS);
+    if (whens.length) {
+      var hitWhen = false;
+      for (var n = 0; n < whens.length; n++) if (p.wh.indexOf(whens[n]) >= 0) { hitWhen = true; break; }
+      if (!hitWhen) return false;
+    }
     return true;
   }
 
@@ -168,18 +215,21 @@
     if (p.bt && p.bt > 0) return p.bt;
     return 0;
   }
-  /** 선택한 시기 창 안에서 가장 빠른 공고월(없으면 첫 공고월) */
+  /** 선택한 시기 창(들) 안에서 가장 빠른 공고월(없으면 첫 공고월) */
   function effectiveMonth(p, state) {
     if (!p.months || !p.months.length) return null;
-    if (state.when === 'soon') {
-      for (var i = 0; i < p.months.length; i++) if (SOON.indexOf(p.months[i]) >= 0) return p.months[i];
-      return null;
+    var whens = toList(state.when, WHENS);
+    if (!whens.length) return p.months[0];
+    var best = null, bestIdx = null;
+    for (var i = 0; i < p.months.length; i++) {
+      var m = p.months[i];
+      var inSoon = SOON.indexOf(m) >= 0 && whens.indexOf('soon') >= 0;
+      var inH1 = H1.indexOf(m) >= 0 && whens.indexOf('h1') >= 0;
+      if (!inSoon && !inH1) continue;
+      var mi = monthIdx(m);
+      if (bestIdx === null || mi < bestIdx) { bestIdx = mi; best = m; }
     }
-    if (state.when === 'h1') {
-      for (var j = 0; j < p.months.length; j++) if (H1.indexOf(p.months[j]) >= 0) return p.months[j];
-      return null;
-    }
-    return p.months[0];
+    return best;
   }
 
   /** TOP 순위 점수: 예산(로그) + 공고 임박도 + 지역 일치 + 주분류 일치 − 모집공고 없음 */
@@ -187,8 +237,14 @@
     var s = 2.2 * Math.log10(1 + budgetSort(p));
     var em = effectiveMonth(p, state);
     if (em) s += Math.max(0, 6 - 0.5 * monthIdx(em));
-    if (state.region && state.region !== 'all' && state.region !== 'nation' && p.rg.indexOf(state.region) >= 0) s += 4;
-    if (state.stage && p.stp && p.stp.indexOf(state.stage) >= 0) s += 2;
+    var regs = toList(state.region, REGIONS);
+    for (var i = 0; i < regs.length; i++) {
+      if (regs[i] !== 'nation' && p.rg.indexOf(regs[i]) >= 0) { s += 4; break; }
+    }
+    var stages = toList(state.stage, STAGES);
+    if (stages.length && p.stp) {
+      for (var j = 0; j < stages.length; j++) if (p.stp.indexOf(stages[j]) >= 0) { s += 2; break; }
+    }
     if (p.recruit === false) s -= 3;
     return s;
   }
@@ -236,40 +292,60 @@
   /** 일치 이유 칩 — 화면에 표시된 필터 조건에만 근거 */
   function chips(p, state) {
     var out = [];
-    var active = !!(state.stage || (state.types && state.types.length) || (state.region && state.region !== 'all') ||
-      (state.tech && state.tech !== 'all') || (state.when && state.when !== 'all'));
-    if (state.stage) out.push({ k: 'stage', t: LABELS.stage[state.stage][1] });
-    if (state.types && state.types.length) {
-      for (var i = 0; i < TYPES.length; i++) {
-        var t = TYPES[i];
-        if (state.types.indexOf(t) >= 0 && p.ty.indexOf(t) >= 0) out.push({ k: 'type', t: LABELS.type[t][1] });
+    var stages = toList(state.stage, STAGES);
+    var types = toList(state.types, TYPES);
+    var regs = toList(state.region, REGIONS);
+    var techs = toList(state.tech, TECHS);
+    var whens = toList(state.when, WHENS);
+    var active = !!(stages.length || types.length || regs.length || techs.length || whens.length);
+    for (var i = 0; i < stages.length; i++) {
+      if (p.st.indexOf(stages[i]) >= 0) out.push({ k: 'stage', t: LABELS.stage[stages[i]][1] });
+    }
+    if (types.length) {
+      for (var t = 0; t < TYPES.length; t++) {
+        var ty = TYPES[t];
+        if (types.indexOf(ty) >= 0 && p.ty.indexOf(ty) >= 0) out.push({ k: 'type', t: LABELS.type[ty][1] });
       }
     } else if (!active) {
       for (var j = 0; j < p.ty.length && j < 2; j++) out.push({ k: 'type', t: LABELS.type[p.ty[j]][1] });
     }
-    if (state.region && state.region !== 'all') {
-      var local = (p.local && state.region !== 'nation' && p.rg.indexOf(state.region) >= 0) ? p.local : null;
+    if (regs.length) {
+      var local = null;
+      for (var r = 0; r < regs.length; r++) {
+        if (regs[r] !== 'nation' && p.rg.indexOf(regs[r]) >= 0) { local = p.local || '전국'; break; }
+      }
       out.push({ k: 'region', t: local || '전국' });
     } else if (!active) {
       out.push({ k: 'region', t: p.local || '전국' });
     }
-    if (state.tech && state.tech !== 'all') out.push({ k: 'tech', t: LABELS.tech[state.tech][1] });
+    if (techs.length) {
+      for (var c = 0; c < TECHS.length; c++) {
+        var tc = TECHS[c];
+        if (techs.indexOf(tc) >= 0 && p.tc.indexOf(tc) >= 0) out.push({ k: 'tech', t: LABELS.tech[tc][1] });
+      }
+    }
     var em = effectiveMonth(p, state);
     if (em) out.push({ k: 'when', t: parseInt(em.slice(5, 7), 10) + '월 공고' });
-    return out.slice(0, 5);
+    return out.slice(0, 6);
   }
 
-  /** 상단 조건 요약(진행 표시). short=true면 짧은 라벨 */
+  /** 상단 조건 요약(진행 표시). short=true면 짧은 라벨. 한 그룹의 복수 선택은 ' · '로 묶는다. */
   function condSummary(state, short) {
     var ix = short ? 1 : 0;
     var out = [];
-    if (state.stage) out.push({ k: 'stage', t: LABELS.stage[state.stage][ix] });
-    if (state.types && state.types.length) {
-      out.push({ k: 'type', t: TYPES.filter(function (t) { return state.types.indexOf(t) >= 0; }).map(function (t) { return LABELS.type[t][ix]; }).join(' · ') });
+    function joined(keys, map) {
+      return keys.map(function (k) { return map[k][ix]; }).join(' · ');
     }
-    if (state.region && state.region !== 'all') out.push({ k: 'region', t: LABELS.region[state.region][ix] });
-    if (state.tech && state.tech !== 'all') out.push({ k: 'tech', t: LABELS.tech[state.tech][ix] });
-    if (state.when && state.when !== 'all') out.push({ k: 'when', t: LABELS.when[state.when][ix] });
+    var stages = toList(state.stage, STAGES);
+    if (stages.length) out.push({ k: 'stage', t: joined(stages, LABELS.stage) });
+    var types = toList(state.types, TYPES);
+    if (types.length) out.push({ k: 'type', t: joined(types, LABELS.type) });
+    var regs = toList(state.region, REGIONS);
+    if (regs.length) out.push({ k: 'region', t: joined(regs, LABELS.region) });
+    var techs = toList(state.tech, TECHS);
+    if (techs.length) out.push({ k: 'tech', t: joined(techs, LABELS.tech) });
+    var whens = toList(state.when, WHENS);
+    if (whens.length) out.push({ k: 'when', t: joined(whens, LABELS.when) });
     if (state.source && state.source !== 'all') out.push({ k: 'source', t: LABELS.source[state.source][ix] });
     return out;
   }
@@ -277,17 +353,17 @@
   /** 진행 단계: 단계·성격·(지역/분야)·시기 중 채운 것 */
   function filledSteps(state) {
     var n = 0;
-    if (state.stage) n++;
-    if (state.types && state.types.length) n++;
-    if ((state.region && state.region !== 'all') || (state.tech && state.tech !== 'all')) n++;
-    if (state.when && state.when !== 'all') n++;
+    if (toList(state.stage, STAGES).length) n++;
+    if (toList(state.types, TYPES).length) n++;
+    if (toList(state.region, REGIONS).length || toList(state.tech, TECHS).length) n++;
+    if (toList(state.when, WHENS).length) n++;
     return n;
   }
 
   return {
     STAGES: STAGES, TYPES: TYPES, REGIONS: REGIONS, TECHS: TECHS, WHENS: WHENS, SOURCES: SOURCES,
     LABELS: LABELS, SOON: SOON, H1: H1,
-    defaultState: defaultState, parseQuery: parseQuery, toQuery: toQuery,
+    defaultState: defaultState, toList: toList, parseQuery: parseQuery, toQuery: toQuery,
     sourceTabOf: sourceTabOf, matches: matches, filterPrograms: filterPrograms, sourceCounts: sourceCounts,
     score: score, topPrograms: topPrograms, effectiveMonth: effectiveMonth, firstMonth: firstMonth,
     budgetSort: budgetSort, fmtNum: fmtNum, budgetText: budgetText, chips: chips, condSummary: condSummary,

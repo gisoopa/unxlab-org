@@ -196,7 +196,8 @@ eq(M.filterPrograms(P, Object.assign(M.defaultState(), { when: 'h1' })).length, 
   eq(a, b, '같은 조건 → 같은 TOP5');
   /* 잘못된 값은 무시 */
   const bad = M.parseQuery('?stage=nope&types=xx,biz,zz&region=mars&tech=&when=later&source=naver');
-  eq(bad.stage, ''); eq(bad.types.join(','), 'biz'); eq(bad.region, 'all'); eq(bad.tech, 'all'); eq(bad.when, 'all'); eq(bad.source, 'all');
+  eq(bad.stage.length, 0, '모르는 stage 무시'); eq(bad.types.join(','), 'biz'); eq(bad.region.length, 0, '모르는 region 무시'); eq(bad.tech.length, 0); eq(bad.when.length, 0); eq(bad.source, 'all');
+  eq(M.toQuery(bad), 'types=biz', '모르는 값은 query에도 남지 않음');
   /* types 순서 정규화 */
   eq(M.parseQuery('?types=rnd,biz').types.join(','), 'biz,rnd', 'types 정규화 순서');
   eq(M.parseQuery('?source=startup&when=soon&region=nation').source, 'startup');
@@ -222,6 +223,160 @@ eq(M.filterPrograms(P, Object.assign(M.defaultState(), { when: 'h1' })).length, 
 for (const p of P) {
   ok(M.budgetText(p) === '' || /억 원/.test(M.budgetText(p)), '예산 표기 형식 ' + p.id);
   ok(typeof p.text === 'string' && p.text.length > 0, '요약 존재 ' + p.id);
+}
+
+/* 15. 복수 선택 — 그룹 안 OR */
+{
+  const s = Object.assign(M.defaultState(), { stage: ['pre', 'early'] });
+  const m = M.filterPrograms(P, s);
+  eq(m.length, 323, 'stage pre+early = 323 (OR 합집합)');
+  ok(m.length < 294 + 115, 'stage pre+early 교집합은 한 번만');
+  ok(m.every(p => p.st.includes('pre') || p.st.includes('early')), 'pre 또는 early');
+  ok(m.some(p => p.st.includes('pre') && !p.st.includes('early')) && m.some(p => p.st.includes('early') && !p.st.includes('pre')), '양쪽 단독 항목 모두 포함');
+  eq(M.filterPrograms(P, Object.assign(M.defaultState(), { stage: ['pre', 'growth'] })).length, 496, 'stage pre+growth = 496');
+  /* 세 개 이상 */
+  const three = M.filterPrograms(P, Object.assign(M.defaultState(), { stage: ['early', 'retry', 'lab'] }));
+  eq(three.length, P.filter(p => p.st.includes('early') || p.st.includes('retry') || p.st.includes('lab')).length, 'stage 3개 OR');
+}
+{
+  const s = Object.assign(M.defaultState(), { types: ['biz', 'rnd'] });
+  const m = M.filterPrograms(P, s);
+  eq(m.length, 345, 'types biz+rnd = 345 (OR 합집합)');
+  ok(m.every(p => p.ty.includes('biz') || p.ty.includes('rnd')), 'biz 또는 rnd');
+  eq(M.filterPrograms(P, Object.assign(M.defaultState(), { types: ['biz', 'space'] })).length, 335, 'types biz+space = 335');
+}
+{
+  /* 지역: 영남+수도권 → 영남 ∪ 수도권 ∪ 전국 */
+  const s = Object.assign(M.defaultState(), { region: ['yeongnam', 'sudogwon'] });
+  const m = M.filterPrograms(P, s);
+  eq(m.length, 475, 'region 영남+수도권 = 475 (영남 360 ∪ 수도권 338)');
+  ok(m.every(p => p.rg.includes('nation') || p.rg.includes('yeongnam') || p.rg.includes('sudogwon')), '영남·수도권·전국만');
+  ok(m.every(p => !p.local || p.rg.includes('yeongnam') || p.rg.includes('sudogwon')), '지역 지자체는 영남·수도권만');
+  ok(m.some(p => p.local && ['경남', '서울', '경기'].includes(p.local)), '지역 지자체 사업 포함');
+  /* 전국 + 영남 = 영남(전국이 영남에 포함되므로) */
+  eq(M.filterPrograms(P, Object.assign(M.defaultState(), { region: ['nation', 'yeongnam'] })).length, 360, 'region 전국+영남 = 360');
+  eq(M.filterPrograms(P, Object.assign(M.defaultState(), { region: ['chungcheong', 'honam'] })).length, 394, 'region 충청+호남 = 394');
+}
+{
+  const s = Object.assign(M.defaultState(), { tech: ['ai', 'mfg'] });
+  const m = M.filterPrograms(P, s);
+  eq(m.length, 110, 'tech AI+제조·소재 = 110 (OR 합집합)');
+  ok(m.every(p => p.tc.includes('ai') || p.tc.includes('mfg')), 'AI 또는 제조·소재');
+  ok(m.some(p => p.tc.includes('ai') && !p.tc.includes('mfg')) && m.some(p => p.tc.includes('mfg') && !p.tc.includes('ai')), '양쪽 단독 항목 모두 포함');
+  eq(M.filterPrograms(P, Object.assign(M.defaultState(), { tech: ['ai', 'bio'] })).length, 88, 'tech AI+바이오 = 88');
+}
+{
+  /* 시기: 당장+상반기 = 공고월 있는 전체 517건 */
+  const s = Object.assign(M.defaultState(), { when: ['soon', 'h1'] });
+  const m = M.filterPrograms(P, s);
+  eq(m.length, 517, 'when 당장+상반기 = 517');
+  eq(m.length, P.filter(p => p.wh.length > 0).length, 'when 두 창 = 공고월 보유 전체');
+  ok(m.every(p => p.wh.includes('soon') || p.wh.includes('h1')), 'soon 또는 h1');
+  /* 여러 창을 고르면 그 안에서 가장 빠른 공고월 */
+  const both = P.find(p => p.months.some(x => M.SOON.includes(x)) && p.months.some(x => M.H1.includes(x)));
+  ok(!!both, '두 창에 걸친 사업 존재');
+  eq(M.effectiveMonth(both, s), '2027-02', '두 창 선택 시 가장 빠른 달(2027-02)');
+  eq(M.effectiveMonth(both, Object.assign(M.defaultState(), { when: ['h1'] })), '2027-03', 'h1만 선택 시 h1 달(2027-03)');
+  const h1Only = P.find(p => p.months.some(x => M.H1.includes(x)) && !p.months.some(x => M.SOON.includes(x)));
+  eq(M.effectiveMonth(h1Only, s), M.effectiveMonth(h1Only, Object.assign(M.defaultState(), { when: ['h1'] })), 'h1 전용 사업은 두 창 선택에서도 h1 달');
+}
+
+/* 16. 그룹 간 AND — 다른 그룹은 모두 만족해야 */
+{
+  const s = Object.assign(M.defaultState(), { stage: ['pre', 'early'], types: ['rnd'] });
+  const m = M.filterPrograms(P, s);
+  eq(m.length, 4, 'stage 예비+초기 AND types R&D = 4');
+  ok(m.every(p => (p.st.includes('pre') || p.st.includes('early')) && p.ty.includes('rnd')), '두 그룹 모두 일치');
+  eq(m.length, P.filter(p => (p.st.includes('pre') || p.st.includes('early')) && p.ty.includes('rnd')).length, '수동 OR/AND 계산과 동일');
+  /* 5개 그룹 전부 복수 선택 + AND */
+  const all = M.parseQuery('?stage=pre,early&types=biz,rnd&region=yeongnam,sudogwon&tech=ai,mfg&when=soon,h1');
+  const man = P.filter(p =>
+    (p.st.includes('pre') || p.st.includes('early')) &&
+    (p.ty.includes('biz') || p.ty.includes('rnd')) &&
+    (p.rg.includes('nation') || p.rg.includes('yeongnam') || p.rg.includes('sudogwon')) &&
+    (p.tc.includes('ai') || p.tc.includes('mfg')) &&
+    (p.wh.includes('soon') || p.wh.includes('h1')));
+  const got = M.filterPrograms(P, all);
+  eq(got.length, man.length, '5그룹 복수 선택 결과 = 수동 계산');
+  ok(got.length > 0, '5그룹 복수 선택 표본 있음');
+  const res = M.topPrograms(P, all, 5);
+  ok(res.list.every(p => got.includes(p)), 'TOP5는 모두 조건 일치');
+  const cc = M.sourceCounts(P, all);
+  eq(cc.startup + cc.motir + cc.mss, cc.all, '복수 선택에서도 탭별 합 = 전체');
+  eq(cc.all, got.length, '복수 선택 sourceCounts.all = filterPrograms');
+  console.log('  시나리오 D(5그룹 복수 선택):', got.length, '건 →', res.list.map(p => p.name.slice(0, 22)).join(' / '));
+}
+
+/* 17. '전체'는 그룹 비우기(reset) — 상태에는 'all'이 남지 않는다 */
+{
+  eq(M.toList('all').length, 0, 'toList(all) = []');
+  eq(M.toList(['all', 'ai']).join(','), 'ai', '배열 속 all은 버림');
+  eq(M.toList(['ai', 'ai']).join(','), 'ai', '중복 제거');
+  const cleared = M.parseQuery('?region=all&tech=all&when=all&stage=all');
+  eq(M.toQuery(cleared), '', 'all만 있으면 빈 query');
+  eq(M.filterPrograms(P, cleared).length, 644, 'all은 필터 없음과 동일');
+  eq(M.filledSteps(cleared), 0, 'all은 단계 진행 0');
+  /* 빈 배열 = 전체 */
+  eq(M.filterPrograms(P, Object.assign(M.defaultState(), { region: [], tech: [], when: [], stage: [] })).length, 644, '빈 배열 = 전체 644');
+  eq(M.matches(P[0], Object.assign(M.defaultState(), { region: 'all', tech: 'all', when: 'all' })), true, '문자열 all도 전체로');
+}
+
+/* 18. 복수 값 URL round-trip */
+{
+  const q = 'stage=pre,early&types=biz,rnd&region=yeongnam,sudogwon&tech=ai,mfg&when=soon,h1';
+  const s = M.parseQuery('?' + q);
+  eq(s.stage.join(','), 'pre,early'); eq(s.types.join(','), 'biz,rnd'); eq(s.region.join(','), 'yeongnam,sudogwon');
+  eq(s.tech.join(','), 'ai,mfg'); eq(s.when.join(','), 'soon,h1');
+  eq(M.toQuery(s), q, '복수 값 query 순서 고정 round-trip');
+  eq(JSON.stringify(M.parseQuery('?' + M.toQuery(s))), JSON.stringify(s), '복수 값 parse(toQuery) 동일');
+  /* 기존 단일 값 URL 그대로 호환 */
+  const legacy = 'stage=pre&types=biz&region=yeongnam&tech=ai&when=soon&source=motir';
+  eq(M.toQuery(M.parseQuery('?' + legacy)), legacy, '단일 값 URL 호환');
+  eq(M.parseQuery('?' + legacy).stage.join(','), 'pre');
+  /* 순서 정규화·중복 제거·모르는 값 제거 */
+  eq(M.toQuery(M.parseQuery('?stage=early,pre')), 'stage=pre,early', 'stage 순서 정규화');
+  eq(M.toQuery(M.parseQuery('?region=sudogwon,yeongnam')), 'region=yeongnam,sudogwon', 'region 순서 정규화');
+  eq(M.toQuery(M.parseQuery('?tech=mfg,ai,ai')), 'tech=ai,mfg', 'tech 중복 제거 + 순서');
+  eq(M.toQuery(M.parseQuery('?when=h1,soon,h1')), 'when=soon,h1', 'when 순서 + 중복');
+  eq(M.toQuery(M.parseQuery('?stage=pre,nope&types=biz,zz')), 'stage=pre&types=biz', '모르는 값만 제거');
+  /* 같은 조건 → 같은 TOP5 */
+  const a = M.topPrograms(P, s, 5).list.map(p => p.id).join(',');
+  const b = M.topPrograms(P, M.parseQuery('?' + M.toQuery(s)), 5).list.map(p => p.id).join(',');
+  eq(a, b, '복수 값 조건 → 같은 TOP5');
+}
+
+/* 19. 복수 선택 표기 — 요약·일치 칩·진행 단계 */
+{
+  const s = M.parseQuery('?stage=pre,early&types=biz,rnd&region=yeongnam,sudogwon&tech=ai,mfg&when=soon,h1');
+  const cs = M.condSummary(s).map(c => c.k + ':' + c.t);
+  ok(cs.some(x => x.startsWith('stage:') && x.includes('예비') && x.includes('초기')), '요약 stage 예비·초기: ' + cs.join('|'));
+  ok(cs.some(x => x.startsWith('region:') && x.includes('영남') && x.includes('수도권')), '요약 region 영남·수도권');
+  ok(cs.some(x => x.startsWith('tech:') && x.includes('AI') && x.includes('제조·소재')), '요약 tech AI·제조·소재');
+  ok(cs.some(x => x.startsWith('when:') && x.includes('당장') && x.includes('상반기')), '요약 when 당장·상반기');
+  eq(M.filledSteps(s), 4, '복수 선택도 4단계 채움');
+  /* 단일·복수 모두 같은 라벨 모드(전체 라벨 / 짧은 라벨), 복수는 ' · '로 묶음 */
+  eq(M.condSummary(M.parseQuery('?stage=pre'))[0].t, '예비창업자', '단일 stage 긴 라벨');
+  eq(M.condSummary(M.parseQuery('?stage=pre,early'))[0].t, '예비창업자 · 초기 창업 (3년 이내)', '복수 stage 긴 라벨 묶음');
+  eq(M.condSummary(M.parseQuery('?stage=pre,early'), true)[0].t, '예비 · 초기', '짧은 요약은 짧은 라벨 묶음');
+  /* 일치 칩: pre·early 둘 다 가진 사업은 칩 둘 다 */
+  const both = P.find(p => p.st.includes('pre') && p.st.includes('early'));
+  ok(!!both, '예비·초기 겹치는 사업 존재');
+  const ch = M.chips(both, Object.assign(M.defaultState(), { stage: ['pre', 'early'] })).map(c => c.t);
+  ok(ch.includes('예비') && ch.includes('초기'), 'stage 칩 예비·초기 둘 다: ' + ch.join(','));
+  /* tech 칩: AI·제조·소재 둘 다 가진 사업 */
+  const tm = P.find(p => p.tc.includes('ai') && p.tc.includes('mfg'));
+  ok(!!tm, 'AI·제조 겹치는 사업 존재');
+  const tch = M.chips(tm, Object.assign(M.defaultState(), { tech: ['ai', 'mfg'] })).map(c => c.t);
+  ok(tch.includes('AI') && tch.includes('제조·소재'), 'tech 칩 AI·제조 둘 다: ' + tch.join(','));
+  /* 지역 칩: 선택한 지자체가 맞으면 그 지역명, 전국 사업이면 '전국' */
+  const yn = M.filterPrograms(P, M.parseQuery('?region=yeongnam,sudogwon'));
+  const localHit = yn.find(p => p.local === '경남');
+  ok(!!localHit && M.chips(localHit, M.parseQuery('?region=yeongnam,sudogwon')).some(c => c.k === 'region' && c.t === '경남'), '지역 칩 경남');
+  const natOnly = yn.find(p => p.rg.join(',') === 'nation');
+  ok(!!natOnly && M.chips(natOnly, M.parseQuery('?region=yeongnam,sudogwon')).some(c => c.k === 'region' && c.t === '전국'), '지역 칩 전국');
+  /* 점수: 복수 지역·단계 중 하나라도 맞으면 가점 */
+  const sc = M.score(localHit, M.parseQuery('?stage=pre,early&region=yeongnam,sudogwon'));
+  ok(sc === sc && typeof sc === 'number', '복수 선택 점수 계산');
 }
 
 console.log('✅ matcher tests passed:', passed, 'assertions');
