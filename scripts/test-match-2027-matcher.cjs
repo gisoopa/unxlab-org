@@ -34,7 +34,7 @@ for (const p of P) {
   ok(p.ty.every(s => M.TYPES.includes(s)), 'ty 코드 ' + p.id);
   ok(p.rg.every(s => M.REGIONS.includes(s) && s !== 'all'), 'rg 코드 ' + p.id);
   ok(p.tc.every(s => M.TECHS.includes(s) && s !== 'all'), 'tc 코드 ' + p.id);
-  ok(p.wh.every(s => ['soon', 'h1'].includes(s)), 'wh 코드 ' + p.id);
+  ok(p.wh.every(s => ['soon', 'h1', 'h2'].includes(s)), 'wh 코드 ' + p.id);
 }
 
 /* 2. 기본 상태 */
@@ -48,8 +48,8 @@ const t0b = M.topPrograms(P, s0, 5);
 eq(t0.list.map(p => p.id).join(','), t0b.list.map(p => p.id).join(','), 'TOP5 결정적');
 eq(new Set(t0.list.map(p => p.id)).size, 5, 'TOP5 중복 없음');
 
-/* 3. 단계 단일 필터 — 2026-12-26 단계분류 검수표 반영(365건 오버라이드) 후 건수 */
-const stageCounts = { pre: 278, early: 526, growth: 479, retry: 11, lab: 108 };
+/* 3. 단계 단일 필터 — 2026-12-26 단계분류 검수표 반영(365건 오버라이드) + 미분류 27건 재검토 21건 = 386건 오버라이드 후 건수 */
+const stageCounts = { pre: 279, early: 547, growth: 500, retry: 11, lab: 108 };
 for (const [k, n] of Object.entries(stageCounts)) {
   const s = Object.assign(M.defaultState(), { stage: k });
   eq(M.filterPrograms(P, s).length, n, 'stage=' + k);
@@ -66,7 +66,7 @@ for (const [k, n] of Object.entries(stageCounts)) {
   const s = Object.assign(M.defaultState(), { stage: 'lab' });
   eq(M.filterPrograms(P, s).filter(p => p.src.startsWith('rnd')).length, 86, 'lab R&D 86');
 }
-/* 초기 창업: R&D 중소기업 대상 112건 + 창업지원 414건 = 526, early×출처 탭 모두 0건 아님 */
+/* 초기 창업: R&D 중소기업 대상 112건 + 창업지원 435건 = 547, early×출처 탭 모두 0건 아님 */
 {
   const s = Object.assign(M.defaultState(), { stage: 'early' });
   const m = M.filterPrograms(P, s);
@@ -88,7 +88,8 @@ for (const [k, n] of Object.entries(stageCounts)) {
   ok(ur.list.every(p => p.src === 'rnd_m' && p.st.includes('early')), '상혁 님 조건 TOP5는 산업부 R&D·초기');
   const uc = M.sourceCounts(P, user);
   eq(uc.motir, 74, '상혁 님 조건 산업부 R&D 탭 건수 74');
-  eq(uc.all, 192, '상혁 님 조건 전체 출처 건수 192 = 창업지원 85 + 산업부 74 + 중기부 33');
+  eq(uc.all, 197, '상혁 님 조건 전체 출처 건수 197 = 창업지원 90 + 산업부 74 + 중기부 33 (v6 미분류 재검토 5건 추가 포함)');
+  eq(uc.startup, 90, '상혁 님 조건 창업지원 탭 90');
   eq(uc.startup + uc.motir + uc.mss, uc.all, '탭별 합 = 전체');
 }
 
@@ -246,7 +247,10 @@ eq(M.filterPrograms(P, Object.assign(M.defaultState(), { when: 'h1' })).length, 
   eq(M.budgetText(c001), '공고예산 4,221억 원 · 사업예산 4,411억 원');
   const noBudget = P.filter(p => !p.bn && !p.bt);
   ok(noBudget.length > 0 && noBudget.every(p => M.budgetText(p) === ''), '예산 없으면 표시 안 함');
-  eq(M.fmtNum(35), '35'); eq(M.fmtNum(4221), '4,221'); eq(M.fmtNum(0.53), '0.5'); eq(M.fmtNum(131.4), '131.4');
+  eq(M.fmtNum(35), '35'); eq(M.fmtNum(4221), '4,221'); eq(M.fmtNum(131.4), '131.4');
+  /* 1억 원 미만은 반올림 만 원 단위 (v6) */
+  eq(M.fmtNum(0.006), '60'); eq(M.fmtNum(0.02), '200'); eq(M.fmtNum(0.043), '430'); eq(M.fmtNum(0.53), '5,300');
+  eq(M.fmtEok(0.006), '60만 원'); eq(M.fmtEok(0.02), '200만 원'); eq(M.fmtEok(0.043), '430만 원'); eq(M.fmtEok(1.63), '1.6억 원');
   const s = M.parseQuery('?stage=pre&types=biz&region=yeongnam&when=soon');
   eq(M.filledSteps(s), 4, '4단계 모두 채움');
   eq(M.filledSteps(M.defaultState()), 0);
@@ -258,19 +262,32 @@ eq(M.filterPrograms(P, Object.assign(M.defaultState(), { when: 'h1' })).length, 
 
 /* 14. 알 수 없는 데이터 없음 */
 for (const p of P) {
-  ok(M.budgetText(p) === '' || /억 원/.test(M.budgetText(p)), '예산 표기 형식 ' + p.id);
+  ok(M.budgetText(p) === '' || /(억 원|만 원)/.test(M.budgetText(p)), '예산 표기 형식 ' + p.id);
+  ok(!/(^|\s)0억 원/.test(M.budgetText(p)), '0억 원 표기 없음 ' + p.id + ' → ' + M.budgetText(p));
   ok(typeof p.text === 'string' && p.text.length > 0, '요약 존재 ' + p.id);
+}
+/* 소액 예산 3건 실측 (v6): l037 0.006억 → 60만 원 / l085 0.02억 → 200만 원 / l304 0.043억 → 430만 원 */
+{
+  const l037 = P.find(p => p.id === 'l037'), l085 = P.find(p => p.id === 'l085'), l304 = P.find(p => p.id === 'l304');
+  eq(l037.bn, 0.006, 'l037 공고예산 원문 0.006억'); eq(l037.bt, 0.006, 'l037 사업예산 원문 0.006억');
+  eq(M.budgetText(l037), '공고예산 60만 원', 'l037 → 60만 원');
+  eq(l085.bn, 0.02, 'l085 공고예산 원문 0.02억'); eq(l085.bt, 0.14, 'l085 사업예산 원문 0.14억');
+  eq(M.budgetText(l085), '공고예산 200만 원 · 사업예산 1,400만 원', 'l085 → 200만 원 · 1,400만 원');
+  eq(l304.bn, 0.043, 'l304 공고예산 원문 0.043억'); eq(l304.bt, 0.043, 'l304 사업예산 원문 0.043억');
+  eq(M.budgetText(l304), '공고예산 430만 원', 'l304 → 430만 원');
+  /* 1억 원 이상은 기존 억 원 표기 유지 */
+  eq(M.budgetText(P.find(p => p.id === 'c001')), '공고예산 4,221억 원 · 사업예산 4,411억 원', 'c001 억 원 표기 유지');
 }
 
 /* 15. 복수 선택 — 그룹 안 OR */
 {
   const s = Object.assign(M.defaultState(), { stage: ['pre', 'early'] });
   const m = M.filterPrograms(P, s);
-  eq(m.length, 576, 'stage pre+early = 576 (OR 합집합)');
-  ok(m.length < 278 + 526, 'stage pre+early 교집합은 한 번만');
+  eq(m.length, 597, 'stage pre+early = 597 (OR 합집합)');
+  ok(m.length < 279 + 547, 'stage pre+early 교집합은 한 번만');
   ok(m.every(p => p.st.includes('pre') || p.st.includes('early')), 'pre 또는 early');
   ok(m.some(p => p.st.includes('pre') && !p.st.includes('early')) && m.some(p => p.st.includes('early') && !p.st.includes('pre')), '양쪽 단독 항목 모두 포함');
-  eq(M.filterPrograms(P, Object.assign(M.defaultState(), { stage: ['pre', 'growth'] })).length, 585, 'stage pre+growth = 585');
+  eq(M.filterPrograms(P, Object.assign(M.defaultState(), { stage: ['pre', 'growth'] })).length, 606, 'stage pre+growth = 606');
   /* 세 개 이상 */
   const three = M.filterPrograms(P, Object.assign(M.defaultState(), { stage: ['early', 'retry', 'lab'] }));
   eq(three.length, P.filter(p => p.st.includes('early') || p.st.includes('retry') || p.st.includes('lab')).length, 'stage 3개 OR');
@@ -303,11 +320,12 @@ for (const p of P) {
   eq(M.filterPrograms(P, Object.assign(M.defaultState(), { tech: ['ai', 'bio'] })).length, 88, 'tech AI+바이오 = 88');
 }
 {
-  /* 시기: 당장+상반기 = 공고월 있는 전체 517건 + 상시 모집 57건 = 574 */
+  /* 시기: 당장+상반기 = 공고월 있는 517건 + 상시 모집 57건 = 574 (하반기 h2 버킷은 v6에서 별도 추가) */
   const s = Object.assign(M.defaultState(), { when: ['soon', 'h1'] });
   const m = M.filterPrograms(P, s);
   eq(m.length, 574, 'when 당장+상반기 = 574 (공고월 517 + 상시 57)');
-  eq(m.length, P.filter(p => p.wh.length > 0 || M.isAlways(p)).length, 'when 두 창 = 공고월 보유 517 + 상시 57');
+  eq(m.length, P.filter(p => p.wh.includes('soon') || p.wh.includes('h1') || M.isAlways(p)).length, 'when 두 창 = 공고월 보유 517 + 상시 57');
+  eq(P.filter(p => p.wh.length > 0 || M.isAlways(p)).length, 592, '공고월 보유 535 + 상시 57 = 592 (하반기 포함)');
   ok(m.every(p => p.wh.includes('soon') || p.wh.includes('h1') || M.isAlways(p)), 'soon 또는 h1 또는 상시');
   /* 여러 창을 고르면 그 안에서 가장 빠른 공고월 */
   const both = P.find(p => p.months.some(x => M.SOON.includes(x)) && p.months.some(x => M.H1.includes(x)));
@@ -322,7 +340,7 @@ for (const p of P) {
 {
   const s = Object.assign(M.defaultState(), { stage: ['pre', 'early'], types: ['rnd'] });
   const m = M.filterPrograms(P, s);
-  eq(m.length, 121, 'stage 예비+초기 AND types R&D = 121 (창업지원 R&D 9 + R&D 초기 112)');
+  eq(m.length, 122, 'stage 예비+초기 AND types R&D = 122 (창업지원 R&D 10 + R&D 초기 112; c053 AX혁신기업창의기술개발 포함)');
   ok(m.every(p => (p.st.includes('pre') || p.st.includes('early')) && p.ty.includes('rnd')), '두 그룹 모두 일치');
   eq(m.length, P.filter(p => (p.st.includes('pre') || p.st.includes('early')) && p.ty.includes('rnd')).length, '수동 OR/AND 계산과 동일');
   /* 5개 그룹 전부 복수 선택 + AND */
@@ -492,6 +510,134 @@ for (const p of P) {
   ok(ch.includes('동남권'), '지역 칩 regionText(동남권): ' + ch.join(','));
   const ch2 = M.chips(P.find(p => p.id === 'mss-28'), M.defaultState()).map(c => c.t);
   ok(ch2.includes('비수도권'), '기본 칩 regionText(비수도권): ' + ch2.join(','));
+}
+
+/* 23. 하반기(h2) 시기 필터 + 일정 미정 45건 (2026-12-26 v6) */
+{
+  ok(M.WHENS.includes('h2'), 'WHENS에 h2 포함');
+  eq(M.LABELS.when.h2[0], '하반기 (7월~12월)', '하반기 긴 라벨');
+  eq(M.LABELS.when.h2[1], '7~12월', '하반기 짧은 라벨');
+  eq(M.H2.join(','), '2027-07,2027-08,2027-09,2027-10,2027-11,2027-12', 'H2 = 2027-07~12');
+  /* 2027-07~12 공고월을 가진 사업 21건 + 상시 모집 57건 = 78건 */
+  eq(P.filter(p => p.wh.includes('h2')).length, 21, 'wh h2 태깅 21건');
+  eq(P.filter(p => p.months.length && p.months.every(m => M.H2.includes(m))).length, 18, '하반기 전용 18건');
+  const h2 = M.filterPrograms(P, Object.assign(M.defaultState(), { when: 'h2' }));
+  eq(h2.length, 78, 'when=h2 78 = 하반기 공고월 21 + 상시 57');
+  ok(h2.every(p => p.wh.includes('h2') || M.isAlways(p)), 'h2 결과 = h2 월 공고 또는 상시');
+  ok(P.filter(M.isAlways).every(p => h2.includes(p)), '상시 모집은 하반기에서도 포함');
+  ok(!h2.some(p => p.id === 'motir-03'), '2027-04 공고 motir-03 은 h2 아님');
+  ok(!h2.some(p => p.months.length && p.months.every(m => m < '2027-07')), 'h2 결과에 상반기 전용 사업 없음');
+  /* h1+h2 = 상반기∪하반기 공고월 + 상시 */
+  const h12 = M.filterPrograms(P, Object.assign(M.defaultState(), { when: ['h1', 'h2'] }));
+  eq(h12.length, P.filter(p => p.wh.includes('h1') || p.wh.includes('h2') || M.isAlways(p)).length, 'h1+h2 = 수동 합집합');
+  /* 상반기·하반기 걸친 사업은 h2에서도 하반기 월이 잡힌다 */
+  const l155 = P.find(p => p.id === 'l155');
+  ok(l155.wh.includes('h1') && l155.wh.includes('h2'), 'l155 상반기·하반기 양쪽 태깅');
+  eq(M.effectiveMonth(l155, Object.assign(M.defaultState(), { when: ['h2'] })), '2027-07', 'l155 h2 선택 시 7월');
+  ok(M.chips(l155, Object.assign(M.defaultState(), { when: ['h2'] })).some(c => c.k === 'when' && c.t === '7월 공고'), 'l155 h2 칩 "7월 공고"');
+  const h2only = P.find(p => p.months.length && p.months.every(m => M.H2.includes(m)));
+  eq(M.effectiveMonth(h2only, Object.assign(M.defaultState(), { when: ['h2'] })), h2only.months[0], 'h2 전용 사업 effectiveMonth = 첫 하반기 월');
+  eq(M.effectiveMonth(h2only, Object.assign(M.defaultState(), { when: ['h1'] })), null, 'h2 전용 사업은 h1 선택 시 effectiveMonth null');
+  ok(!M.chips(h2only, Object.assign(M.defaultState(), { when: ['h1'] })).some(c => c.k === 'when'), 'h2 전용 사업은 h1 칩 없음');
+  /* URL round-trip */
+  eq(M.parseQuery('?when=h2').when.join(','), 'h2', 'parseQuery when=h2');
+  eq(M.toQuery(M.parseQuery('?when=h2')), 'when=h2', 'toQuery when=h2');
+  eq(M.toQuery(M.parseQuery('?when=soon,h1,h2')), 'when=soon,h1,h2', 'when=soon,h1,h2 순서 고정');
+  eq(M.toQuery(M.parseQuery('?when=h2,soon')), 'when=soon,h2', 'when 순서 정규화 h2');
+  eq(JSON.stringify(M.parseQuery('?' + M.toQuery(M.parseQuery('?when=soon,h1,h2')))), JSON.stringify(M.parseQuery('?when=soon,h1,h2')), 'when h2 round-trip 동일');
+  /* 세 시기 모두 = 공고월 보유 535 + 상시 57 = 592 */
+  const all3 = M.filterPrograms(P, Object.assign(M.defaultState(), { when: ['soon', 'h1', 'h2'] }));
+  eq(all3.length, 592, 'when 당장+상반기+하반기 = 592 (공고월 보유 535 + 상시 57)');
+  eq(all3.length, P.filter(p => p.wh.length > 0 || M.isAlways(p)).length, '세 시기 합=공고월 보유+상시');
+  /* 일정 미정 45건은 어떤 시기를 골라도 제외 — '전체'에서만 */
+  const undecided = P.filter(p => !p.months.length && p.mtxt === '공고 일정 확인');
+  eq(undecided.length, 45, '일정 미정 45건');
+  ok(undecided.every(p => !all3.includes(p)), '일정 미정은 시기 필터 결과에 없음');
+  eq(P.filter(p => !p.months.length && p.mtxt === '상시 모집').length, 57, '상시 모집 57건(일정 미정과 구분)');
+  /* 시기 칩 요약 */
+  eq(M.condSummary(M.parseQuery('?when=h2'), true)[0].t, '7~12월', '짧은 요약 하반기');
+  eq(M.condSummary(M.parseQuery('?when=h1,h2'))[0].t, '상반기 (3월~6월) · 하반기 (7월~12월)', '복수 시기 요약');
+  /* 점수: 하반기 사업도 임박도 가산점(기준월 2026-12, 2027-07 → 6-0.5*7=2.5) */
+  const pJul = P.find(p => p.id === 'l155');
+  const em = M.effectiveMonth(pJul, M.defaultState());
+  ok(em === '2027-03', 'l155 기본(전체) effectiveMonth = 가장 빠른 2027-03');
+  const scJul = M.score(h2only, Object.assign(M.defaultState(), { when: ['h2'] }));
+  ok(scJul === scJul && typeof scJul === 'number', 'h2 점수 계산');
+}
+
+/* 24. 지난 공고 문구 — 모든 공고월이 기준월보다 이전이면 "공고 예정" 대신 "일정 확인 필요" (2026-12-26 v6) */
+{
+  /* 기준월 2026-12: 지난 공고 6건 */
+  const past = P.filter(p => p.months.length && p.months.every(m => m < '2026-12'));
+  eq(past.map(p => p.id).sort().join(','), 'l003,l008,l285,l286,l292,l391', '지난 공고 6건 = l003·l008·l285·l286·l292·l391');
+  eq(M.announceText(P.find(p => p.id === 'l003')), '일정 확인 필요 (원문 기준 지난 공고월: 2026년 2월)', 'l003 군포 2026-02');
+  eq(M.announceText(P.find(p => p.id === 'l008')), '일정 확인 필요 (원문 기준 지난 공고월: 2026년 11월)', 'l008 삼척 2026-11');
+  eq(M.announceText(P.find(p => p.id === 'l285')), '일정 확인 필요 (원문 기준 지난 공고월: 2026년 11월)', 'l285 디딤스페이스 2026-11');
+  eq(M.announceText(P.find(p => p.id === 'l286')), '일정 확인 필요 (원문 기준 지난 공고월: 2026년 11월)', 'l286 비상스페이스 2026-11');
+  eq(M.announceText(P.find(p => p.id === 'l292')), '일정 확인 필요 (원문 기준 지난 공고월: 2026년 10월)', 'l292 울주 꿈꾸는청년대장간 2026-10');
+  eq(M.announceText(P.find(p => p.id === 'l391')), '일정 확인 필요 (원문 기준 지난 공고월: 2026년 4월)', 'l391 CES 2026-04');
+  for (const p of past) {
+    ok(!/공고 예정/.test(M.announceText(p)), '지난 공고 6건 "공고 예정" 미포함 ' + p.id);
+    ok(M.announceText(p).includes('지난 공고월'), '지난 공고 6건 지난 공고월 안내 ' + p.id);
+  }
+  /* 예정 공고월이 남은 사업은 기존처럼 "… 공고 예정" */
+  for (const p of P.filter(x => x.months.length && x.months.some(m => m >= '2026-12'))) {
+    ok(/공고 예정$/.test(M.announceText(p)), '예정 공고월 사업은 "공고 예정" ' + p.id + ' → ' + M.announceText(p));
+    ok(!/지난 공고월/.test(M.announceText(p)), '예정 공고월 사업은 지난 공고월 안내 없음 ' + p.id);
+  }
+  /* 공고월 없는 사업은 mtxt 그대로 (상시 / 공고 일정 확인 / 2027년 공고 없음) */
+  for (const p of P.filter(x => !x.months.length)) eq(M.announceText(p), p.mtxt, '공고월 없는 사업 mtxt 유지 ' + p.id);
+  eq(M.announceText(P.find(p => p.id === 'c001')), '2027년 2월·3월 공고 예정', 'c001 예정 표기 유지');
+  /* 일부 지난 달이 섞인 사업(motir-64: 2026-02·2027-02)은 남은 달만 "공고 예정" */
+  eq(M.announceText(P.find(p => p.id === 'motir-64')), '2027년 2월 공고 예정', 'motir-64 지난 달 제외하고 2027년 2월만');
+  /* 기준월을 2027-03으로 고정하면 2027-02 이전 사업이 지난 공고로 바뀐다 */
+  M.setNowMonth('2027-03');
+  eq(M.announceText(P.find(p => p.id === 'c001')), '2027년 3월 공고 예정', '기준월 2027-03: c001 남은 달 3월만');
+  const pFeb = P.find(p => p.months.length === 1 && p.months[0] === '2027-02');
+  eq(M.announceText(pFeb), '일정 확인 필요 (원문 기준 지난 공고월: 2027년 2월)', '기준월 2027-03: 2027-02 공고는 지난 공고');
+  ok(!/공고 예정/.test(M.announceText(pFeb)), '기준월 2027-03: "공고 예정" 없음');
+  M.setNowMonth(M.monthOf(new Date()));
+  eq(M.announceText(P.find(p => p.id === 'c001')), '2027년 2월·3월 공고 예정', '기준월 복원 후 c001 원래대로');
+}
+
+/* 25. 더보기 누적 확장 (20건 상한 해제) — TOP 5 → 20 → 40 → … → 전체 (2026-12-26 v6) */
+{
+  eq(M.PAGE, 20, 'PAGE 20');
+  eq(M.nextShowCount(5, 279), 20, '5 → 20');
+  eq(M.nextShowCount(20, 279), 40, '20 → 40');
+  eq(M.nextShowCount(40, 279), 60, '40 → 60');
+  eq(M.nextShowCount(260, 279), 279, '260 → 279 (남은 19건)');
+  eq(M.nextShowCount(279, 279), 279, '이미 전체');
+  eq(M.nextShowCount(5, 12), 12, '전체가 20 미만이면 전체까지');
+  eq(M.nextShowCount(20, 20), 20, '20건짜리는 그대로');
+  /* 예비 279건 — 20건 상한 없이 끝까지 (v6 미분류 재검토로 l276 합천군이 예비에 추가 → 279) */
+  const pre = Object.assign(M.defaultState(), { stage: ['pre'] });
+  const res = M.topPrograms(P, pre, 1000);
+  eq(res.total, 279, '예비 279건');
+  eq(res.list.length, 279, '예비 279건 전부 반환(상한 없음)');
+  eq(res.list.slice(0, M.nextShowCount(20, res.total)).length, 40, '예비 20 → +20 → 40건');
+  eq(res.list.slice(0, M.nextShowCount(278, res.total)).length, 279, '예비 278 → 마지막 1건까지 279');
+  eq(new Set(res.list.map(p => p.id)).size, 279, '예비 279건 중복 없음');
+  const all = M.topPrograms(P, M.defaultState(), 1000);
+  eq(all.total, 644, '전체 644건');
+  eq(all.list.length, 644, '전체 644건 전부 반환');
+  eq(all.list.slice(0, M.nextShowCount(640, 644)).length, 644, '전체 640 → 644');
+  ok(res.list.slice(0, 20).map(p => p.id).join(',') === M.topPrograms(P, pre, 20).list.map(p => p.id).join(','), '더보기 순서 = TOP 순위 순');
+}
+
+/* 26. 단계 미분류 재검토 결과 — 27건 중 21건 추가 반영, 6건만 미분류 (2026-12-26 v6) */
+{
+  const none = P.filter(p => !p.st.length).map(p => p.id).sort();
+  eq(none.join(','), 'c078,c083,l277,l321,l341,l362', '단계 미분류 6건');
+  eq(P.find(p => p.id === 'c053').st.join(','), 'early,growth', 'c053 AX혁신기업창의기술개발(중소·벤처기업) → 초기·성장');
+  eq(P.find(p => p.id === 'l232').st.join(','), 'early,growth', 'l232 울주군 기술창업 생태계(창업 7년 이내) → 초기·성장');
+  eq(P.find(p => p.id === 'l276').st.join(','), 'pre,early,growth', 'l276 합천군 청년·창업(창업 희망) → 예비·초기·성장');
+  eq(P.find(p => p.id === 'l354').st.join(','), 'early,growth', 'l354 청년농업인 영농경력 5년 이하 → 초기·성장');
+  eq(P.find(p => p.id === 'l407').st.join(','), 'early,growth', 'l407 3개월 이상 기술창업 → 초기·성장');
+  /* 미분류는 단계 필터를 고르면 나타나지 않는다 ('전체'에서만) */
+  for (const st of M.STAGES) {
+    ok(!M.filterPrograms(P, Object.assign(M.defaultState(), { stage: [st] })).some(p => !p.st.length), 'stage=' + st + ' 결과에 미분류 없음');
+  }
 }
 
 console.log('✅ matcher tests passed:', passed, 'assertions');

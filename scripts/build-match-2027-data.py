@@ -18,6 +18,9 @@
   - scripts/match-2027-stage-overrides.json (2026-12-26 단계분류 검수표 406건 검수 결과)
   - 확신도 높음 269건 전원 + 보통 105건 중 원문상 명백한 96건(그중 3건은 원문 재확인 후 조정) +
     R&D motir-75 1건 = 365건. 보통 유지 9건 · 낮음 31건 · 원문 확인 1건은 기존 분류 유지.
+  - 2차 재검토(2026-12-26 v6): 단계 미분류 27건 전수의 eligibility/summary 원문을 확인해
+    원문상 단계를 판독할 수 있는 21건 추가(초기·성장 20 + 예비·초기·성장 1). 판정 불가 6건
+    (c078·c083·l277·l321·l341·l362)만 미분류로 유지.
   - 이 파일은 자동 분류(classify_startup·classify_rnd) 결과를 덮어쓴다. 빌더를 다시 돌려도 유지된다.
 """
 from __future__ import annotations
@@ -78,11 +81,12 @@ KW_STARTUP_TAGS = {'방산': 'shipspace'}
 STAGES = ['pre', 'early', 'growth', 'retry', 'lab']
 TYPES = ['biz', 'rnd', 'space', 'global', 'ment', 'fin']
 TECHS = ['ai', 'mfg', 'bio', 'semibat', 'carbon', 'robo', 'shipspace']
-WHENS = ['soon', 'h1']
+WHENS = ['soon', 'h1', 'h2']
 SOURCES = ['sa_c', 'sa_l', 'rnd_m', 'rnd_s']
 
 SOON_MONTHS = {'2026-12', '2027-01', '2027-02'}
 H1_MONTHS = {'2027-03', '2027-04', '2027-05', '2027-06'}
+H2_MONTHS = {'2027-07', '2027-08', '2027-09', '2027-10', '2027-11', '2027-12'}
 
 MONTH_RE = re.compile(r'^(\d{4})-(\d{2})$')
 
@@ -141,6 +145,8 @@ def when_codes(months):
         wh.append('soon')
     if s & H1_MONTHS:
         wh.append('h1')
+    if s & H2_MONTHS:
+        wh.append('h2')
     return wh
 
 
@@ -469,7 +475,8 @@ def build(startup_path: Path, rnd_path: Path, overrides=None):
         'stageOverrides': {
             'file': 'scripts/match-2027-stage-overrides.json',
             'applied': applied_overrides,
-            'basis': '2026-12-26 단계분류 검수표 406건 — 높음 269 전원 + 보통 96(motir-75 포함) 반영, 보통 9·낮음 31·원문 확인 1 유지',
+            'basis': '2026-12-26 단계분류 검수표 406건 — 높음 269 전원 + 보통 96(motir-75 포함) 반영 + 미분류 27건 재검토로 원문 판독 가능 21건 추가(원문 재검토), 판정 불가 6건 유지',
+            'unclassified': sum(1 for x in out if not x['st']),
         },
     }
     return {'meta': meta, 'programs': out}
@@ -495,6 +502,7 @@ def report(data):
 
     # 무분류
     no_st = [p['id'] for p in progs if not p['st']]
+    print('단계 미분류 id:', no_st)
     no_ty = [p['id'] for p in progs if not p['ty']]
     no_tc = [p['id'] for p in progs if not p['tc']]
     no_wh = [p['id'] for p in progs if not p['wh']]

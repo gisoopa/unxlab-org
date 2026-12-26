@@ -13,11 +13,12 @@
   var TYPES = ['biz', 'rnd', 'space', 'global', 'ment', 'fin'];
   var REGIONS = ['all', 'nation', 'yeongnam', 'sudogwon', 'chungcheong', 'honam'];
   var TECHS = ['all', 'ai', 'mfg', 'bio', 'semibat', 'carbon', 'robo', 'shipspace'];
-  var WHENS = ['all', 'soon', 'h1'];
+  var WHENS = ['all', 'soon', 'h1', 'h2'];
   var SOURCES = ['all', 'startup', 'motir', 'mss'];
 
   var SOON = ['2026-12', '2027-01', '2027-02'];
   var H1 = ['2027-03', '2027-04', '2027-05', '2027-06'];
+  var H2 = ['2027-07', '2027-08', '2027-09', '2027-10', '2027-11', '2027-12'];
 
   var LABELS = {
     stage: {
@@ -56,7 +57,8 @@
     when: {
       all: ['전체', '전체'],
       soon: ['당장 (12월~2월)', '12~2월'],
-      h1: ['상반기 (3월~6월)', '3~6월']
+      h1: ['상반기 (3월~6월)', '3~6월'],
+      h2: ['하반기 (7월~12월)', '7~12월']
     },
     source: {
       all: ['전체', '전체'],
@@ -275,7 +277,8 @@
       if (m < nowMonth) continue;
       var inSoon = SOON.indexOf(m) >= 0 && whens.indexOf('soon') >= 0;
       var inH1 = H1.indexOf(m) >= 0 && whens.indexOf('h1') >= 0;
-      if (whens.length && !inSoon && !inH1) continue;
+      var inH2 = H2.indexOf(m) >= 0 && whens.indexOf('h2') >= 0;
+      if (whens.length && !inSoon && !inH1 && !inH2) continue;
       var mi = monthIdx(m);
       if (bestIdx === null || mi < bestIdx) { bestIdx = mi; best = m; }
     }
@@ -316,7 +319,43 @@
     return { total: m.length, list: scored.slice(0, limit == null ? 5 : limit).map(function (x) { return x.p; }) };
   }
 
+  /** 더보기 한 페이지 = 20건. TOP 5 → 20건 → 40건 → 60건 … 마지막은 total */
+  var PAGE = 20;
+  function nextShowCount(shown, total) {
+    if (shown >= total) return total;
+    if (shown < PAGE) return Math.min(total, PAGE);
+    return Math.min(total, shown + PAGE);
+  }
+
+  /** 월 목록 → '2026년 12월·1월·2027년 5월' (연도가 바뀔 때만 연도 표기) */
+  function monthLabel(months) {
+    var out = [], lastYear = null;
+    for (var i = 0; i < months.length; i++) {
+      var y = parseInt(months[i].slice(0, 4), 10);
+      var mm = parseInt(months[i].slice(5, 7), 10);
+      out.push(y !== lastYear ? y + '년 ' + mm + '월' : mm + '월');
+      lastYear = y;
+    }
+    return out.join('·');
+  }
+
+  /**
+   * 카드의 '공고' 줄 표기 (2026-12-26 v6).
+   * - 공고월이 모두 기준월(nowMonth)보다 이전이면 "공고 예정"을 붙이지 않고 "일정 확인 필요 (원문 기준 지난 공고월: …)"
+   * - 남은 공고월이 있으면 그 달만 "… 공고 예정"으로 보여준다 (이미 지난 달은 뺀다)
+   * - 공고월이 없는 상시·미정 사업은 데이터의 mtxt 그대로
+   */
+  function announceText(p) {
+    var months = p.months || [];
+    if (!months.length) return p.mtxt || '공고 일정 확인';
+    var upcoming = [];
+    for (var i = 0; i < months.length; i++) if (months[i] >= nowMonth) upcoming.push(months[i]);
+    if (!upcoming.length) return '일정 확인 필요 (원문 기준 지난 공고월: ' + monthLabel(months) + ')';
+    return monthLabel(upcoming) + ' 공고 예정';
+  }
+
   function fmtNum(n) {
+    if (n > 0 && n < 1) return String(Math.round(n * 10000)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     var v = Math.round(n * 10) / 10;
     var s = v.toFixed(1).replace(/\.0$/, '');
     var parts = s.split('.');
@@ -324,18 +363,24 @@
     return parts.join('.');
   }
 
+  /** 억 원 단위 수치 → 단위 포함 표기. 1억 원 미만은 반올림 만 원으로 (0.006 → 60만 원, 0.043 → 430만 원) */
+  function fmtEok(n) {
+    if (n > 0 && n < 1) return fmtNum(n) + '만 원';
+    return fmtNum(n) + '억 원';
+  }
+
   /** 예산 표기 — 실제 값이 있을 때만 */
   function budgetText(p) {
     var bn = p.bn || 0, bt = p.bt || 0;
     if (p.src === 'sa_c' || p.src === 'sa_l') {
-      if (bn > 0 && bt > bn) return '공고예산 ' + fmtNum(bn) + '억 원 · 사업예산 ' + fmtNum(bt) + '억 원';
-      if (bn > 0) return '공고예산 ' + fmtNum(bn) + '억 원';
-      if (bt > 0) return '사업예산 ' + fmtNum(bt) + '억 원' + (p.recruit === false ? ' · 별도 모집공고 없음' : '');
+      if (bn > 0 && bt > bn) return '공고예산 ' + fmtEok(bn) + ' · 사업예산 ' + fmtEok(bt);
+      if (bn > 0) return '공고예산 ' + fmtEok(bn);
+      if (bt > 0) return '사업예산 ' + fmtEok(bt) + (p.recruit === false ? ' · 별도 모집공고 없음' : '');
       return '';
     }
-    if (bn > 0 && bt > bn) return '신규예산 ' + fmtNum(bn) + '억 원 · 총사업비 ' + fmtNum(bt) + '억 원';
-    if (bn > 0) return '신규예산 ' + fmtNum(bn) + '억 원';
-    if (bt > 0) return '총사업비 ' + fmtNum(bt) + '억 원';
+    if (bn > 0 && bt > bn) return '신규예산 ' + fmtEok(bn) + ' · 총사업비 ' + fmtEok(bt);
+    if (bn > 0) return '신규예산 ' + fmtEok(bn);
+    if (bt > 0) return '총사업비 ' + fmtEok(bt);
     return '';
   }
 
@@ -419,13 +464,13 @@
 
   return {
     STAGES: STAGES, TYPES: TYPES, REGIONS: REGIONS, TECHS: TECHS, WHENS: WHENS, SOURCES: SOURCES,
-    LABELS: LABELS, SOON: SOON, H1: H1,
+    LABELS: LABELS, SOON: SOON, H1: H1, H2: H2, PAGE: PAGE,
     defaultState: defaultState, toList: toList, parseQuery: parseQuery, toQuery: toQuery,
     sourceTabOf: sourceTabOf, matches: matches, filterPrograms: filterPrograms, sourceCounts: sourceCounts,
     dropZeroSource: dropZeroSource, relaxOptions: relaxOptions, RELAX_LABELS: RELAX_LABELS,
     score: score, topPrograms: topPrograms, effectiveMonth: effectiveMonth, firstMonth: firstMonth,
     isAlways: isAlways, monthOf: monthOf, setNowMonth: setNowMonth, regionText: regionText,
-    budgetSort: budgetSort, fmtNum: fmtNum, budgetText: budgetText, chips: chips, condSummary: condSummary,
-    filledSteps: filledSteps
+    budgetSort: budgetSort, fmtNum: fmtNum, fmtEok: fmtEok, budgetText: budgetText, chips: chips, condSummary: condSummary,
+    filledSteps: filledSteps, announceText: announceText, monthLabel: monthLabel, nextShowCount: nextShowCount
   };
 }));

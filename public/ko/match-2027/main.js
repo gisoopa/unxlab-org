@@ -7,7 +7,8 @@
 
   var PROGS = null;
   var state = M.defaultState();
-  var showAll = false;      // TOP 5 → 20건 펼치기
+  var shown = 5;            // 지금 펼쳐 보인 카드 수 — TOP 5 → 20 → 40 … → 전체 (20건 상한 없음)
+  var notesRendered = false;
   var lastUrl = null;
   var trackTimer = null;
   var copyTimer = null;
@@ -117,7 +118,7 @@
     var isRnd = p.src === 'rnd_m' || p.src === 'rnd_s';
     var chips = M.chips(p, state).map(function (c) { return '<span class="chip c-' + c.k + '">' + esc(c.t) + '</span>'; }).join('');
     var budget = M.budgetText(p);
-    var meta = '<li><span class="meta-k">공고</span><span class="meta-v">' + esc(p.mtxt) + '</span></li>' +
+    var meta = '<li><span class="meta-k">공고</span><span class="meta-v">' + esc(M.announceText(p)) + '</span></li>' +
       (budget ? '<li><span class="meta-k">예산</span><span class="meta-v">' + esc(budget) + '</span></li>' : '');
     /* R&D가 초기 창업(3년 이내)으로 매칭된 경우 — 신청 가능 대상이 중소기업인 사업 기준이므로 요건 확인 안내 */
     var earlyCond = isRnd && p.st.indexOf('early') >= 0 && state.stage.indexOf('early') >= 0;
@@ -166,19 +167,36 @@
     box.innerHTML = html;
   }
 
+  /* ───────── 필터 안내 1줄 — 단계 미분류 N건 / 일정 미정 N건은 '전체'에서만 표시 ───────── */
+  function renderNotes() {
+    if (!PROGS || notesRendered) return;
+    var noStage = 0, noWhen = 0;
+    for (var i = 0; i < PROGS.length; i++) {
+      var p = PROGS[i];
+      if (!p.st || !p.st.length) noStage++;
+      if ((!p.months || !p.months.length) && p.mtxt === '공고 일정 확인') noWhen++;
+    }
+    var sn = $('#stageNote');
+    if (sn) sn.textContent = noStage ? '단계 미분류 ' + noStage.toLocaleString('ko-KR') + '건은 ‘전체’에서만 표시됩니다' : '';
+    var wn = $('#whenNote');
+    if (wn) wn.textContent = noWhen ? '※ 일정 미정 ' + noWhen.toLocaleString('ko-KR') + '건은 ‘전체’에서만 표시됩니다' : '';
+    notesRendered = true;
+  }
+
   /* ───────── 전체 렌더 ───────── */
   function render() {
     if (!PROGS) return;
     syncOptions();
+    renderNotes();
 
-    var res = M.topPrograms(PROGS, state, 20);
+    var res = M.topPrograms(PROGS, state, PROGS.length);
     var total = res.total;
     var counts = M.sourceCounts(PROGS, state);
-    var limit = showAll ? 20 : 5;
-    var list = res.list.slice(0, Math.min(limit, total));
+    var limit = Math.min(shown, total);
+    var list = res.list.slice(0, limit);
 
     $('#matchTotal').textContent = total.toLocaleString('ko-KR');
-    $('#topN').textContent = list.length;
+    $('#topN').textContent = list.length.toLocaleString('ko-KR');
     /* 실행 버튼 숫자는 항상 전체 출처 기준 — 출처 탭(결과 뷰)이 숨은 조건이 되지 않게 */
     if ($('#execCount')) $('#execCount').textContent = counts.all.toLocaleString('ko-KR');
     if ($('#execBtn')) $('#execBtn').setAttribute('aria-label', '내 조건으로 매칭 보기 — 전체 출처 기준 ' + counts.all.toLocaleString('ko-KR') + '건');
@@ -186,9 +204,9 @@
     var cond = M.condSummary(state).map(function (c) { return c.t; });
     var sub;
     if (!cond.length) {
-      sub = '조건을 고르지 않아 전체 644건 중 예산·공고 시기 순으로 보여드립니다. 위에서 탭 4번이면 내 조건으로 좁혀집니다.';
+      sub = '조건을 고르지 않아 전체 644건 중 종합 점수 순 (예산 · 공고 임박도 · 지역 일치 합산)으로 보여드립니다. 위에서 탭 4번이면 내 조건으로 좁혀집니다.';
     } else {
-      sub = cond.join(' · ') + ' 조건 기준 — TOP 순위는 예산·공고 시기·지역 일치 순';
+      sub = cond.join(' · ') + ' 조건 기준 — TOP 순위는 종합 점수 순 (예산 · 공고 임박도 · 지역 일치 합산)';
     }
     $('#matchSub').textContent = sub;
 
@@ -205,14 +223,29 @@
       cards.innerHTML = list.map(cardHtml).join('');
     }
 
-    var more = $('#moreBtn');
-    if (total > 5) {
-      more.hidden = false;
-      more.textContent = showAll
-        ? '접기 — TOP 5만 보기'
-        : '전체 더보기 — 매칭 ' + total.toLocaleString('ko-KR') + '건 중 ' + Math.min(20, total) + '건까지 보기';
-    } else {
-      more.hidden = true;
+    var more = $('#moreBtn'), allB = $('#allBtn'), fold = $('#foldBtn');
+    var rest = total - list.length;
+    if (more) {
+      if (total > 5 && rest > 0) {
+        var next = M.nextShowCount(list.length, total);
+        var add = next - list.length;
+        more.hidden = false;
+        more.textContent = list.length < M.PAGE
+          ? '더보기 — ' + next.toLocaleString('ko-KR') + '건까지 보기 (남은 ' + rest.toLocaleString('ko-KR') + '건)'
+          : (rest <= M.PAGE
+            ? '남은 ' + rest.toLocaleString('ko-KR') + '건 더 보기'
+            : '+' + add.toLocaleString('ko-KR') + '건 더 보기 (남은 ' + rest.toLocaleString('ko-KR') + '건)');
+      } else {
+        more.hidden = true;
+      }
+    }
+    if (allB) {
+      allB.hidden = !(total > 5 && list.length < total);
+      allB.textContent = '전체 ' + total.toLocaleString('ko-KR') + '건 보기';
+    }
+    if (fold) {
+      fold.hidden = !(list.length > 5);
+      fold.textContent = 'TOP 5로 접기';
     }
   }
 
@@ -277,7 +310,7 @@
       /* 숨은 출처 탭 함정 제거 — 조건 변경으로 선택 중인 출처 탭이 0건이 되면 전체 출처로 자동 복귀 */
       var dropped = PROGS ? M.dropZeroSource(PROGS, state) : null;
       if (dropped) state.source = 'all';
-      showAll = false;
+      shown = 5;
       update(true);
       if (dropped) {
         toast('선택한 조건에서는 ' + M.LABELS.source[dropped.dropped][0] + ' 탭 0건이라 전체 출처로 바꿨습니다 — ' + dropped.all.toLocaleString('ko-KR') + '건');
@@ -290,7 +323,7 @@
       if (!b || state.source === 'all') return;
       var label = M.LABELS.source[state.source][0];
       state.source = 'all';
-      showAll = false;
+      shown = 5;
       update(true);
       var n = PROGS ? M.filterPrograms(PROGS, state).length : 0;
       toast(label + ' 탭을 해제하고 전체 출처로 보여드립니다 — ' + n.toLocaleString('ko-KR') + '건');
@@ -300,22 +333,33 @@
       var b = e.target && e.target.closest ? e.target.closest('button.srctab') : null;
       if (!b) return;
       state.source = b.getAttribute('data-source');
-      showAll = false;
+      shown = 5;
       update(true);
     });
 
+    /* 더보기 — +20건 누적 확장 (20건 상한 없음). 5 → 20 → 40 → 60 … */
     $('#moreBtn').addEventListener('click', function () {
-      showAll = !showAll;
+      var total = PROGS ? M.filterPrograms(PROGS, state).length : 0;
+      shown = M.nextShowCount(Math.min(shown, total), total);
       render();
-      if (!showAll) {
-        var r = $('#results');
-        if (r && r.scrollIntoView) r.scrollIntoView({ block: 'start', behavior: 'smooth' });
-      }
+    });
+    /* 전체 N건 보기 */
+    if ($('#allBtn')) $('#allBtn').addEventListener('click', function () {
+      var total = PROGS ? M.filterPrograms(PROGS, state).length : 0;
+      shown = total;
+      render();
+    });
+    /* TOP 5로 접기 */
+    if ($('#foldBtn')) $('#foldBtn').addEventListener('click', function () {
+      shown = 5;
+      render();
+      var r = $('#results');
+      if (r && r.scrollIntoView) r.scrollIntoView({ block: 'start', behavior: 'smooth' });
     });
 
     function resetAll() {
       state = M.defaultState();
-      showAll = false;
+      shown = 5;
       update(true);
       var s = $('#steps');
       if (s && s.scrollIntoView) s.scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -331,7 +375,7 @@
       if (act === 'reset') { resetAll(); return; }
       if (act === 'source-all') {
         state.source = 'all';
-        showAll = false;
+        shown = 5;
         update(true);
         var n1 = PROGS ? M.filterPrograms(PROGS, state).length : 0;
         toast('전체 출처로 전환했습니다 — ' + n1.toLocaleString('ko-KR') + '건');
@@ -341,7 +385,7 @@
         var g = b.getAttribute('data-group');
         if (g && Object.prototype.hasOwnProperty.call(state, g)) state[g] = [];
         state.source = 'all';
-        showAll = false;
+        shown = 5;
         update(true);
         var n2 = PROGS ? M.filterPrograms(PROGS, state).length : 0;
         toast((g && M.RELAX_LABELS[g] ? M.RELAX_LABELS[g] + ' 조건을 빼고 ' : '') + '전체 출처에서 보여드립니다 — ' + n2.toLocaleString('ko-KR') + '건');
@@ -441,7 +485,7 @@
     syncOptions();
     renderStatus(0);
 
-    fetch('data.json?v=20261226v4').then(function (r) {
+    fetch('data.json?v=20261226v6').then(function (r) {
       if (!r.ok) throw new Error('data.json ' + r.status);
       return r.json();
     }).then(function (data) {

@@ -41,7 +41,7 @@ S_BY = {p['id']: p for p in SP}
 R_BY = {p['id']: p for p in RP}
 D_BY = {p['id']: p for p in DP}
 
-# 수동 검수 오버라이드(2026-12-26 단계분류 검수표 406건 → 365건 반영)
+# 수동 검수 오버라이드(2026-12-26 단계분류 검수표 406건 → 365건 반영 + 미분류 27건 재검토 21건 = 386건)
 OV_PATH = ROOT / 'scripts/match-2027-stage-overrides.json'
 OV_DOC = json.loads(OV_PATH.read_text(encoding='utf-8'))
 OV = {pid: v['st'] for pid, v in OV_DOC['overrides'].items()}
@@ -136,12 +136,14 @@ ok(D_BY['mss-30']['rg'] == ['nation'], '전국 권역 → 전국')
 
 # ---------------------------------------------------------------- 4. 단계 매핑 — 원천 분류/태그 + 수동 검수 오버라이드
 c_stage = collections.Counter(s for p in DP for s in p['st'])
-eq(c_stage['pre'], 278, 'pre 278 = 자동 분류(294)에서 검수표 반영·제외 후')
-eq(c_stage['early'], 526, 'early 526 = 자동 227 + 검수표 반영(초기 누락 보정)')
-eq(c_stage['growth'], 479, 'growth 479 = 자동 262 + 검수표 반영')
+eq(c_stage['pre'], 279, 'pre 279 = 검수표 365건 + 미분류 재검토 21건(l276 합천군 예비 추가)')
+eq(c_stage['early'], 547, 'early 547 = 자동 227 + 검수표 + 미분류 재검토 21건')
+eq(c_stage['growth'], 500, 'growth 500 = 자동 262 + 검수표 + 미분류 재검토 21건')
 eq(c_stage['retry'], 11, 'retry 11 = 자동 13 − 오분류 2(재창업과 무관한 태그 제거 등)')
 eq(c_stage['lab'], 108, 'lab 108 = 자동 122 − 대학·연구 오분류 16 + motir-75·l328 2')
-eq(sum(1 for p in DP if not p['st']), 27, '단계 미분류 27 = 낮음 23 + 보통 유지 3 + 원문 확인 1')
+eq(sum(1 for p in DP if not p['st']), 6, '단계 미분류 6건 = 판정 불가 유지(c078·c083·l277·l321·l341·l362)')
+eq(sorted(p['id'] for p in DP if not p['st']), ['c078', 'c083', 'l277', 'l321', 'l341', 'l362'], '단계 미분류 6건 id')
+eq(D['meta']['stageOverrides']['unclassified'], 6, 'meta.stageOverrides.unclassified 6')
 
 # R&D early 명시 배제 5건 — 원천 문구로 확인
 RND_EARLY_EXCLUDED = {
@@ -211,11 +213,24 @@ for pid in ('mss-01', 'mss-02', 'mss-15', 'mss-16'):
     blob = R_BY[pid]['summary'] + ' ' + (R_BY[pid]['name'] or '')
     ok(any(k in blob for k in ('창업', '초기')), f'R&D 명시 초기 원문 {pid}')
 ok(D_BY['c001']['st'] == ['pre'], '모두의 창업 → 예비')
-ok(D_BY['c053']['st'] == [], 'AX혁신기업창의기술개발: 단계 태그 없음 → 단계 미분류(지어내지 않음)')
+ok(D_BY['c053']['st'] == ['early', 'growth'], 'AX혁신기업창의기술개발: 자가 "중소·벤처기업" → 초기·성장 (v6 재검토)')
+ok(D_BY['l276']['st'] == ['pre', 'early', 'growth'], 'l276 합천군: 자가 "청년 또는 여성"·요약 "창업을 희망하는" → 예비·초기·성장')
+ok(D_BY['l232']['st'] == ['early', 'growth'], 'l232 울주군: 요약 "창업 7년 이내 기술 창업기업" → 초기·성장')
+ok(D_BY['l354']['st'] == ['early', 'growth'], 'l354 청년농업인: "영농경력 5년 이하" → 초기·성장')
+ok(D_BY['l407']['st'] == ['early', 'growth'], 'l407: "3개월 이상 기술창업 및 청년창업 기업" → 초기·성장')
+for pid in ('c078', 'c083', 'l277', 'l321', 'l341', 'l362'):
+    ok(pid not in OV and D_BY[pid]['st'] == [], f'단계 미분류 유지(판정 불가) {pid}')
 
-# ---------------------------------------------------------------- 4b. 수동 검수 오버라이드(검수표 406건)
-eq(len(OV), 365, '검수표 오버라이드 365건 = 높음 269 + 보통 96(motir-75 포함)')
-eq(D['meta']['stageOverrides']['applied'], 365, 'meta.stageOverrides.applied 365')
+# ---------------------------------------------------------------- 4b. 수동 검수 오버라이드(검수표 406건 + 미분류 재검토 21건)
+eq(len(OV), 386, '오버라이드 386건 = 검수표 365 + 미분류 재검토 21')
+eq(D['meta']['stageOverrides']['applied'], 386, 'meta.stageOverrides.applied 386')
+REVIEW = [pid for pid, v in OV_DOC['overrides'].items() if v.get('conf') == '원문 재검토']
+eq(len(REVIEW), 21, '원문 재검토 21건')
+eq(OV_DOC['meta']['appliedByConf'], {'높음': 269, '보통': 96, '원문 재검토': 21}, 'appliedByConf 높음 269·보통 96·원문 재검토 21')
+eq(OV_DOC['meta']['retainedUnclassified'], ['c078', 'c083', 'l277', 'l321', 'l341', 'l362'], '미분류 유지 6건 기록')
+for pid in REVIEW:
+    ok(OV_DOC['overrides'][pid].get('note'), f'재검토 오버라이드 근거 note {pid}')
+    ok(D_BY[pid]['st'] == OV[pid], f'재검토 오버라이드 반영 {pid}')
 for pid in OV:
     ok(pid in D_BY, f'오버라이드 id가 data.json에 존재 {pid}')
 # 높음 대표 반영건
@@ -242,14 +257,12 @@ for pid, want, why in [
     ('c078', [], '주관기관 모집공고 확인 필요 → 유지'),
     ('l321', [], '창업 기본교육 수강자 → 예비 단정 어려움 → 유지'),
     ('l341', [], '인재 경력 기준(기업 업력 아님) → 유지'),
-    ('c053', [], '낮음 → 유지'),
-    ('l232', [], '원문 확인 → 유지'),
     ('c004', ['pre'], '낮음 → 유지'),
     ('l269', ['retry'], '낮음 → 유지'),
 ]:
     eq(D_BY[pid]['st'], want, f'{pid} {why}')
 ok(all(pid not in OV for pid in ('c065', 'c062', 'c102', 'c070', 'l167', 'l127', 'c078', 'l321', 'l341')), '보통 유지 9건은 오버라이드에 없음')
-ok(all(OV_DOC['overrides'][pid]['conf'] in ('높음', '보통') for pid in OV), '오버라이드는 높음·보통만')
+ok(all(OV_DOC['overrides'][pid]['conf'] in ('높음', '보통', '원문 재검토') for pid in OV), '오버라이드는 높음·보통·원문 재검토만')
 
 # ---------------------------------------------------------------- 5. 지원 성격
 c_type = collections.Counter(t for p in DP for t in p['ty'])
@@ -292,6 +305,7 @@ for pid in ('c019', 'c032', 'l002', 'l047', 'l102'):
 # ---------------------------------------------------------------- 7. 공고 시기
 eq(sum(1 for p in DP if 'soon' in p['wh']), 313, 'soon 313')
 eq(sum(1 for p in DP if 'h1' in p['wh']), 231, 'h1 231')
+eq(sum(1 for p in DP if 'h2' in p['wh']), 21, 'h2 21 (2027-07~12)')
 for p in DP:
     months = set(p['months'])
     want = []
@@ -299,6 +313,8 @@ for p in DP:
         want.append('soon')
     if months & {'2027-03', '2027-04', '2027-05', '2027-06'}:
         want.append('h1')
+    if months & {'2027-07', '2027-08', '2027-09', '2027-10', '2027-11', '2027-12'}:
+        want.append('h2')
     eq(p['wh'], want, f"시기 코드 {p['id']}")
 # 원천 announceMonths(R&D는 schedule.announce)와 대조
 for p in DP:
