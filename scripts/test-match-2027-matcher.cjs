@@ -565,25 +565,28 @@ for (const p of P) {
   ok(scJul === scJul && typeof scJul === 'number', 'h2 점수 계산');
 }
 
-/* 24. 지난 공고 문구 — 모든 공고월이 기준월보다 이전이면 "공고 예정" 대신 "일정 확인 필요" (2026-12-26 v6) */
+/* 24. 지난 공고 문구 — 모든 공고월이 기준월보다 이전이면 "… 공고 예정이었음 · 접수 여부 확인" (2026-12-26 v7) */
 {
   /* 기준월 2026-12: 지난 공고 6건 */
   const past = P.filter(p => p.months.length && p.months.every(m => m < '2026-12'));
   eq(past.map(p => p.id).sort().join(','), 'l003,l008,l285,l286,l292,l391', '지난 공고 6건 = l003·l008·l285·l286·l292·l391');
-  eq(M.announceText(P.find(p => p.id === 'l003')), '일정 확인 필요 (원문 기준 지난 공고월: 2026년 2월)', 'l003 군포 2026-02');
-  eq(M.announceText(P.find(p => p.id === 'l008')), '일정 확인 필요 (원문 기준 지난 공고월: 2026년 11월)', 'l008 삼척 2026-11');
-  eq(M.announceText(P.find(p => p.id === 'l285')), '일정 확인 필요 (원문 기준 지난 공고월: 2026년 11월)', 'l285 디딤스페이스 2026-11');
-  eq(M.announceText(P.find(p => p.id === 'l286')), '일정 확인 필요 (원문 기준 지난 공고월: 2026년 11월)', 'l286 비상스페이스 2026-11');
-  eq(M.announceText(P.find(p => p.id === 'l292')), '일정 확인 필요 (원문 기준 지난 공고월: 2026년 10월)', 'l292 울주 꿈꾸는청년대장간 2026-10');
-  eq(M.announceText(P.find(p => p.id === 'l391')), '일정 확인 필요 (원문 기준 지난 공고월: 2026년 4월)', 'l391 CES 2026-04');
+  eq(M.announceText(P.find(p => p.id === 'l003')), '2026년 2월 공고 예정이었음 · 접수 여부 확인', 'l003 군포 2026-02');
+  eq(M.announceText(P.find(p => p.id === 'l008')), '2026년 11월 공고 예정이었음 · 접수 여부 확인', 'l008 삼척 2026-11');
+  eq(M.announceText(P.find(p => p.id === 'l285')), '2026년 11월 공고 예정이었음 · 접수 여부 확인', 'l285 디딤스페이스 2026-11');
+  eq(M.announceText(P.find(p => p.id === 'l286')), '2026년 11월 공고 예정이었음 · 접수 여부 확인', 'l286 비상스페이스 2026-11');
+  eq(M.announceText(P.find(p => p.id === 'l292')), '2026년 10월 공고 예정이었음 · 접수 여부 확인', 'l292 울주 꿈꾸는청년대장간 2026-10');
+  eq(M.announceText(P.find(p => p.id === 'l391')), '2026년 4월 공고 예정이었음 · 접수 여부 확인', 'l391 CES 2026-04');
   for (const p of past) {
-    ok(!/공고 예정/.test(M.announceText(p)), '지난 공고 6건 "공고 예정" 미포함 ' + p.id);
-    ok(M.announceText(p).includes('지난 공고월'), '지난 공고 6건 지난 공고월 안내 ' + p.id);
+    ok(/공고 예정이었음 · 접수 여부 확인$/.test(M.announceText(p)), '지난 공고 6건 새 문구 ' + p.id + ' → ' + M.announceText(p));
+    ok(!/공고 예정$/.test(M.announceText(p)), '지난 공고 6건 "공고 예정"으로 끝나지 않음 ' + p.id);
+    ok(!/일정 확인 필요/.test(M.announceText(p)), '지난 공고 6건 옛 문구 없음 ' + p.id);
   }
+  /* 여러 달이 지난 경우 — 예: 2026년 1월·2월 공고 예정이었음 · 접수 여부 확인 */
+  eq(M.announceText({ months: ['2026-01', '2026-02'] }), '2026년 1월·2월 공고 예정이었음 · 접수 여부 확인', '여러 달 지난 공고 문구');
   /* 예정 공고월이 남은 사업은 기존처럼 "… 공고 예정" */
   for (const p of P.filter(x => x.months.length && x.months.some(m => m >= '2026-12'))) {
     ok(/공고 예정$/.test(M.announceText(p)), '예정 공고월 사업은 "공고 예정" ' + p.id + ' → ' + M.announceText(p));
-    ok(!/지난 공고월/.test(M.announceText(p)), '예정 공고월 사업은 지난 공고월 안내 없음 ' + p.id);
+    ok(!/공고 예정이었음/.test(M.announceText(p)), '예정 공고월 사업은 "공고 예정이었음" 없음 ' + p.id);
   }
   /* 공고월 없는 사업은 mtxt 그대로 (상시 / 공고 일정 확인 / 2027년 공고 없음) */
   for (const p of P.filter(x => !x.months.length)) eq(M.announceText(p), p.mtxt, '공고월 없는 사업 mtxt 유지 ' + p.id);
@@ -594,8 +597,10 @@ for (const p of P) {
   M.setNowMonth('2027-03');
   eq(M.announceText(P.find(p => p.id === 'c001')), '2027년 3월 공고 예정', '기준월 2027-03: c001 남은 달 3월만');
   const pFeb = P.find(p => p.months.length === 1 && p.months[0] === '2027-02');
-  eq(M.announceText(pFeb), '일정 확인 필요 (원문 기준 지난 공고월: 2027년 2월)', '기준월 2027-03: 2027-02 공고는 지난 공고');
-  ok(!/공고 예정/.test(M.announceText(pFeb)), '기준월 2027-03: "공고 예정" 없음');
+  eq(M.announceText(pFeb), '2027년 2월 공고 예정이었음 · 접수 여부 확인', '기준월 2027-03: 2027-02 공고는 지난 공고');
+  ok(!/공고 예정$/.test(M.announceText(pFeb)), '기준월 2027-03: "공고 예정"으로 끝나지 않음');
+  eq(M.announceText(P.find(p => p.id === 'c022')), '2027년 1월·2월 공고 예정이었음 · 접수 여부 확인', '기준월 2027-03: c022 2027년 1월·2월 지난 공고 문구');
+  eq(M.announceText({ months: ['2026-12', '2027-01'] }), '2026년 12월·2027년 1월 공고 예정이었음 · 접수 여부 확인', '기준월 2027-03: 연도 넘어가는 여러 달 문구(연도 바뀔 때만 연도 표기)');
   M.setNowMonth(M.monthOf(new Date()));
   eq(M.announceText(P.find(p => p.id === 'c001')), '2027년 2월·3월 공고 예정', '기준월 복원 후 c001 원래대로');
 }
@@ -638,6 +643,43 @@ for (const p of P) {
   for (const st of M.STAGES) {
     ok(!M.filterPrograms(P, Object.assign(M.defaultState(), { stage: [st] })).some(p => !p.st.length), 'stage=' + st + ' 결과에 미분류 없음');
   }
+}
+
+/* 27. 시기 필터 제외 건수 동적 계산 — 일정 미정 45 · 지난 공고 6 · 공고 없음 1 = 52건 (2026-12-26 v7) */
+{
+  const wx = M.whenExcluded(P);
+  eq(wx.total, 52, '시기 필터 제외 52건');
+  eq(wx.nodate, 45, '일정 미정 45건');
+  eq(wx.past, 6, '지난 공고 6건');
+  eq(wx.none, 1, '공고 없음 1건');
+  /* when=soon·h1·h2 어느 것을 골라도 나오지 않는 사업 = 644 − 합집합 592 = 52 */
+  const union = new Set();
+  for (const w of ['soon', 'h1', 'h2']) {
+    for (const p of M.filterPrograms(P, Object.assign(M.defaultState(), { when: [w] }))) union.add(p.id);
+  }
+  eq(union.size, 592, 'soon·h1·h2 합집합 592건');
+  eq(P.length - union.size, 52, '644 − 592 = 제외 52건');
+  eq(wx.total, P.length - union.size, 'whenExcluded == when 필터 밖 실제 건수');
+  /* 상시 모집 57건은 어떤 시기를 골라도 포함 → 제외 대상 아님 */
+  const always = P.filter(p => M.isAlways(p));
+  eq(always.length, 57, '상시 모집 57건');
+  eq(union.size - always.length, 535, '비상시 + 시기 매칭 535건 (644 − 57 − 52)');
+  eq(P.length - always.length - wx.total, union.size - always.length, '상시 57 + 제외 52 + 시기 매칭 535 = 644');
+  for (const w of ['soon', 'h1', 'h2']) {
+    const hits = M.filterPrograms(P, Object.assign(M.defaultState(), { when: [w] }));
+    ok(always.every(p => hits.includes(p)), 'when=' + w + ': 상시 모집 전부 포함');
+  }
+  eq(M.whenNoteText(P), '※ 일정 미정·지난 공고·공고 없음 52건은 ‘전체’에서만 표시됩니다', '시기 필터 제외 안내 문구 52건');
+  /* 기준월이 2027-03으로 지나면 지난 공고가 292건으로 늘어 총 338건 — 동적 계산 */
+  M.setNowMonth('2027-03');
+  const wxMar = M.whenExcluded(P);
+  eq(wxMar.total, 338, '기준월 2027-03: 시기 제외 338건');
+  eq(wxMar.nodate, 45, '기준월 2027-03: 일정 미정 45건');
+  eq(wxMar.past, 292, '기준월 2027-03: 지난 공고 292건');
+  eq(wxMar.none, 1, '기준월 2027-03: 공고 없음 1건');
+  eq(M.whenNoteText(P), '※ 일정 미정·지난 공고·공고 없음 338건은 ‘전체’에서만 표시됩니다', '기준월 2027-03: 안내 문구 338건');
+  M.setNowMonth(M.monthOf(new Date()));
+  eq(M.whenExcluded(P).total, 52, '기준월 복원 후 52건');
 }
 
 console.log('✅ matcher tests passed:', passed, 'assertions');

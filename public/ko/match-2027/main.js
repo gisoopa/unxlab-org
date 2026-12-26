@@ -28,6 +28,17 @@
     toastTimer = setTimeout(function () { el.classList.remove('is-show'); el.hidden = true; }, 4500);
   }
 
+  /** 토스트 즉시 제거 — 타이머 해제 + 클래스·텍스트 초기화 (초기화 버튼 등) */
+  function clearToast() {
+    clearTimeout(toastTimer);
+    toastTimer = null;
+    var el = $('#toast');
+    if (!el) return;
+    el.classList.remove('is-show');
+    el.hidden = true;
+    el.textContent = '';
+  }
+
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
@@ -167,20 +178,29 @@
     box.innerHTML = html;
   }
 
-  /* ───────── 필터 안내 1줄 — 단계 미분류 N건 / 일정 미정 N건은 '전체'에서만 표시 ───────── */
+  /* ───────── 필터 안내 1줄 — 단계 미분류 N건 / 시기 필터 제외 N건은 '전체'에서만 표시 ───────── */
   function renderNotes() {
     if (!PROGS || notesRendered) return;
-    var noStage = 0, noWhen = 0;
+    var noStage = 0;
     for (var i = 0; i < PROGS.length; i++) {
       var p = PROGS[i];
       if (!p.st || !p.st.length) noStage++;
-      if ((!p.months || !p.months.length) && p.mtxt === '공고 일정 확인') noWhen++;
     }
     var sn = $('#stageNote');
     if (sn) sn.textContent = noStage ? '단계 미분류 ' + noStage.toLocaleString('ko-KR') + '건은 ‘전체’에서만 표시됩니다' : '';
+    /* 시기 필터 제외 건수 — nowMonth·상시 모집 기준 동적 계산 (2026-12-26 v7: 일정 미정 45 + 지난 공고 6 + 공고 없음 1 = 52) */
     var wn = $('#whenNote');
-    if (wn) wn.textContent = noWhen ? '※ 일정 미정 ' + noWhen.toLocaleString('ko-KR') + '건은 ‘전체’에서만 표시됩니다' : '';
+    if (wn) wn.textContent = M.whenNoteText(PROGS);
     notesRendered = true;
+  }
+
+  /* ───────── 결과 제목 — 5건 초과 접힘/일부 펼침/전체 펼침에 맞는 문구 ───────── */
+  function badgeHtml(total, shownCount) {
+    var nf = total.toLocaleString('ko-KR');
+    var kf = shownCount.toLocaleString('ko-KR');
+    if (total > 5 && shownCount <= 5) return '내 조건 매칭 <strong id="matchTotal">' + nf + '</strong>건 중 <b id="topN">TOP ' + kf + '</b>';
+    if (shownCount < total) return '내 조건 매칭 <strong id="matchTotal">' + nf + '</strong>건 중 <b id="topN">' + kf + '</b>건 표시 중';
+    return '내 조건 매칭 <strong id="matchTotal">' + nf + '</strong>건 표시 중';
   }
 
   /* ───────── 전체 렌더 ───────── */
@@ -195,8 +215,8 @@
     var limit = Math.min(shown, total);
     var list = res.list.slice(0, limit);
 
-    $('#matchTotal').textContent = total.toLocaleString('ko-KR');
-    $('#topN').textContent = list.length.toLocaleString('ko-KR');
+    var badge = $('#matchBadge');
+    if (badge) badge.innerHTML = badgeHtml(total, list.length);
     /* 실행 버튼 숫자는 항상 전체 출처 기준 — 출처 탭(결과 뷰)이 숨은 조건이 되지 않게 */
     if ($('#execCount')) $('#execCount').textContent = counts.all.toLocaleString('ko-KR');
     if ($('#execBtn')) $('#execBtn').setAttribute('aria-label', '내 조건으로 매칭 보기 — 전체 출처 기준 ' + counts.all.toLocaleString('ko-KR') + '건');
@@ -360,6 +380,7 @@
     function resetAll() {
       state = M.defaultState();
       shown = 5;
+      clearToast();
       update(true);
       var s = $('#steps');
       if (s && s.scrollIntoView) s.scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -485,7 +506,7 @@
     syncOptions();
     renderStatus(0);
 
-    fetch('data.json?v=20261226v6').then(function (r) {
+    fetch('data.json?v=20261226v7').then(function (r) {
       if (!r.ok) throw new Error('data.json ' + r.status);
       return r.json();
     }).then(function (data) {

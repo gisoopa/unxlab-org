@@ -340,8 +340,9 @@
   }
 
   /**
-   * 카드의 '공고' 줄 표기 (2026-12-26 v6).
-   * - 공고월이 모두 기준월(nowMonth)보다 이전이면 "공고 예정"을 붙이지 않고 "일정 확인 필요 (원문 기준 지난 공고월: …)"
+   * 카드의 '공고' 줄 표기 (2026-12-26 v7).
+   * - 공고월이 모두 기준월(nowMonth)보다 이전이면 "2026년 11월 공고 예정이었음 · 접수 여부 확인"
+   *   (여러 달이면 "2026년 1월·2월 공고 예정이었음 · 접수 여부 확인")
    * - 남은 공고월이 있으면 그 달만 "… 공고 예정"으로 보여준다 (이미 지난 달은 뺀다)
    * - 공고월이 없는 상시·미정 사업은 데이터의 mtxt 그대로
    */
@@ -350,8 +351,46 @@
     if (!months.length) return p.mtxt || '공고 일정 확인';
     var upcoming = [];
     for (var i = 0; i < months.length; i++) if (months[i] >= nowMonth) upcoming.push(months[i]);
-    if (!upcoming.length) return '일정 확인 필요 (원문 기준 지난 공고월: ' + monthLabel(months) + ')';
+    if (!upcoming.length) return monthLabel(months) + ' 공고 예정이었음 · 접수 여부 확인';
     return monthLabel(upcoming) + ' 공고 예정';
+  }
+
+  /**
+   * 시기 필터(soon·h1·h2) 어느 것을 골라도 나오지 않는 사업 (2026-12-26 v7).
+   * 기준월(nowMonth)과 상시 모집 여부로 계산한다 — 상시 모집은 어떤 시기를 골라도 포함된다.
+   * 반환: { total, nodate(일정 미정), past(지난 공고), none(공고 없음) }
+   */
+  function whenExcluded(progs) {
+    var out = { total: 0, nodate: 0, past: 0, none: 0 };
+    for (var i = 0; i < progs.length; i++) {
+      var p = progs[i];
+      if (isAlways(p)) continue;
+      var months = p.months || [];
+      if (!months.length) {
+        out.total++;
+        if (/공고 없음/.test(p.mtxt || '')) out.none++; else out.nodate++;
+        continue;
+      }
+      var upcoming = false;
+      for (var j = 0; j < months.length; j++) {
+        var m = months[j];
+        if (m < nowMonth) continue;
+        if (SOON.indexOf(m) >= 0 || H1.indexOf(m) >= 0 || H2.indexOf(m) >= 0) { upcoming = true; break; }
+      }
+      if (!upcoming) { out.total++; out.past++; }
+    }
+    return out;
+  }
+
+  /** 시기 필터 제외 안내 1줄 — '※ 일정 미정·지난 공고·공고 없음 52건은 ‘전체’에서만 표시됩니다' */
+  function whenNoteText(progs) {
+    var wx = whenExcluded(progs);
+    if (!wx.total) return '';
+    var parts = [];
+    if (wx.nodate) parts.push('일정 미정');
+    if (wx.past) parts.push('지난 공고');
+    if (wx.none) parts.push('공고 없음');
+    return '※ ' + parts.join('·') + ' ' + wx.total.toLocaleString('ko-KR') + '건은 ‘전체’에서만 표시됩니다';
   }
 
   function fmtNum(n) {
@@ -471,6 +510,7 @@
     score: score, topPrograms: topPrograms, effectiveMonth: effectiveMonth, firstMonth: firstMonth,
     isAlways: isAlways, monthOf: monthOf, setNowMonth: setNowMonth, regionText: regionText,
     budgetSort: budgetSort, fmtNum: fmtNum, fmtEok: fmtEok, budgetText: budgetText, chips: chips, condSummary: condSummary,
-    filledSteps: filledSteps, announceText: announceText, monthLabel: monthLabel, nextShowCount: nextShowCount
+    filledSteps: filledSteps, announceText: announceText, monthLabel: monthLabel, nextShowCount: nextShowCount,
+    whenExcluded: whenExcluded, whenNoteText: whenNoteText
   };
 }));
