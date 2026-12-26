@@ -1,0 +1,308 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHead from '../../../components/PageHead.astro';
+import CardDeck from '../../../components/CardDeck.astro';
+import DinoModel from '../../../components/DinoModel.astro';
+import { site, type Lang } from '../../../data/site';
+import { t, localePath } from '../../../i18n/ui';
+import {
+  blogPosts,
+  blogHref,
+  blogShareImage,
+  blogNeighbors,
+  gsbCta,
+  type BlogPost,
+} from '../../../data/blogPosts';
+
+/** 기존 7편 × ko/en = 14개 정적 개별 페이지 */
+export function getStaticPaths() {
+  return blogPosts.flatMap((post) =>
+    (['ko', 'en'] as const).map((lang) => ({
+      params: { lang, slug: post.slug },
+      props: { post, lang },
+    })),
+  );
+}
+
+interface Props {
+  post: BlogPost;
+  lang: Lang;
+}
+
+const { post, lang } = Astro.props;
+const ko = lang === 'ko';
+const T = t(lang);
+const text = post[lang];
+const isDino = Boolean(text.dino);
+const { newer, older } = blogNeighbors(post.slug);
+
+const pageTitle = `${text.title} · ${ko ? 'UnXLab 블로그' : 'UnXLab Blog'}`;
+const pageDescription = text.lead;
+
+/** 공유 이미지 — 이 글의 첫 카드(card_01.png) 절대 URL. 카드가 없는 글은 BaseLayout 기본 공유 이미지. */
+const shareImage = blogShareImage(post);
+const shareImageUrl = shareImage
+  ? new URL(shareImage.path, site.url).href
+  : new URL('/images/share/blog.jpg', site.url).href;
+const shareImageWidth = shareImage?.width ?? 1200;
+const shareImageHeight = shareImage?.height ?? 630;
+
+const canonical = new URL(blogHref(lang, post.slug), site.url).href;
+const blogIndexUrl = new URL(blogHref(lang), site.url).href;
+const homeUrl = new URL(localePath(lang), site.url).href;
+const professorUrl = new URL(`/${lang}/professor/`, site.url).href;
+const inLanguage = ko ? 'ko-KR' : 'en';
+
+/** 글별 구조화 데이터 — BlogPosting + BreadcrumbList */
+const blogPostingSchema = {
+  '@type': 'BlogPosting',
+  '@id': `${canonical}#article`,
+  headline: text.title,
+  description: pageDescription,
+  inLanguage,
+  datePublished: post.date,
+  dateModified: post.date,
+  url: canonical,
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': canonical,
+  },
+  author: {
+    '@type': 'Person',
+    name: ko ? site.professor.ko : site.professor.en,
+    alternateName: ko ? [site.professor.en, 'Sang Hyeok Park'] : [site.professor.ko, 'Sang Hyeok Park'],
+    url: professorUrl,
+    affiliation: {
+      '@type': 'CollegeOrUniversity',
+      name: site.university.en,
+      url: 'https://www.gnu.ac.kr',
+    },
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'UnXLab',
+    url: site.url,
+    logo: {
+      '@type': 'ImageObject',
+      url: new URL('/images/unxlab-logo.png', site.url).href,
+    },
+  },
+  image: {
+    '@type': 'ImageObject',
+    url: shareImageUrl,
+    width: shareImageWidth,
+    height: shareImageHeight,
+  },
+  /** 원문(네이버 블로그) */
+  isBasedOn: post.url,
+  isPartOf: {
+    '@type': 'Blog',
+    '@id': `${blogIndexUrl}#blog`,
+    name: ko ? 'UnXLab 블로그' : 'UnXLab Blog',
+    url: blogIndexUrl,
+  },
+  articleSection: text.tag,
+  keywords: text.tag
+    .split('·')
+    .map((k) => k.trim())
+    .join(', '),
+};
+
+const breadcrumbSchema = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: ko ? '홈' : 'Home', item: homeUrl },
+    { '@type': 'ListItem', position: 2, name: ko ? '블로그' : 'Blog', item: blogIndexUrl },
+    { '@type': 'ListItem', position: 3, name: text.navLabel, item: canonical },
+  ],
+};
+
+const copyLabel = ko ? '링크 복사' : 'Copy link';
+const copiedLabel = ko ? '복사됐어요' : 'Copied';
+---
+
+<BaseLayout
+  lang={lang}
+  title={pageTitle}
+  description={pageDescription}
+  shareImage={shareImage}
+  extraSchemas={[blogPostingSchema, breadcrumbSchema]}
+>
+  <PageHead
+    title={text.title}
+    lede={text.lead}
+    eyebrow="Blog"
+    crumbs={[
+      { label: ko ? '홈' : 'Home', href: localePath(lang) },
+      { label: ko ? '블로그' : 'Blog', href: blogHref(lang) },
+      { label: text.navLabel },
+    ]}
+  />
+
+  <article class="section section--tight">
+    <div class="container">
+      <p class="post-meta">
+        <span>
+          {T.blog.published} <time datetime={post.date}>{post.date}</time>
+        </span>
+        <span>{ko ? '네이버 블로그' : 'Naver Blog'}</span>
+        <span>{text.tag}</span>
+      </p>
+
+      <section class="takeaways" aria-label={ko ? '핵심 3줄 요약' : 'Key takeaways'}>
+        <p class="takeaways__title">{ko ? '핵심 3줄 요약' : 'Key Takeaways'}</p>
+        <ol class="takeaways__list">
+          {text.takeaways.map((line) => (
+            <li>{line}</li>
+          ))}
+        </ol>
+      </section>
+
+      {
+        isDino ? (
+          <DinoModel lang={lang} />
+        ) : (
+          <CardDeck
+            slides={text.slides}
+            lang={lang}
+            label={text.title}
+            mode={ko ? 'carousel' : 'gallery'}
+            index={0}
+          />
+        )
+      }
+
+      <div class="prose" style={isDino ? undefined : 'margin-top:1.6rem'}>
+        {text.summary.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+        {!isDino && text.quote && <blockquote>{text.quote}</blockquote>}
+      </div>
+
+      {
+        isDino && text.dino && (
+          <>
+            <h2 class="phil-sub">{ko ? '네 영역' : 'The four areas'}</h2>
+            <div class="grid grid--4">
+              {text.dino.map((item) => (
+                <article class="dino-card">
+                  <span class="dino-card__letter">{item.letter}</span>
+                  <h4>{item.title}</h4>
+                  <p>{item.body}</p>
+                </article>
+              ))}
+            </div>
+            <div class="prose" style="margin-top:1.2rem">
+              <p>
+                <strong>{text.principleTitle}</strong>
+              </p>
+              <p>{text.principleBody}</p>
+              <blockquote>{text.quote}</blockquote>
+              <p>{text.closing}</p>
+            </div>
+          </>
+        )
+      }
+
+      {/* CTA + 공유 바 1줄 */}
+      <div class="cta-bar" aria-label={ko ? '다음 행동과 공유' : 'Next step and share'}>
+        {text.related?.map((link) => (
+          <a class="btn btn--ghost" href={link.href}>
+            {link.label} →
+          </a>
+        ))}
+        <a class="btn btn--primary" href={gsbCta.href[lang]} data-admission-metric="detail">
+          {gsbCta.label[lang]} →
+        </a>
+        <button
+          class="btn btn--ghost cta-copy"
+          type="button"
+          data-copy-link
+          data-copy-label={copyLabel}
+          data-copied-label={copiedLabel}
+          data-copy-failed-label={ko ? '주소창에서 복사해 주세요' : 'Copy the address from the bar'}
+        >
+          <span data-copy-text>{copyLabel}</span>
+        </button>
+        <a class="btn btn--ghost" href={post.url} rel="noopener" target="_blank">
+          {T.blog.readFull} ↗
+        </a>
+      </div>
+
+      {/* 전체 목록 + 이전/다음 글 */}
+      <nav class="post-nav" aria-label={ko ? '블로그 글 이동' : 'Post navigation'}>
+        <a class="post-nav__all" href={blogHref(lang)}>
+          ← {ko ? '전체 블로그 목록' : 'All blog posts'}
+        </a>
+        <div class="post-nav__pair">
+          {
+            older && (
+              <a class="post-nav__link" href={blogHref(lang, older.slug)} rel="prev">
+                <span>{ko ? '이전 글' : 'Previous post'}</span>
+                <strong>{older[lang].title}</strong>
+              </a>
+            )
+          }
+          {
+            newer && (
+              <a class="post-nav__link post-nav__link--end" href={blogHref(lang, newer.slug)} rel="next">
+                <span>{ko ? '다음 글' : 'Next post'}</span>
+                <strong>{newer[lang].title}</strong>
+              </a>
+            )
+          }
+        </div>
+      </nav>
+    </div>
+  </article>
+</BaseLayout>
+
+<script>
+  // 링크 복사 — 현재 개별 URL을 클립보드에 복사하고 2초간 '복사됐어요'로 바꿉니다.
+  const copyButtons = document.querySelectorAll<HTMLButtonElement>('[data-copy-link]');
+  copyButtons.forEach((button) => {
+    const label = button.querySelector<HTMLElement>('[data-copy-text]');
+    const original = button.dataset.copyLabel ?? label?.textContent ?? '링크 복사';
+    const copied = button.dataset.copiedLabel ?? '복사됐어요';
+    const failed = button.dataset.copyFailedLabel ?? original;
+    let timer = 0;
+
+    const show = (message: string, ms: number) => {
+      if (label) label.textContent = message;
+      button.classList.toggle('is-copied', message === copied);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (label) label.textContent = original;
+        button.classList.remove('is-copied');
+      }, ms);
+    };
+
+    button.addEventListener('click', async () => {
+      const url = window.location.href;
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(url);
+        } else {
+          const field = document.createElement('textarea');
+          field.value = url;
+          field.setAttribute('readonly', '');
+          field.style.position = 'fixed';
+          field.style.opacity = '0';
+          document.body.appendChild(field);
+          field.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(field);
+          if (!ok) throw new Error('copy failed');
+        }
+        show(copied, 2000);
+        document.dispatchEvent(
+          new CustomEvent('unxlab:interest', {
+            detail: { action: 'copy-link', page: location.pathname, language: document.documentElement.lang },
+          }),
+        );
+      } catch {
+        show(failed, 2500);
+      }
+    });
+  });
+</script>

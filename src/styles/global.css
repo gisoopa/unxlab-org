@@ -2070,6 +2070,161 @@ a.card:hover {
   color: var(--muted);
 }
 
+/* 블로그 — 개별 페이지로 가는 글 제목 링크 */
+.blog-post__title-link {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 0.18em;
+  transition: color 0.18s ease;
+}
+
+.blog-post__title-link:hover,
+.blog-post__title-link:focus-visible {
+  color: var(--teal);
+  text-decoration: underline;
+}
+
+/* 블로그 — 핵심 3줄 요약 박스(목록·개별 페이지 공용) */
+.takeaways {
+  margin: 1.25rem 0 0;
+  max-width: 68ch;
+  padding: 0.95rem 1.15rem 1rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--teal);
+  border-radius: var(--radius-sm);
+  background: var(--teal-weak);
+}
+
+.takeaways__title {
+  margin: 0 0 0.5rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--teal);
+  text-transform: uppercase;
+}
+
+.takeaways__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: takeaway;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.takeaways__list li {
+  position: relative;
+  padding-left: 1.65rem;
+  counter-increment: takeaway;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--ink-2);
+}
+
+.takeaways__list li::before {
+  content: counter(takeaway);
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 999px;
+  background: var(--teal);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1;
+}
+
+/* 블로그 개별 페이지 — CTA·공유 바 1줄 */
+.cta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 1.8rem 0 0;
+  padding-top: 1.3rem;
+  border-top: 1px solid var(--line);
+}
+
+.cta-bar .btn {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.cta-copy.is-copied {
+  border-color: var(--teal);
+  color: var(--teal);
+  background: var(--teal-weak);
+}
+
+/* 블로그 개별 페이지 — 전체 목록 + 이전/다음 글 */
+.post-nav {
+  max-width: 68ch;
+  margin: 1.7rem 0 0;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.post-nav__all {
+  font-size: 0.86rem;
+  font-weight: 650;
+  color: var(--teal);
+  text-decoration: none;
+}
+
+.post-nav__all:hover {
+  text-decoration: underline;
+}
+
+.post-nav__pair {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.post-nav__link {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  text-decoration: none;
+  transition: border-color 0.18s ease;
+}
+
+.post-nav__link:hover {
+  border-color: var(--teal);
+}
+
+.post-nav__link span {
+  font-size: 0.74rem;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.post-nav__link strong {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+@media (min-width: 720px) {
+  .post-nav__pair {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .post-nav__link--end {
+    text-align: right;
+  }
+}
+
 /* 카드뉴스 — 캐러셀 */
 .deck {
   margin: 1.5rem 0 0.4rem;
