@@ -235,3 +235,25 @@ footer{background:#081625;color:#9db9d1;margin-top:26px;padding:20px 0 28px;font
   .opt,.btn,.srctab,.btn-exec,.btn-exec-reset{transition:none}
   .results.is-pulse,.btn-exec .exec-arrow{animation:none}
 }
+
+/* ───────── v3: 출처 칩 × 해제 · 초기 R&D 안내 · 0건 빈 결과 안내 · 토스트 ───────── */
+.s-chip--source{background:#b45309;border-color:#d98b2e}
+.s-chip--clear{display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-family:inherit;line-height:1.25;padding:4px 8px 4px 10px}
+.s-chip--clear .x{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#ffffff2e;font-size:.8rem;font-weight:800;line-height:1}
+.s-chip--clear:hover{background:#c2600c}
+.s-chip--clear:active{transform:scale(.97)}
+.card-cond{margin:2px 0 6px;padding:6px 9px;border-radius:9px;background:#fdf6e3;border:1px solid #efd58f;color:#6b4a08;font-size:.8rem;font-weight:650;line-height:1.45;display:flex;gap:5px;align-items:flex-start}
+.empty-lead{font-size:.9rem;color:var(--ink-2)}
+.empty-lead b{color:var(--teal);font-weight:850}
+.btn-empty{min-height:44px;padding:7px 14px;border-radius:12px;border:1.5px solid #c7d4e2;background:#fff;font-size:.88rem;font-weight:750;color:var(--ink);display:inline-flex;align-items:center;gap:6px;line-height:1.3}
+.btn-empty:active{transform:scale(.98)}
+.btn-empty--primary{background:linear-gradient(150deg,#12837a,#0a5a55);border-color:#0b5f59;color:#fff;font-weight:820;box-shadow:0 8px 18px rgba(15,118,110,.25)}
+.empty-relax{width:100%;display:grid;gap:7px;justify-items:center;margin-top:4px;padding-top:10px;border-top:1px dashed #c9d6e4}
+.empty-relax-title{font-size:.8rem;font-weight:700;color:var(--muted)}
+.empty-relax-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.btn-relax{font-size:.82rem;min-height:42px;background:#f3f7fb;border-color:#cfdbe8}
+.btn-relax span{color:var(--ink-2)}
+.btn-relax b{color:var(--teal);font-weight:850;font-variant-numeric:tabular-nums}
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,8px);z-index:80;max-width:min(92vw,520px);padding:10px 16px;border-radius:14px;background:#0b1b2e;color:#fff;font-size:.86rem;font-weight:700;line-height:1.45;text-align:center;box-shadow:0 12px 28px rgba(8,22,37,.35);opacity:0;transition:opacity .18s,transform .18s;pointer-events:none}
+.toast.is-show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}

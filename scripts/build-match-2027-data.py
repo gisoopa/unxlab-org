@@ -212,6 +212,48 @@ def classify_startup(p):
     return st, ty, rg, tc, months, stp
 
 
+def _rnd_elig_blob(p):
+    """R&D 원천 텍스트(applicant·requirements·caveats·summary)를 한 덩어리로."""
+    e = p.get('eligibility') or {}
+    return ' | '.join([
+        str(e.get('applicant') or ''),
+        ' '.join(str(x) for x in (e.get('requirements') or [])),
+        ' '.join(str(x) for x in (p.get('caveats') or [])),
+        str(p.get('summary') or ''),
+    ])
+
+
+# 초기 창업(3년 이내) 배제 문구 — 원천에 명백히 적힌 업력·매출·중견 제한만 판별한다.
+RND_EARLY_EXCLUDE = [
+    (re.compile(r'업력\s*(?:만\s*)?\d+\s*년\s*이상'), '업력 N년 이상 요건'),
+    (re.compile(r'매출[^.)\n]{0,20}?(?:이상|미만)'), '매출 기준 요건(매출 … 이상/미만)'),
+    (re.compile(r'초기\s*중견기업'), '초기 중견기업 전용(매출 기준 중견기업)'),
+    (re.compile(r'중견기업[^.\n]{0,16}?주관'), '중견기업·중견후보기업 주관(중소기업은 공동참여만)'),
+]
+# 초기 창업 성격이 원문에 직접 적힌 R&D (창업성장기술개발·TIPS 등) — 참고 표시용
+RND_EARLY_EXPLICIT_RE = re.compile(r'창업|초기')
+
+
+def rnd_early(p, biz):
+    """R&D 122건의 early(초기 창업) 태깅 판정.
+
+    반환: (include: bool, reason: str|None, explicit: bool)
+      - 중소기업이 신청 가능 대상(bizType)이고
+      - 업력·매출·중견 등 명시적 배제 문구가 없으면 early 포함.
+      - 문구가 있으면 정직하게 제외하고 사유 문자열을 남긴다.
+    """
+    if '중소기업' not in biz:
+        return False, None, False  # 중소기업 대상 아님(대학·연구기관·비영리 전용 등) — early 후보 아님
+    blob = _rnd_elig_blob(p)
+    for rx, reason in RND_EARLY_EXCLUDE:
+        if rx.search(blob):
+            return False, reason, False
+    explicit = bool(RND_EARLY_EXPLICIT_RE.search(' '.join([
+        str(p.get('name') or ''), str(p.get('summary') or ''), str((p.get('eligibility') or {}).get('applicant') or ''),
+    ])))
+    return True, None, explicit
+
+
 def classify_rnd(p):
     tags = p.get('tags') or {}
     biz = set(tags.get('bizType') or [])
@@ -221,6 +263,10 @@ def classify_rnd(p):
         st.append('growth')
     if '대학·연구기관' in biz:
         st.append('lab')
+    early_ok, _early_reason, _early_explicit = rnd_early(p, biz)
+    if early_ok:
+        st.append('early')
+    st = [s for s in STAGES if s in st]
 
     ty = ['rnd']
 
@@ -321,8 +367,19 @@ def build(startup_path: Path, rnd_path: Path):
         }
         out.append(rec)
 
+    early_rnd = {'included': [], 'explicit': [], 'excluded': [], 'notSmallBiz': []}
     for p in Rprogs:
         st, ty, rg, tc, months, stp = classify_rnd(p)
+        _biz = set((p.get('tags') or {}).get('bizType') or [])
+        _ok, _reason, _explicit = rnd_early(p, _biz)
+        if 'early' in st:
+            early_rnd['included'].append(p['id'])
+            if _explicit:
+                early_rnd['explicit'].append(p['id'])
+        elif _reason:
+            early_rnd['excluded'].append({'id': p['id'], 'name': p.get('name') or '', 'reason': _reason})
+        elif '중소기업' not in _biz:
+            early_rnd['notSmallBiz'].append(p['id'])
         code = p.get('ministryCode')
         src = 'rnd_m' if code == 'motir' else 'rnd_s'
         if code not in ('motir', 'mss'):
@@ -363,6 +420,12 @@ def build(startup_path: Path, rnd_path: Path):
             'rnd_m': sum(1 for x in out if x['src'] == 'rnd_m'),
             'rnd_s': sum(1 for x in out if x['src'] == 'rnd_s'),
         },
+        'rndEarly': {
+            'included': len(early_rnd['included']),
+            'explicit': early_rnd['explicit'],
+            'excluded': early_rnd['excluded'],
+            'notSmallBiz': len(early_rnd['notSmallBiz']),
+        },
     }
     return {'meta': meta, 'programs': out}
 
@@ -391,6 +454,16 @@ def report(data):
     no_tc = [p['id'] for p in progs if not p['tc']]
     no_wh = [p['id'] for p in progs if not p['wh']]
     print(f'단계 미분류 {len(no_st)}건 · 성격 미분류(행사·인력) {len(no_ty)}건 · 분야 미분류 {len(no_tc)}건 · 시기 밖/미정 {len(no_wh)}건')
+
+    # R&D early(초기 창업) 태깅 결과
+    re_meta = data['meta'].get('rndEarly') or {}
+    r_early = [p for p in progs if p['src'].startswith('rnd') and 'early' in p['st']]
+    r_total = sum(1 for p in progs if p['src'].startswith('rnd'))
+    print(f"\n[R&D early 태깅] 포함 {len(r_early)}/{r_total}건 (명시적 초기·창업 {len(re_meta.get('explicit') or [])}건: {', '.join(re_meta.get('explicit') or [])})")
+    print(f"   중소기업 대상 아님 {re_meta.get('notSmallBiz')}건 · 명시 배제 {len(re_meta.get('excluded') or [])}건")
+    for x in re_meta.get('excluded') or []:
+        print(f"   제외 {x['id']} {x['name'][:40]} — {x['reason']}")
+    print('   R&D early 출처별:', dict(collections.Counter(p['src'] for p in r_early)))
     rep['unclassified'] = {'st': len(no_st), 'ty': len(no_ty), 'tc': len(no_tc), 'wh': len(no_wh)}
 
     # R&D 공고월 파싱

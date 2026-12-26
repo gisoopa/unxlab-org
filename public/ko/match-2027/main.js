@@ -12,7 +12,20 @@
   var trackTimer = null;
   var copyTimer = null;
   var pulseTimer = null;
+  var toastTimer = null;
   var COPY_DEFAULT = null;
+
+  function toast(msg) {
+    var el = $('#toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.hidden = false;
+    el.classList.remove('is-show');
+    void el.offsetWidth;
+    el.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('is-show'); el.hidden = true; }, 4500);
+  }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -34,7 +47,7 @@
     return '<button type="button" class="opt' + (subTxt ? '' : ' opt--center') + (extraCls ? ' ' + extraCls : '') + '" data-kind="' + kind + '" data-v="' + esc(value) + '" aria-pressed="false">' + inner + '</button>';
   }
 
-  var STAGE_SUB = { pre: '', early: '', growth: '중소·중견기업 R&D 포함', retry: '', lab: 'R&D 대학·연구기관 포함' };
+  var STAGE_SUB = { pre: '', early: '중소기업 R&D 포함', growth: '중소·중견기업 R&D 포함', retry: '', lab: 'R&D 대학·연구기관 포함' };
 
   function buildOptions() {
     $('#optStage').innerHTML = M.STAGES.map(function (k) { return optBtn('stage', k, M.LABELS.stage[k][0], STAGE_SUB[k] || ''); }).join('');
@@ -78,7 +91,13 @@
     if (!chips.length) {
       box.innerHTML = '<span class="status-empty">아직 선택 없음 — 조건을 고르면 바로 좁혀집니다</span>';
     } else {
-      box.innerHTML = chips.map(function (c) { return '<span class="s-chip s-chip--' + c.k + '">' + esc(c.t) + '</span>'; }).join('');
+      box.innerHTML = chips.map(function (c) {
+        /* 출처 탭 칩은 누르면 즉시 해제(×) — 필터 폼에 보이지 않는 숨은 조건이 남지 않게 */
+        if (c.k === 'source') {
+          return '<button type="button" class="s-chip s-chip--source s-chip--clear" data-clear-source="1" title="눌러서 출처 탭 해제" aria-label="출처 탭 해제: ' + esc(c.t) + '">' + esc(c.t) + ' <span class="x" aria-hidden="true">×</span></button>';
+        }
+        return '<span class="s-chip s-chip--' + c.k + '">' + esc(c.t) + '</span>';
+      }).join('');
     }
   }
 
@@ -100,14 +119,51 @@
     var budget = M.budgetText(p);
     var meta = '<li><span class="meta-k">공고</span><span class="meta-v">' + esc(p.mtxt) + '</span></li>' +
       (budget ? '<li><span class="meta-k">예산</span><span class="meta-v">' + esc(budget) + '</span></li>' : '');
+    /* R&D가 초기 창업(3년 이내)으로 매칭된 경우 — 신청 가능 대상이 중소기업인 사업 기준이므로 요건 확인 안내 */
+    var earlyCond = isRnd && p.st.indexOf('early') >= 0 && state.stage.indexOf('early') >= 0;
+    var condNote = earlyCond
+      ? '<p class="card-cond"><span aria-hidden="true">ⓘ</span> 초기 창업 매칭: 중소기업 신청 가능 R&D 기준 — 공고별 업력·매출 요건 확인 필요</p>'
+      : '';
     return '<article class="card ' + (isRnd ? 'card--rnd' : 'card--sa') + '">' +
       '<div class="card-top"><span class="src-badge src-' + p.src + '">' + esc(badge) + '</span>' + chips + '</div>' +
       '<h3 class="card-name">' + esc(p.name) + '</h3>' +
       '<p class="card-org">' + esc(p.org) + '</p>' +
       '<ul class="card-meta">' + meta + '</ul>' +
       '<p class="card-sum">' + esc(p.text) + '</p>' +
+      condNote +
       '<a class="card-link" href="' + esc(p.link) + '" data-pid="' + esc(p.id) + '" data-psrc="' + esc(p.src) + '" aria-label="' + esc(p.name) + ' — 기회지도에서 보기">기회지도에서 보기 →</a>' +
       '</article>';
+  }
+
+  /* ───────── 0건 빈 결과 안내 ───────── */
+  function renderEmpty(counts) {
+    var box = $('#emptyState');
+    if (!box) return;
+    var srcActive = !!(state.source && state.source !== 'all');
+    var html = '';
+    if (srcActive) {
+      var label = M.LABELS.source[state.source][0];
+      html += '<p class="empty-big">' + esc(label) + ' 탭에는 선택한 조건에 맞는 사업이 없습니다.</p>';
+      if (counts.all > 0) {
+        html += '<p class="empty-lead">전체 출처로 보면 <b>' + counts.all.toLocaleString('ko-KR') + '건</b>이 있어요.</p>' +
+          '<button type="button" class="btn-empty btn-empty--primary" data-empty="source-all">전체 출처에서 ' + counts.all.toLocaleString('ko-KR') + '건 보기 →</button>';
+      } else {
+        html += '<p class="empty-lead">전체 출처로 봐도 조건에 맞는 사업이 없습니다.</p>';
+      }
+    } else {
+      html += '<p class="empty-big">선택한 조건에 맞는 사업이 없습니다.</p>';
+    }
+    var relax = M.relaxOptions(PROGS, state);
+    if (relax.length) {
+      html += '<div class="empty-relax">' +
+        '<p class="empty-relax-title">' + (srcActive ? '조건 하나를 빼면 (전체 출처 기준)' : '조건 하나만 빼면 이만큼 나와요') + '</p>' +
+        '<div class="empty-relax-btns">' + relax.map(function (r) {
+          return '<button type="button" class="btn-empty btn-relax" data-empty="relax" data-group="' + r.group + '">' +
+            '<span>' + esc(r.label) + ' 빼기</span><b>' + r.count.toLocaleString('ko-KR') + '건</b></button>';
+        }).join('') + '</div></div>';
+    }
+    html += '<button type="button" class="btn-more" id="emptyReset" data-empty="reset">조건 모두 지우기</button>';
+    box.innerHTML = html;
   }
 
   /* ───────── 전체 렌더 ───────── */
@@ -117,12 +173,15 @@
 
     var res = M.topPrograms(PROGS, state, 20);
     var total = res.total;
+    var counts = M.sourceCounts(PROGS, state);
     var limit = showAll ? 20 : 5;
     var list = res.list.slice(0, Math.min(limit, total));
 
     $('#matchTotal').textContent = total.toLocaleString('ko-KR');
     $('#topN').textContent = list.length;
-    if ($('#execCount')) $('#execCount').textContent = total.toLocaleString('ko-KR');
+    /* 실행 버튼 숫자는 항상 전체 출처 기준 — 출처 탭(결과 뷰)이 숨은 조건이 되지 않게 */
+    if ($('#execCount')) $('#execCount').textContent = counts.all.toLocaleString('ko-KR');
+    if ($('#execBtn')) $('#execBtn').setAttribute('aria-label', '내 조건으로 매칭 보기 — 전체 출처 기준 ' + counts.all.toLocaleString('ko-KR') + '건');
 
     var cond = M.condSummary(state).map(function (c) { return c.t; });
     var sub;
@@ -133,12 +192,13 @@
     }
     $('#matchSub').textContent = sub;
 
-    renderTabs(M.sourceCounts(PROGS, state));
+    renderTabs(counts);
     renderStatus(total);
 
     var cards = $('#cards');
     if (!total) {
       cards.innerHTML = '';
+      renderEmpty(counts);
       $('#emptyState').hidden = false;
     } else {
       $('#emptyState').hidden = true;
@@ -214,8 +274,26 @@
       } else if (kind === 'when') {
         state.when = v === 'all' ? [] : toggleIn(state.when, v, M.WHENS);
       }
+      /* 숨은 출처 탭 함정 제거 — 조건 변경으로 선택 중인 출처 탭이 0건이 되면 전체 출처로 자동 복귀 */
+      var dropped = PROGS ? M.dropZeroSource(PROGS, state) : null;
+      if (dropped) state.source = 'all';
       showAll = false;
       update(true);
+      if (dropped) {
+        toast('선택한 조건에서는 ' + M.LABELS.source[dropped.dropped][0] + ' 탭 0건이라 전체 출처로 바꿨습니다 — ' + dropped.all.toLocaleString('ko-KR') + '건');
+      }
+    });
+
+    /* 상단 sticky 바의 출처 칩 × — 누르면 즉시 전체 출처로 */
+    $('#statusChips').addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-clear-source]') : null;
+      if (!b || state.source === 'all') return;
+      var label = M.LABELS.source[state.source][0];
+      state.source = 'all';
+      showAll = false;
+      update(true);
+      var n = PROGS ? M.filterPrograms(PROGS, state).length : 0;
+      toast(label + ' 탭을 해제하고 전체 출처로 보여드립니다 — ' + n.toLocaleString('ko-KR') + '건');
     });
 
     $('#srcTabs').addEventListener('click', function (e) {
@@ -243,8 +321,34 @@
       if (s && s.scrollIntoView) s.scrollIntoView({ block: 'start', behavior: 'smooth' });
     }
     $('#resetBtn').addEventListener('click', resetAll);
-    $('#emptyReset').addEventListener('click', resetAll);
     $('#execReset').addEventListener('click', resetAll);
+
+    /* 0건 빈 결과 안내 — 전체 출처 보기 / 조건 하나 빼기 / 모두 지우기 */
+    $('#emptyState').addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-empty]') : null;
+      if (!b) return;
+      var act = b.getAttribute('data-empty');
+      if (act === 'reset') { resetAll(); return; }
+      if (act === 'source-all') {
+        state.source = 'all';
+        showAll = false;
+        update(true);
+        var n1 = PROGS ? M.filterPrograms(PROGS, state).length : 0;
+        toast('전체 출처로 전환했습니다 — ' + n1.toLocaleString('ko-KR') + '건');
+        return;
+      }
+      if (act === 'relax') {
+        var g = b.getAttribute('data-group');
+        if (g && Object.prototype.hasOwnProperty.call(state, g)) state[g] = [];
+        state.source = 'all';
+        showAll = false;
+        update(true);
+        var n2 = PROGS ? M.filterPrograms(PROGS, state).length : 0;
+        toast((g && M.RELAX_LABELS[g] ? M.RELAX_LABELS[g] + ' 조건을 빼고 ' : '') + '전체 출처에서 보여드립니다 — ' + n2.toLocaleString('ko-KR') + '건');
+        var rr = $('#results');
+        if (rr && rr.scrollIntoView) rr.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      }
+    });
 
     /* 실행 버튼 — 결과 영역으로 부드럽게 스크롤 + 강조 펄스 */
     $('#execBtn').addEventListener('click', function () {
@@ -257,8 +361,9 @@
       clearTimeout(pulseTimer);
       pulseTimer = setTimeout(function () { r.classList.remove('is-pulse'); }, 1400);
       var total = PROGS ? M.filterPrograms(PROGS, state).length : 0;
-      track('match_2027_exec', { matched: total });
-      try { document.dispatchEvent(new CustomEvent('unxlab:interest', { detail: { action: 'match_2027_exec', matched: total, page: location.pathname } })); } catch (e) {}
+      var allTotal = PROGS ? M.sourceCounts(PROGS, state).all : 0;
+      track('match_2027_exec', { matched: total, all_matched: allTotal, source: state.source });
+      try { document.dispatchEvent(new CustomEvent('unxlab:interest', { detail: { action: 'match_2027_exec', matched: total, all_matched: allTotal, source: state.source, page: location.pathname } })); } catch (e) {}
     });
 
     $('#copyBtn').addEventListener('click', copyLink);

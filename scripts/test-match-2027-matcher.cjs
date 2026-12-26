@@ -49,7 +49,7 @@ eq(t0.list.map(p => p.id).join(','), t0b.list.map(p => p.id).join(','), 'TOP5 �
 eq(new Set(t0.list.map(p => p.id)).size, 5, 'TOP5 중복 없음');
 
 /* 3. 단계 단일 필터 */
-const stageCounts = { pre: 294, early: 115, growth: 262, retry: 13, lab: 122 };
+const stageCounts = { pre: 294, early: 227, growth: 262, retry: 13, lab: 122 };
 for (const [k, n] of Object.entries(stageCounts)) {
   const s = Object.assign(M.defaultState(), { stage: k });
   eq(M.filterPrograms(P, s).length, n, 'stage=' + k);
@@ -65,6 +65,31 @@ for (const [k, n] of Object.entries(stageCounts)) {
 {
   const s = Object.assign(M.defaultState(), { stage: 'lab' });
   eq(M.filterPrograms(P, s).filter(p => p.src.startsWith('rnd')).length, 85, 'lab R&D 85');
+}
+/* 초기 창업: R&D 중소기업 대상 112건 + 창업지원 115건 = 227, early×출처 탭 모두 0건 아님 */
+{
+  const s = Object.assign(M.defaultState(), { stage: 'early' });
+  const m = M.filterPrograms(P, s);
+  eq(m.filter(p => p.src.startsWith('rnd')).length, 112, 'early R&D 112');
+  eq(m.filter(p => p.src === 'rnd_m').length, 79, 'early 산업부 R&D 79');
+  eq(m.filter(p => p.src === 'rnd_s').length, 33, 'early 중기부 R&D 33');
+  const cc = M.sourceCounts(P, s);
+  ok(cc.startup > 0 && cc.motir > 0 && cc.mss > 0, 'early 출처 탭 모두 > 0');
+  for (const pid of ['motir-80', 'motir-82', 'motir-83', 'motir-84', 'mss-14']) {
+    ok(!m.some(p => p.id === pid), '초기 창업 명시 배제 R&D ' + pid);
+  }
+  for (const pid of ['mss-01', 'mss-02', 'mss-15', 'mss-16']) {
+    ok(m.some(p => p.id === pid), '초기·창업 명시 R&D ' + pid);
+  }
+  /* 상혁 님 조건: 초기 창업 + (사업화 자금 OR R&D) + 전국·영남 + 산업부 R&D 탭 → 0건이 아님 */
+  const user = M.parseQuery('?stage=early&types=biz,rnd&region=nation,yeongnam&source=motir');
+  const ur = M.topPrograms(P, user, 5);
+  eq(ur.total, 74, '초기 창업+사업화·R&D+전국·영남+산업부 R&D 탭 = 74건');
+  ok(ur.list.every(p => p.src === 'rnd_m' && p.st.includes('early')), '상혁 님 조건 TOP5는 산업부 R&D·초기');
+  const uc = M.sourceCounts(P, user);
+  eq(uc.motir, 74, '상혁 님 조건 산업부 R&D 탭 건수 74');
+  eq(uc.all, 134, '상혁 님 조건 전체 출처 건수 134 = 창업지원 27 + 산업부 74 + 중기부 33');
+  eq(uc.startup + uc.motir + uc.mss, uc.all, '탭별 합 = 전체');
 }
 
 /* 4. 지원 성격 */
@@ -229,8 +254,8 @@ for (const p of P) {
 {
   const s = Object.assign(M.defaultState(), { stage: ['pre', 'early'] });
   const m = M.filterPrograms(P, s);
-  eq(m.length, 323, 'stage pre+early = 323 (OR 합집합)');
-  ok(m.length < 294 + 115, 'stage pre+early 교집합은 한 번만');
+  eq(m.length, 435, 'stage pre+early = 435 (OR 합집합)');
+  ok(m.length < 294 + 227, 'stage pre+early 교집합은 한 번만');
   ok(m.every(p => p.st.includes('pre') || p.st.includes('early')), 'pre 또는 early');
   ok(m.some(p => p.st.includes('pre') && !p.st.includes('early')) && m.some(p => p.st.includes('early') && !p.st.includes('pre')), '양쪽 단독 항목 모두 포함');
   eq(M.filterPrograms(P, Object.assign(M.defaultState(), { stage: ['pre', 'growth'] })).length, 496, 'stage pre+growth = 496');
@@ -285,7 +310,7 @@ for (const p of P) {
 {
   const s = Object.assign(M.defaultState(), { stage: ['pre', 'early'], types: ['rnd'] });
   const m = M.filterPrograms(P, s);
-  eq(m.length, 4, 'stage 예비+초기 AND types R&D = 4');
+  eq(m.length, 116, 'stage 예비+초기 AND types R&D = 116 (창업지원 R&D 4 + R&D 초기 112)');
   ok(m.every(p => (p.st.includes('pre') || p.st.includes('early')) && p.ty.includes('rnd')), '두 그룹 모두 일치');
   eq(m.length, P.filter(p => (p.st.includes('pre') || p.st.includes('early')) && p.ty.includes('rnd')).length, '수동 OR/AND 계산과 동일');
   /* 5개 그룹 전부 복수 선택 + AND */
@@ -377,6 +402,27 @@ for (const p of P) {
   /* 점수: 복수 지역·단계 중 하나라도 맞으면 가점 */
   const sc = M.score(localHit, M.parseQuery('?stage=pre,early&region=yeongnam,sudogwon'));
   ok(sc === sc && typeof sc === 'number', '복수 선택 점수 계산');
+}
+
+/* 20. 출처 탭 0건 자동 해제 · 0건 빈 결과 완화 안내 */
+{
+  const s = M.parseQuery('?stage=early&types=biz,rnd&region=nation,yeongnam&source=motir');
+  eq(M.dropZeroSource(P, s), null, '상혁 님 조건은 0건 아님 → 자동 해제 없음');
+  const z = Object.assign(M.defaultState(), { stage: 'retry', types: ['rnd'], source: 'motir' });
+  const d = M.dropZeroSource(P, z);
+  ok(d && d.dropped === 'motir', '재창업+R&D+산업부 R&D 탭 0건 → 자동 해제 대상');
+  eq(d.all, M.sourceCounts(P, z).all, '해제 후 전체 출처 건수와 동일');
+  eq(d.all, 1, '재창업+R&D 전체 출처 1건(창업지원)');
+  eq(M.dropZeroSource(P, Object.assign(M.defaultState(), { stage: 'retry', source: 'all' })), null, '전체 탭은 해제 대상 아님');
+  /* 완화 안내 — 활성 그룹을 하나씩 비우면 몇 건인지(전체 출처 기준) */
+  const r = M.relaxOptions(P, z);
+  ok(r.length === 2 && r.every(x => x.count > 0), '재창업+R&D 0건: 빼기 안내 2개(단계·지원 성격)');
+  eq(r.find(x => x.group === 'stage').count, M.filterPrograms(P, Object.assign(M.defaultState(), { types: ['rnd'] })).length, '단계 빼기 = R&D 전체 133');
+  eq(r.find(x => x.group === 'types').count, 13, '지원 성격 빼기 = 재창업 전체 13');
+  const r2 = M.relaxOptions(P, s);
+  ok(r2.length > 0 && r2.every(x => x.count >= 74), '상혁 님 조건 완화 건수는 모두 74건 이상');
+  eq(M.relaxOptions(P, Object.assign(M.defaultState(), { tech: ['ai'], source: 'mss' }))[0].count, 644, '완화 건수는 전체 출처 기준');
+  eq(M.relaxOptions(P, M.defaultState()).length, 0, '조건 없으면 완화 안내 없음');
 }
 
 console.log('✅ matcher tests passed:', passed, 'assertions');

@@ -132,10 +132,19 @@ ok(D_BY['mss-30']['rg'] == ['nation'], '전국 권역 → 전국')
 # ---------------------------------------------------------------- 4. 단계 매핑 — 원천 분류/태그와 정확히
 c_stage = collections.Counter(s for p in DP for s in p['st'])
 eq(c_stage['pre'], 294, 'pre 294 = pre분류 ∪ 예비태그')
-eq(c_stage['early'], 115, 'early 115 = 초기태그')
+eq(c_stage['early'], 227, 'early 227 = 창업지원 초기태그 115 + R&D 중소기업 대상·배제 없음 112')
 eq(c_stage['growth'], 262, 'growth 262 = growth분류·도약태그 + R&D 중소·중견 117')
 eq(c_stage['retry'], 13, 'retry 13 = retry분류 ∪ 재창업태그')
 eq(c_stage['lab'], 122, 'lab 122 = 대학·연구태그 37 + R&D 대학·연구기관 85')
+
+# R&D early 명시 배제 5건 — 원천 문구로 확인
+RND_EARLY_EXCLUDED = {
+    'motir-80': '업력 만 3년 이상',
+    'motir-82': '매출 1조 원 미만 중견기업·700억~1조 원 중견후보기업',
+    'motir-83': '초기 중견기업(최근 3개년 연평균 매출 3천억 원 미만)',
+    'motir-84': '중견기업·중견기업후보기업 주관(중소기업은 공동연구개발기관)',
+    'mss-14': '참여기업 매출 20억 원 이상 70% 이상 + 대학·연구기관 주관',
+}
 
 # 원천에서 직접 재계산해 대조
 for p in DP:
@@ -161,9 +170,36 @@ for p in DP:
             want.add('growth')
         if '대학·연구기관' in biz:
             want.add('lab')
+        # R&D early: 중소기업 대상(bizType) + 원천에 명시적 업력·매출·중견 배제 문구 없음
+        if '중소기업' in biz and p['id'] not in RND_EARLY_EXCLUDED:
+            want.add('early')
         eq(set(p['st']), want, f"R&D 단계 {p['id']}")
 eq(sum(1 for p in DP if 'growth' in p['st'] and p['src'].startswith('rnd')), 117, 'R&D growth 117')
 eq(sum(1 for p in DP if 'lab' in p['st'] and p['src'].startswith('rnd')), 85, 'R&D lab 85')
+eq(sum(1 for p in DP if 'early' in p['st'] and p['src'].startswith('rnd')), 112, 'R&D early 112')
+eq(sum(1 for p in DP if 'early' in p['st'] and p['src'] == 'rnd_m'), 79, 'R&D early 산업부 79')
+eq(sum(1 for p in DP if 'early' in p['st'] and p['src'] == 'rnd_s'), 33, 'R&D early 중기부 33')
+# R&D early 명시 배제 5건 — 실제로 early 태그 없음
+for pid, reason in RND_EARLY_EXCLUDED.items():
+    ok('early' not in D_BY[pid]['st'], f'R&D early 명시 배제 {pid} ({reason})')
+# 중소기업 대상이 아닌 R&D 5건은 early 아님(대학·연구기관·비영리 전용)
+for pid in ('motir-32', 'motir-42', 'motir-75', 'motir-76', 'motir-77'):
+    ok('early' not in D_BY[pid]['st'] and '중소기업' not in R_BY[pid]['tags']['bizType'], f'R&D 중소기업 대상 아님 {pid}')
+# 명시적 초기·창업 문구 R&D 4건은 모두 early
+e_for = D['meta']['rndEarly']['explicit']
+eq(e_for, ['mss-01', 'mss-02', 'mss-15', 'mss-16'], 'R&D early 명시(창업·초기) 4건')
+for pid in e_for:
+    ok('early' in D_BY[pid]['st'], f'R&D 명시 초기 {pid}')
+eq(len(D['meta']['rndEarly']['excluded']), 5, 'R&D early 제외 기록 5건')
+eq(D['meta']['rndEarly']['included'], 112, 'R&D early 포함 기록 112건')
+# 원문 근거 확인: 제외 사유 문구가 실제 원천 텍스트에 존재
+for pid in ('motir-80', 'motir-82', 'motir-83', 'motir-84', 'mss-14'):
+    e = R_BY[pid].get('eligibility') or {}
+    blob = ' '.join([e.get('applicant') or '', ' '.join(e.get('requirements') or []), ' '.join(R_BY[pid].get('caveats') or []), R_BY[pid].get('summary') or ''])
+    ok(any(k in blob for k in ('업력', '매출', '주관', '초기 중견기업')), f'R&D 제외 사유 원문 {pid}')
+for pid in ('mss-01', 'mss-02', 'mss-15', 'mss-16'):
+    blob = R_BY[pid]['summary'] + ' ' + (R_BY[pid]['name'] or '')
+    ok(any(k in blob for k in ('창업', '초기')), f'R&D 명시 초기 원문 {pid}')
 ok(D_BY['c001']['st'] == ['pre'], '모두의 창업 → 예비')
 ok(D_BY['c053']['st'] == [], 'AX혁신기업창의기술개발: 단계 태그 없음 → 단계 미분류(지어내지 않음)')
 

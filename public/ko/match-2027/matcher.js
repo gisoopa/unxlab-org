@@ -208,6 +208,41 @@
     return base;
   }
 
+  /**
+   * 출처 탭이 선택돼 있는데 그 탭의 매칭이 0건이면 자동 해제 대상.
+   * 반환: { dropped: 'motir', all: N } 또는 null
+   */
+  function dropZeroSource(progs, state) {
+    if (!state.source || state.source === 'all') return null;
+    var c = sourceCounts(progs, state);
+    if (c[state.source] === 0) return { dropped: state.source, all: c.all };
+    return null;
+  }
+
+  var RELAX_LABELS = { stage: '단계', types: '지원 성격', region: '지역', tech: '관심 분야', when: '공고 시기' };
+  var RELAX_GROUPS = ['stage', 'types', 'region', 'tech', 'when'];
+
+  /**
+   * 0건 빈 결과 안내용 — 활성 그룹을 하나씩 비우면 몇 건이 나오는지 (전체 출처 기준).
+   * 반환: [{ group, label, count }, ...] (count > 0 인 것만)
+   */
+  function relaxOptions(progs, state) {
+    var out = [];
+    var base = {
+      stage: toList(state.stage, STAGES), types: toList(state.types, TYPES), region: toList(state.region, REGIONS),
+      tech: toList(state.tech, TECHS), when: toList(state.when, WHENS), source: 'all'
+    };
+    for (var i = 0; i < RELAX_GROUPS.length; i++) {
+      var g = RELAX_GROUPS[i];
+      if (!base[g].length) continue;
+      var s = { stage: base.stage, types: base.types, region: base.region, tech: base.tech, when: base.when, source: 'all' };
+      s[g] = [];
+      var n = filterPrograms(progs, s).length;
+      if (n > 0) out.push({ group: g, label: RELAX_LABELS[g], count: n });
+    }
+    return out;
+  }
+
   function monthIdx(m) { return (parseInt(m.slice(0, 4), 10) - 2026) * 12 + (parseInt(m.slice(5, 7), 10) - 12); }
   function firstMonth(p) { return p.months && p.months.length ? p.months[0] : null; }
   function budgetSort(p) {
@@ -365,6 +400,7 @@
     LABELS: LABELS, SOON: SOON, H1: H1,
     defaultState: defaultState, toList: toList, parseQuery: parseQuery, toQuery: toQuery,
     sourceTabOf: sourceTabOf, matches: matches, filterPrograms: filterPrograms, sourceCounts: sourceCounts,
+    dropZeroSource: dropZeroSource, relaxOptions: relaxOptions, RELAX_LABELS: RELAX_LABELS,
     score: score, topPrograms: topPrograms, effectiveMonth: effectiveMonth, firstMonth: firstMonth,
     budgetSort: budgetSort, fmtNum: fmtNum, budgetText: budgetText, chips: chips, condSummary: condSummary,
     filledSteps: filledSteps
