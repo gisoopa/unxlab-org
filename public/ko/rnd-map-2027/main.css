@@ -469,3 +469,13 @@ aside h3{font-size:1.15rem;font-weight:800;letter-spacing:-.04em}
 @media(max-width:359px){
   .mapswitch a{padding:3px 7px;font-size:.65rem}
 }
+
+/* 2027 정부사업 10초 매칭기 — 1줄 배너 */
+.matchbar{margin-top:14px}
+.matchbar a{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;padding:10px 16px;border-radius:14px;text-decoration:none;color:#fff;background:linear-gradient(110deg,#0b1b2e 0%,#103a4a 55%,#0f766e 100%);box-shadow:0 8px 20px #0b2a5a22;font-size:.88rem;line-height:1.45;transition:filter .15s}
+.matchbar a:hover{filter:brightness(1.08)}
+.matchbar .mb-badge{font-size:.66rem;font-weight:800;letter-spacing:.08em;background:#fbd77a;color:#3a2604;border-radius:999px;padding:2px 7px;line-height:1.35}
+.matchbar .mb-t{color:#e6f1fa;min-width:0}
+.matchbar .mb-t b{color:#fff;font-weight:800}
+.matchbar .mb-cta{margin-left:auto;font-weight:800;color:#fbd77a;white-space:nowrap}
+@media(max-width:720px){.matchbar{margin-top:10px}.matchbar a{padding:9px 12px;font-size:.8rem;gap:4px 7px}.matchbar .mb-cta{margin-left:0;width:100%}}

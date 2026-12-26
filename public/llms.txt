@@ -64,6 +64,7 @@
 - [주간 웹신문](https://unxlab.org/ko/weekly/) — 매주 수요일 한 호씩 발행하는 큐레이션 신문(4부: ① AI·AX & 개인지식관리 + 지원사업·R&D 레이더 ② 지역창업 & 『AI 창업 퍼실리테이터』 ③ 논문에서 건진 개념 ④ 이번 주의 인사이트·수업/사업 연결점). 최신 제2호 2026-12-23: https://unxlab.org/ko/weekly/2026-12-23/ (English: https://unxlab.org/en/weekly/2026-12-23/) · 창간호(제1호) 2026-12-16: https://unxlab.org/ko/weekly/2026-12-16/ · English: https://unxlab.org/en/weekly/
 - [2027 정부 R&D 기회지도](https://unxlab.org/ko/rnd-map-2027/) — 2027 정부 R&D 기회지도 (산업부·중기부 통합공고 8종): 연간 일정·1분기·기업 유형·기술 분야·컨소시엄·지역·신설 사업·예산 증액 8가지 지도와 원본 8종 ZIP 무료 다운로드.
 - [2027 창업지원 기회지도](https://unxlab.org/ko/startup-map-2027/) — 2027 창업지원 기회지도 2탄 (중기부 제2026-693호 「2027년 중앙부처 및 지방정부 창업지원사업 통합공고」): 전체 그림·8대 분류·신청 가능 예산·핵심 빅5·1~3월 일정·지방정부 지도·경남·진주·1월 최우선 TOP 5 8가지 지도와 창업지원사업 522행(공식 표기 521개 사업) 즉시 검색, 원본 8종 ZIP 무료 다운로드. 전체 4조 6,943억 원 / 통합공고(신규 모집) 3조 7,544억 원. 상단 탭으로 R&D 기회지도와 오갑니다.
+- [2027 정부사업 10초 매칭기](https://unxlab.org/ko/match-2027/) — 창업지원 522 + 산업부·중기부 R&D 122 = 644건 2027 정부 통합공고에서 단계·지원 성격·지역·관심 분야·공고 시기를 탭으로 골라 내 조건에 맞는 사업 TOP 5를 바로 보여주는 무료 도구(순수 정적 HTML·JS, API 비용 0). 출처 배지·빠른 탭: 창업지원·중앙 / 창업지원·지방 / 산업부 R&D(88) / 중기부 R&D(34). 선택 조건은 주소(?stage=&types=&region=&tech=&when=&source=)로 공유됩니다. 데이터: https://unxlab.org/ko/match-2027/data.json
 - [English site map](https://unxlab.org/en/academics/) · [English teaching](https://unxlab.org/en/teaching/) · [English research](https://unxlab.org/en/research/)
 - [전체 URL 목록](https://unxlab.org/sitemap-index.xml) · [상세 요약(llms-full.txt)](https://unxlab.org/llms-full.txt)
 

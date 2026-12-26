@@ -18,6 +18,7 @@
 | Home (English) | The same lab hub in English | https://unxlab.org/en/ |
 | 2027 정부 R&D 기회지도 | 산업통상부·중소벤처기업부 R&D 통합공고 122개 세부사업 — 기회지도 8장, 일정·예산·한도 검색 | https://unxlab.org/ko/rnd-map-2027/ |
 | 2027 창업지원 기회지도 | 중소벤처기업부·지방정부 창업지원 통합공고 521개 사업 — 기회지도 8장, 통합 검색 | https://unxlab.org/ko/startup-map-2027/ |
+| 2027 정부사업 10초 매칭기 | 창업지원 522 + 산업부·중기부 R&D 122 = 644건 — 4단계 원탭 필터로 내 조건 TOP 5, 조건 URL 공유 (`public/ko/match-2027/`, 데이터 재생성: `python3 scripts/build-match-2027-data.py`) | https://unxlab.org/ko/match-2027/ |
 | 경상국립대 창업대학원 2027 추가모집 | 창업학과 석사과정 추가모집 안내 — 원서접수 2027. 1. 4.(월)~1. 8.(금) (KST) | https://unxlab.org/ko/academics/entrepreneurship/ · [EN](https://unxlab.org/en/academics/entrepreneurship/) |
 | 주간 웹신문 | 매주 수요일 발행 — AI·AX, 지역창업, 논문 그래픽뷰, 인사이트 4부 | https://unxlab.org/ko/weekly/ · [EN](https://unxlab.org/en/weekly/) |
 | 로컬탐방기 | 진주·경남, 호주(시드니·멜버른), 네팔 포카라, 중국 충칭에서 만난 사람과 장소 기록 20편 | https://unxlab.org/ko/local/ |
