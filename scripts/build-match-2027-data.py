@@ -13,6 +13,12 @@
 
 규칙 원칙: 원천의 문자열(분류·유형·지역·태그·요약·예산·공고월)만 사용해 결정적으로 분류한다.
 없는 수치·자격·마감일은 만들지 않는다.
+
+수동 검수 반영(단계 st):
+  - scripts/match-2027-stage-overrides.json (2026-12-26 단계분류 검수표 406건 검수 결과)
+  - 확신도 높음 269건 전원 + 보통 105건 중 원문상 명백한 96건(그중 3건은 원문 재확인 후 조정) +
+    R&D motir-75 1건 = 365건. 보통 유지 9건 · 낮음 31건 · 원문 확인 1건은 기존 분류 유지.
+  - 이 파일은 자동 분류(classify_startup·classify_rnd) 결과를 덮어쓴다. 빌더를 다시 돌려도 유지된다.
 """
 from __future__ import annotations
 
@@ -326,7 +332,28 @@ def month_label(months):
     return ('·'.join(out) + ' 공고 예정') if out else ''
 
 
-def build(startup_path: Path, rnd_path: Path):
+# ---------------------------------------------------------------- 수동 검수 오버라이드
+OVERRIDES_PATH = Path(__file__).resolve().parent / 'match-2027-stage-overrides.json'
+
+
+def load_stage_overrides(path: Path):
+    """검수표 오버라이드 JSON → {id: {'st': [...], ...}}. 형식 오류는 즉시 실패."""
+    doc = json.loads(path.read_text(encoding='utf-8'))
+    raw = doc.get('overrides') if isinstance(doc, dict) and 'overrides' in doc else doc
+    out = {}
+    for pid, val in raw.items():
+        st = val.get('st') if isinstance(val, dict) else val
+        if not isinstance(st, list) or not st:
+            raise ValueError(f'오버라이드 단계 비어 있음: {pid} {st!r}')
+        bad = [s for s in st if s not in STAGES]
+        if bad:
+            raise ValueError(f'오버라이드 단계 코드 미인식: {pid} {bad!r}')
+        out[pid] = {'st': [s for s in STAGES if s in st], 'conf': val.get('conf') if isinstance(val, dict) else None,
+                    'note': val.get('note') if isinstance(val, dict) else None}
+    return out
+
+
+def build(startup_path: Path, rnd_path: Path, overrides=None):
     S = json.loads(startup_path.read_text(encoding='utf-8'))
     R = json.loads(rnd_path.read_text(encoding='utf-8'))
     Sprogs, Rprogs = S['programs'], R['programs']
@@ -405,6 +432,19 @@ def build(startup_path: Path, rnd_path: Path):
         }
         out.append(rec)
 
+    # 수동 검수(검수표) 단계 오버라이드 — 자동 분류 결과를 덮어쓴다(주분류 stp도 함께 갱신).
+    applied_overrides = 0
+    if overrides:
+        known = {x['id']: x for x in out}
+        unknown = [pid for pid in overrides if pid not in known]
+        if unknown:
+            raise ValueError(f'오버라이드 id가 원천에 없음: {unknown[:5]}')
+        for pid, ov in overrides.items():
+            rec = known[pid]
+            rec['st'] = list(ov['st'])
+            rec['stp'] = list(ov['st'])
+            applied_overrides += 1
+
     meta = {
         'title': '2027 정부사업 10초 매칭기 — 통합 데이터 (창업지원 522 + R&D 122)',
         'generatedAt': '2026-12-26',
@@ -425,6 +465,11 @@ def build(startup_path: Path, rnd_path: Path):
             'explicit': early_rnd['explicit'],
             'excluded': early_rnd['excluded'],
             'notSmallBiz': len(early_rnd['notSmallBiz']),
+        },
+        'stageOverrides': {
+            'file': 'scripts/match-2027-stage-overrides.json',
+            'applied': applied_overrides,
+            'basis': '2026-12-26 단계분류 검수표 406건 — 높음 269 전원 + 보통 96(motir-75 포함) 반영, 보통 9·낮음 31·원문 확인 1 유지',
         },
     }
     return {'meta': meta, 'programs': out}
@@ -513,10 +558,13 @@ def main():
     ap.add_argument('--startup', default=str(root / 'public/ko/startup-map-2027/programs.json'))
     ap.add_argument('--rnd', default=str(root / 'public/ko/rnd-map-2027/programs.json'))
     ap.add_argument('--out', default=str(root / 'public/ko/match-2027/data.json'))
+    ap.add_argument('--overrides', default=str(OVERRIDES_PATH), help='수동 검수 단계 오버라이드 JSON')
     ap.add_argument('--report', default='')
     args = ap.parse_args()
 
-    data = build(Path(args.startup), Path(args.rnd))
+    overrides = load_stage_overrides(Path(args.overrides)) if args.overrides else None
+    data = build(Path(args.startup), Path(args.rnd), overrides)
+    print('stage overrides applied:', data['meta']['stageOverrides']['applied'])
     rep = report(data)
     outp = Path(args.out)
     outp.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')

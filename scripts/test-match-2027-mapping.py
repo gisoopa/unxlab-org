@@ -41,6 +41,11 @@ S_BY = {p['id']: p for p in SP}
 R_BY = {p['id']: p for p in RP}
 D_BY = {p['id']: p for p in DP}
 
+# 수동 검수 오버라이드(2026-12-26 단계분류 검수표 406건 → 365건 반영)
+OV_PATH = ROOT / 'scripts/match-2027-stage-overrides.json'
+OV_DOC = json.loads(OV_PATH.read_text(encoding='utf-8'))
+OV = {pid: v['st'] for pid, v in OV_DOC['overrides'].items()}
+
 # ---------------------------------------------------------------- 1. 원천 규모와 1:1 대응
 eq(len(SP), 522, 'startup 원천 522')
 eq(len(RP), 122, 'rnd 원천 122')
@@ -129,13 +134,14 @@ ok(D_BY['motir-71']['rg'] == ['chungcheong'], '중부권(대전·세종·충북�
 ok(D_BY['mss-28']['rg'] == ['yeongnam', 'chungcheong', 'honam'], '비수도권 14개 시도 → 영남·충청·호남')
 ok(D_BY['mss-30']['rg'] == ['nation'], '전국 권역 → 전국')
 
-# ---------------------------------------------------------------- 4. 단계 매핑 — 원천 분류/태그와 정확히
+# ---------------------------------------------------------------- 4. 단계 매핑 — 원천 분류/태그 + 수동 검수 오버라이드
 c_stage = collections.Counter(s for p in DP for s in p['st'])
-eq(c_stage['pre'], 294, 'pre 294 = pre분류 ∪ 예비태그')
-eq(c_stage['early'], 227, 'early 227 = 창업지원 초기태그 115 + R&D 중소기업 대상·배제 없음 112')
-eq(c_stage['growth'], 262, 'growth 262 = growth분류·도약태그 + R&D 중소·중견 117')
-eq(c_stage['retry'], 13, 'retry 13 = retry분류 ∪ 재창업태그')
-eq(c_stage['lab'], 122, 'lab 122 = 대학·연구태그 37 + R&D 대학·연구기관 85')
+eq(c_stage['pre'], 278, 'pre 278 = 자동 분류(294)에서 검수표 반영·제외 후')
+eq(c_stage['early'], 526, 'early 526 = 자동 227 + 검수표 반영(초기 누락 보정)')
+eq(c_stage['growth'], 479, 'growth 479 = 자동 262 + 검수표 반영')
+eq(c_stage['retry'], 11, 'retry 11 = 자동 13 − 오분류 2(재창업과 무관한 태그 제거 등)')
+eq(c_stage['lab'], 108, 'lab 108 = 자동 122 − 대학·연구 오분류 16 + motir-75·l328 2')
+eq(sum(1 for p in DP if not p['st']), 27, '단계 미분류 27 = 낮음 23 + 보통 유지 3 + 원문 확인 1')
 
 # R&D early 명시 배제 5건 — 원천 문구로 확인
 RND_EARLY_EXCLUDED = {
@@ -146,8 +152,12 @@ RND_EARLY_EXCLUDED = {
     'mss-14': '참여기업 매출 20억 원 이상 70% 이상 + 대학·연구기관 주관',
 }
 
-# 원천에서 직접 재계산해 대조
+# 원천에서 직접 재계산해 대조 — 검수표 오버라이드가 있는 id는 오버라이드 값과 일치해야 한다
 for p in DP:
+    if p['id'] in OV:
+        eq(set(p['st']), set(OV[p['id']]), f"검수 오버라이드 단계 {p['id']}")
+        eq(p['stp'], p['st'], f"검수 오버라이드 주분류 stp {p['id']}")
+        continue
     if p['id'] in S_BY:
         s = S_BY[p['id']]
         tags = set(s['tags'])
@@ -175,7 +185,7 @@ for p in DP:
             want.add('early')
         eq(set(p['st']), want, f"R&D 단계 {p['id']}")
 eq(sum(1 for p in DP if 'growth' in p['st'] and p['src'].startswith('rnd')), 117, 'R&D growth 117')
-eq(sum(1 for p in DP if 'lab' in p['st'] and p['src'].startswith('rnd')), 85, 'R&D lab 85')
+eq(sum(1 for p in DP if 'lab' in p['st'] and p['src'].startswith('rnd')), 86, 'R&D lab 86 = 대학·연구기관 85 + motir-75(비영리기관) 1')
 eq(sum(1 for p in DP if 'early' in p['st'] and p['src'].startswith('rnd')), 112, 'R&D early 112')
 eq(sum(1 for p in DP if 'early' in p['st'] and p['src'] == 'rnd_m'), 79, 'R&D early 산업부 79')
 eq(sum(1 for p in DP if 'early' in p['st'] and p['src'] == 'rnd_s'), 33, 'R&D early 중기부 33')
@@ -202,6 +212,44 @@ for pid in ('mss-01', 'mss-02', 'mss-15', 'mss-16'):
     ok(any(k in blob for k in ('창업', '초기')), f'R&D 명시 초기 원문 {pid}')
 ok(D_BY['c001']['st'] == ['pre'], '모두의 창업 → 예비')
 ok(D_BY['c053']['st'] == [], 'AX혁신기업창의기술개발: 단계 태그 없음 → 단계 미분류(지어내지 않음)')
+
+# ---------------------------------------------------------------- 4b. 수동 검수 오버라이드(검수표 406건)
+eq(len(OV), 365, '검수표 오버라이드 365건 = 높음 269 + 보통 96(motir-75 포함)')
+eq(D['meta']['stageOverrides']['applied'], 365, 'meta.stageOverrides.applied 365')
+for pid in OV:
+    ok(pid in D_BY, f'오버라이드 id가 data.json에 존재 {pid}')
+# 높음 대표 반영건
+ok(D_BY['c047']['st'] == ['early', 'growth'], 'c047 초격차: 업력 10년 이내 → 초기·성장')
+ok(D_BY['c101']['st'] == ['early', 'growth'], 'c101 팁스: 업력 7년 이내 → 초기·성장')
+ok(D_BY['c074']['st'] == ['early', 'growth'], 'c074 청년창업패키지: 원문의 딥테크 7년 이내 → 초기·성장')
+ok(D_BY['c057']['st'] == ['early', 'growth'], 'c057 창업중심대학: 7년 이내 창업기업, 대학은 운영기관 → lab 제거')
+ok(D_BY['l228']['st'] == ['pre', 'early', 'growth'], 'l228: 예비창업자·7년 이내 창업기업, 운영기관 대학 → lab 제거')
+ok(D_BY['l119']['st'] == ['pre', 'early', 'retry'], 'l119: 3년 이내 (예비)초기 (재)창업자 → 예비·초기·재창업')
+ok(D_BY['c017']['st'] == ['early'], 'c017: 업력 3년 이내 → 초기만')
+# 보통 대표 반영건 · 부분 조정 · 유지
+ok(D_BY['motir-75']['st'] == ['lab'], 'motir-75: 비영리기관 신청 R&D → 대학·연구(motir-76·77과 동일 구분)')
+ok(D_BY['c073']['st'] == ['early', 'growth'], 'c073: 수혜대상 7년 미만 제조창업기업 → 초기·성장(대학·연구 미포함)')
+ok(D_BY['l126']['st'] == ['pre', 'early', 'growth'], 'l126: 설립 5년 이내 → 예비·초기·성장')
+ok(D_BY['c059']['st'] == ['early', 'growth', 'lab'], 'c059: 주관기관 대학·연구기관 컨소시엄 + 수혜 7년 미만 창업기업')
+ok(D_BY['l147']['st'] == ['pre', 'early', 'growth'], 'l147: 예비창업자·창업기업, 운영기관 대학 → lab 제거')
+for pid, want, why in [
+    ('c065', ['pre', 'early', 'lab'], '창업보육센터·입주기업(지원내용에 예비창업자 포함) → 유지'),
+    ('c062', ['pre'], '주관기관·수혜대상 혼재 → 유지'),
+    ('c102', ['pre', 'retry'], '예비재창업자 정책 판단 → 유지'),
+    ('c070', ['pre', 'early', 'retry'], '예비재창업자 정책 판단 → 유지'),
+    ('l167', ['pre', 'early', 'growth'], "연차 없는 '초기 창업기업' 한정 근거 약함 → 유지"),
+    ('l127', ['pre', 'early', 'growth'], "연차 없는 '초기 청년창업자' 한정 근거 약함 → 유지"),
+    ('c078', [], '주관기관 모집공고 확인 필요 → 유지'),
+    ('l321', [], '창업 기본교육 수강자 → 예비 단정 어려움 → 유지'),
+    ('l341', [], '인재 경력 기준(기업 업력 아님) → 유지'),
+    ('c053', [], '낮음 → 유지'),
+    ('l232', [], '원문 확인 → 유지'),
+    ('c004', ['pre'], '낮음 → 유지'),
+    ('l269', ['retry'], '낮음 → 유지'),
+]:
+    eq(D_BY[pid]['st'], want, f'{pid} {why}')
+ok(all(pid not in OV for pid in ('c065', 'c062', 'c102', 'c070', 'l167', 'l127', 'c078', 'l321', 'l341')), '보통 유지 9건은 오버라이드에 없음')
+ok(all(OV_DOC['overrides'][pid]['conf'] in ('높음', '보통') for pid in OV), '오버라이드는 높음·보통만')
 
 # ---------------------------------------------------------------- 5. 지원 성격
 c_type = collections.Counter(t for p in DP for t in p['ty'])

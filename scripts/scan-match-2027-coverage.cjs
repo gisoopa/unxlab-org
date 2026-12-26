@@ -25,8 +25,8 @@ const TYPE_KO = { biz: '사업화', rnd: 'R&D', space: '공간·보육', global:
 /* 원천 데이터 구조상 정상적으로 0건인 조합과 사유 */
 const EXPECTED_ZERO = {
   'stage:pre|type:rnd': '예비창업자 단계 × R&D: R&D 122건은 모두 사업자(중소기업·대학·연구기관 등) 대상, 예비창업자 신청 대상 R&D 없음(창업지원 R&D 2건은 예비 포함)',
-  'stage:retry|type:space': '재창업 13건 중 공간·보육 유형 없음(재창업은 사업화·글로벌·멘토링·융자·R&D)',
-  'stage:growth|type:fin': '융자·보증 22건은 예비·초기·재창업·대학·단계미분류 대상 — 성장기업 전용 금융 상품 없음',
+  'stage:retry|type:space': '재창업 11건 중 공간·보육 유형 없음(재창업은 사업화·글로벌·멘토링·융자)',
+  'stage:retry|type:rnd': '재창업 11건 중 R&D 유형 없음 — 재창업 전용 R&D 사업 없음(실험실창업탐색지원 c002는 2026-12-26 검수표에서 재창업 태그 제거: 원문은 대학원생·연구원 예비창업팀)',
   'stage:pre|source:motir': '예비창업자 × 산업부 R&D: R&D는 사업자 대상, 예비창업자 신청 불가',
   'stage:pre|source:mss': '예비창업자 × 중기부 R&D: R&D는 사업자(「중소기업기본법」 제2조 중소기업) 대상, 예비창업자 신청 불가',
   'stage:retry|source:motir': '재창업 × 산업부 R&D: 재창업 전용 R&D 없음',

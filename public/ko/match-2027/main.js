@@ -441,7 +441,7 @@
     syncOptions();
     renderStatus(0);
 
-    fetch('data.json?v=20261226v3').then(function (r) {
+    fetch('data.json?v=20261226v4').then(function (r) {
       if (!r.ok) throw new Error('data.json ' + r.status);
       return r.json();
     }).then(function (data) {
