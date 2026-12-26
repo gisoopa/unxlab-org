@@ -1,5 +1,5 @@
 /**
- * 블로그 카드뉴스 아카이브 8편(한국어·영문) — 단일 데이터 소스.
+ * 블로그 카드뉴스 아카이브 9편(한국어·영문) — 단일 데이터 소스.
  *
  * - `src/pages/[lang]/blog.astro`(목록, 앵커 `#post-<slug>` 유지)와
  *   `src/pages/[lang]/blog/[slug].astro`(개별 페이지)가 이 파일 하나를 함께 읽습니다.
@@ -63,6 +63,114 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: 'opportunity-map-trio-2027',
+    id: 'post-opportunity-map-trio-2027',
+    date: '2026-12-26',
+    url: 'https://blog.naver.com/gisoopa/224531815917',
+    ko: {
+      title: '2027 정부지원·R&D 공고 644건, 한눈에 보고 10초 만에 추리는 ‘기회지도 3종 세트’',
+      navLabel: '2027 기회지도 3종 세트',
+      tag: '스마트워킹 · 2027 정부지원사업 · 정부 R&D · 기회지도',
+      lead: '연말마다 어김없이 날아오는 2027년 정부 R&D 통합공고와 중앙·지방 창업지원사업 통합공고. 3분도 안 돼 “그래서 지금 내 상황에서 받을 수 있는 게 뭐지?”라는 벽에 부딪히곤 했습니다. 그래서 연구실 홈페이지(unxlab.org)에 지형도를 보여 주는 1·2탄과 내 조건만 누르면 10초 만에 걸러 주는 3탄 — ‘2027 기회지도 3종 세트’를 만들어 공개해 두었습니다. 회원가입도, 로그인도, 비용도 없습니다.',
+      summary: [
+        '연말마다 어김없이 날아오는 희소식이 있습니다. 2027년 정부 R&D 통합공고, 중앙·지방 창업지원사업 통합공고 발표입니다. 기쁜 마음으로 PDF를 열어 보면 3분도 안 돼서 같은 벽을 만납니다. 수백 쪽짜리 표, 기관마다 제각각인 표현, 흩어진 접수 일정. 막상 중요한 질문은 단 하나인데 말이죠 — “그래서 지금 내 상황에서 받을 수 있는 게 뭐지?” 저 역시 매년 같은 질문 앞에서 시간을 쓰곤 했습니다. 그래서 아예 연구실 홈페이지(unxlab.org)에 ‘2027 기회지도 3종 세트’를 만들어 공개해 두었습니다. 지형도를 먼저 보여 주는 1·2탄, 그리고 내 조건만 누르면 10초 만에 걸러 주는 3탄입니다. 회원가입도, 로그인도, 비용도 없습니다.',
+        '1탄은 2027 정부 R&D 기회지도입니다. 산업부와 중기부가 발표한 2027년 주요 R&D 통합공고 122건(산업부 88건 · 중기부 34건, 신규예산 1조 8,310억 원 규모)을 8가지 주제의 지도로 쪼개 담았습니다. 어느 부처가, 언제, 어떤 기술 분야에 예산을 푸는지 한 화면에서 보이고, 기업도 연구실도 내년 R&D 전략을 짜기 전에 5분만 훑어보면 큰 흐름이 잡힙니다.',
+        '2탄은 2027 창업지원 기회지도입니다. 중기부 제2026-693호 「2027년도 중앙부처 및 지방정부 창업지원사업 통합공고」를 바탕으로 112개 기관, 총 4조 6,943억 원(신규 3조 7,544억 원) 규모의 사업을 8종 지도로 묶었습니다(중앙 110건 · 지방 412건, 통합 데이터 기준 522건). 예비창업패키지·초기창업패키지 같은 대표 사업은 물론, 각 지자체·창조경제혁신센터·테크노파크가 내놓은 지역 밀착형 사업까지 함께 보입니다. “우리 동네에서 챙길 만한 지원이 있나?” 싶을 때 가장 먼저 열어 보기 좋습니다.',
+        '3탄은 2027 정부사업 10초 매칭기입니다. 솔직히 지도 두 장이 있어도 644건을 하나하나 넘겨 보는 건 여전히 고된 일입니다. 그래서 1탄(R&D 122건)과 2탄(창업지원 522건)을 한 통에 담아, 버튼 몇 번만 누르면 내 조건에 맞는 공고부터 TOP 5로 꺼내 주는 도구를 붙였습니다. AI가 그럴듯하게 지어내는 추천이 아니라 실제 공고 데이터에 규칙을 걸어 계산하는 방식이라 환각 걱정이 없습니다. 사용법은 네 번 누르면 끝입니다. ① 내 단계 — 예비창업자 · 초기 창업(3년 이내) · 도약·성장 · 재창업 · 대학·연구기관 ② 지원 성격 — 사업화 · 기술개발(R&D) · 공간·보육 · 글로벌 · 멘토링 · 융자·보증 ③ 지역·관심 분야 — 전국 · 수도권 · 충청·강원 · 호남·제주 · 영남 / AI · 제조·소재 · 바이오 등 ④ 공고 시기 — 당장(12~2월) · 상반기(3~6월) · 하반기(7~12월). 모든 항목은 중복 선택이 가능하고, 「내 조건으로 매칭 보기」를 누르면 예산·공고 임박도·지역 일치를 합산한 종합 점수 순으로 후보가 정리됩니다. 관심 있는 카드의 「기회지도에서 보기 →」를 누르면 1·2탄의 해당 공고 상세 카드가 펼쳐진 채로 바로 그 위치로 이동합니다.',
+        '데이터만 얹어 둔 사이트는 막상 써 보면 어딘가 꼭 걸립니다. 그래서 직접 조건을 조합해 눌러 보며 불편한 곳을 하나씩 고쳤습니다. 초기 버전에서 ‘초격차’, ‘팁스’ 같은 핵심 사업이 업력 표기 때문에 ‘초기 창업’에서 빠지던 문제는 검수표 406건과 미분류 27건을 다시 대조해 386건을 수동 교정했고, 원문만으로 단정하기 어려운 6건은 억지로 끼워 넣지 않고 ‘전체’에서만 보이게 분명히 표시했습니다. 원자료에 2026년 2~11월로 적힌 지난 공고 6건은 ‘공고 예정’ 대신 「○월 공고 예정이었음 · 접수 여부 확인」으로 바꿨고, 2027년 1월 이후 달이 지나가도 같은 규칙으로 자동 전환됩니다. ‘초기 창업’을 골라도 배제 문구가 없는 중소기업 R&D 112건이 함께 나오게 연결했고(업력·매출 제한이 명확한 5건은 제외), 상시 모집 57건은 어느 시기를 골라도 같이 포함됩니다. 일정 미정·지난 공고·공고 없음 52건은 ‘전체’에서만 보인다고 미리 안내합니다. 1억 원 미만 사업 3건이 ‘0억 원’으로 뭉개지던 것은 ‘60만 원’·‘200만 원’·‘430만 원’처럼 실제 만 원 단위로 고쳤고, ‘TOP 279’ 같은 어색한 문구도 ‘279건 표시 중’으로 바꾸고 20건 제한 없이 끝까지 볼 수 있게 열었습니다.',
+        '활용법은 간단합니다. 먼저 3탄(10초 매칭기)에서 내 조건을 눌러 후보를 5~20건으로 줄이고, 마음에 걸리는 카드의 「기회지도에서 보기 →」를 눌러 1·2탄 상세 원문을 확인한 뒤, 최종 신청 전에는 반드시 각 기관의 실제 세부 모집공고에서 접수일과 업력·매출 요건을 다시 확인하세요. 거창한 AI 담론보다 더 반가운 변화는 이런 거라고 생각합니다. 읽다 지쳐서 덮어 두던 수백 쪽짜리 공공 데이터가, 누구든 10초 만에 자기 일을 찾는 작은 도구로 바뀌는 일 말입니다. 직접 써 보시고 안 맞는 분류나 빠진 사업, 더 있으면 좋을 기능이 보이면 알려 주세요. 바로 고쳐 두겠습니다.',
+      ],
+      quote: '읽다 지쳐서 덮어 두던 수백 쪽짜리 공공 데이터가, 누구든 10초 만에 자기 일을 찾는 작은 도구로 바뀌는 일.',
+      takeaways: [
+        '1탄 정부 R&D 지도 122건(산업부 88·중기부 34, 신규예산 1조 8,310억) + 2탄 창업지원 지도 522건(총 4조 6,943억) + 3탄 10초 매칭기(644건 통합, 4단계 중복 선택 필터).',
+        'LLM 환각 없는 규칙 기반 매칭 도구(무료·로그인 없음) — 단계 분류 386건 수동 교정 · 상시 모집 57건 · 소액 예산 만 원 단위 표시 · 지난 공고 6건 오표기 제거.',
+        '10초 매칭기에서 후보를 5~20건으로 좁힌 뒤, 각 카드의 「기회지도에서 보기 →」로 상세 원문을 확인하고 최종 신청 전 기관 공고를 검증합니다.',
+      ],
+      slides: [
+        {
+          src: '/images/blog/opportunity-map-trio-2027/card_01.png',
+          width: 1200,
+          height: 630,
+          alt: '대표 썸네일 — 2027 정부지원·R&D 통합공고, 공고 644건 한눈에 보고 10초 만에 추리는 기회지도 3종 세트. 산업부·중기부 R&D부터 중앙·지방 창업지원까지 직접 검증해 한 곳으로 묶었습니다. 1탄 · 기회지도 정부 R&D 지도 8종 122건(산업부 88 · 중기부 34, 신규예산 1조 8,310억) → 2탄 · 기회지도 창업지원 지도 8종 522건(중앙 110 · 지방 412, 총예산 4조 6,943억) → 3탄 · 매칭 도구 10초 매칭기 644건 통합(4단계 중복 선택 필터, 상시 57 · 386건 교정). unxlab.org/ko/match-2027/ · 로그인 없음 · 무료 공개 · AI 환각 없는 규칙 기반 매칭',
+        },
+        {
+          src: '/images/blog/opportunity-map-trio-2027/card_02.png',
+          width: 1200,
+          height: 630,
+          alt: '1탄 카드 — 산업부 제2026-754호 · 중기부 제2026-681호 · 2026.12.23. 2027 정부 R&D 기회지도 8종. 산업부·중기부 R&D 통합공고 122개 세부사업을 8가지 주제로: 122개 세부사업(산업부 88 · 중기부 34), 신규 1조 8,310억(신규과제 예산 합계), 8종 지도·검색(접수 일정·한도·지원비율). unxlab.org/ko/rnd-map-2027 · 박상혁 교수 연구실. 지도 위 위치 핀과 실험 플라스크 그림',
+        },
+        {
+          src: '/images/blog/opportunity-map-trio-2027/card_03.png',
+          width: 1200,
+          height: 630,
+          alt: '2탄 카드 — 중기부 제2026-693호 · 2026.12.24. 2027 창업지원 기회지도 8종. 16개 중앙부처·96개 지방정부 창업지원사업을 8가지 주제로: 4조 6,943억(전체 창업지원 예산), 3조 7,544억(신규 모집 80.0%), 521개 사업(112개 기관). unxlab.org/ko/startup-map-2027 · 박상혁 교수 연구실. 지도 위 위치 핀과 로켓 그림',
+        },
+        {
+          src: '/images/blog/opportunity-map-trio-2027/card_04.png',
+          width: 1200,
+          height: 630,
+          alt: '3탄 카드 — 3탄 · 창업지원 522 + 정부 R&D 122 통합 매칭기, 2027 정부사업 10초 매칭기. 내 단계·목적·지역·시기만 고르면 맞는 공고부터 TOP 5로: 644건 통합(창업 522 · R&D 122), 4단계 중복선택(상시 57 · 하반기 포함), 386건 교정(로그인 없는 무료 도구). 내 조건 고르기(중복 선택) 초기 창업 · R&D · 사업화 · 영남 · 전국 · AI · 상반기 → 내 조건으로 매칭 보기 ↓. 종합 점수 순 정렬 창업·R&D 통합 TOP 5. unxlab.org/ko/match-2027 · 박상혁 교수 연구실',
+        },
+      ],
+      related: [
+        { href: '/ko/match-2027/', label: '3탄 10초 매칭기' },
+        { href: '/ko/rnd-map-2027/', label: '1탄 정부 R&D 기회지도' },
+        { href: '/ko/startup-map-2027/', label: '2탄 창업지원 기회지도' },
+      ],
+    },
+    en: {
+      title: '2027 Korea Startup & R&D Grant Map Trio (644 Programs, 10-Second Matcher)',
+      navLabel: '2027 opportunity map trio',
+      tag: 'Smart working · 2027 government programs · opportunity maps · 10-second matcher',
+      lead: 'Every year-end brings the 2027 government R&D notice and the central and local startup-support notice — and within three minutes of opening the PDFs you hit the same wall: “So what can I actually apply for right now?” So I built the 2027 Opportunity Map Trio on the lab website (unxlab.org): two maps (Parts 1 and 2) that show the terrain, and Part 3, a ten-second matcher that filters it to your own conditions. No sign-up, no login, no cost.',
+      summary: [
+        'Every year-end brings the same good news: the 2027 government R&D integrated notice and the central and local startup-support integrated notice. You open the PDFs cheerfully, and within three minutes meet the same wall — tables hundreds of pages long, wording that differs from agency to agency, and schedules scattered everywhere. The one important question stays simple: “So what can I actually apply for right now?” I spent time in front of that question every year. So I put the “2027 Opportunity Map Trio” on my lab website (unxlab.org). Parts 1 and 2 show the terrain first; Part 3 filters it in ten seconds from your own conditions. No sign-up, no login, no cost.',
+        'Part 1 is the 2027 Government R&D Opportunity Map. The 122 projects in the 2027 R&D integrated notices from the Ministry of Trade, Industry and Energy (88) and the Ministry of SMEs and Startups (34) — about 1.831 trillion won in new budget — are split into eight thematic maps. It shows at a glance which ministry is releasing budget, when, and in which technology field; companies and labs get the big picture from a five-minute pass before planning next year’s R&D strategy.',
+        'Part 2 is the 2027 Startup Support Opportunity Map. Based on Ministry of SMEs and Startups Notice 2026-693, the 2027 integrated notice of central and local startup-support programs, it groups programs from 112 organizations worth 4.6943 trillion won in total (3.7544 trillion won newly opened) into eight maps — 110 central and 412 local, 522 programs in the combined data. Alongside flagship programs such as the Preliminary and Early Startup Packages, you see region-specific programs from local governments, Creative Economy Innovation Centers and Techno Parks. It is the first place to look when you ask what your own area offers.',
+        'Part 3 is the 2027 Government Program 10-Second Matcher. Honestly, even with two maps, scrolling through 644 programs one by one is hard work. So I put Part 1 (122 R&D) and Part 2 (522 startup-support) in one basket and added a tool that pulls the best-matching programs as a TOP 5 after a few clicks. It is not an AI making up plausible recommendations; rules are applied to the actual notice data, so there is no hallucination to worry about. It takes four taps: ① your stage — pre-founder · early startup (within 3 years) · growth and scale-up · re-founders · universities and research institutes; ② support type — commercialization · technology development (R&D) · space and incubation · global · mentoring · loans and guarantees; ③ region and field — nationwide · capital area · Chungcheong and Gangwon · Honam and Jeju · Yeongnam, and AI · manufacturing and materials · bio, etc.; ④ timing — now (Dec–Feb) · first half (Mar–Jun) · second half (Jul–Dec). Every item allows multiple choices. Press “Match with my conditions” and candidates are ranked by a combined score of budget, deadline proximity and regional match. The “View on the opportunity map →” button on a card opens Parts 1 and 2 at that program’s detail card.',
+        'A site with data merely uploaded always snags somewhere when you actually use it. So I clicked through combinations myself and fixed what bothered me. In the first version, core programs such as Super-Gap and TIPS fell out of “early startup” because of their age wording; I re-checked 406 rows of the review sheet and 27 unclassified ones, and corrected 386 classifications by hand. For the 6 that cannot be settled from the notice text alone, I did not force them in and marked them clearly to appear only under “All”. Six notices dated Feb–Nov 2026 — dates already past — no longer say “call for proposals”; they read “was scheduled for ○ month · check whether applications are open”, and the same rule switches automatically for months after January 2027. For “early startup” I linked 112 SME R&D programs that carry no exclusion clause (5 with explicit age or revenue limits are left out), and 57 programs with rolling recruitment appear whatever timing you choose. The 52 programs with undecided schedules, past calls or no notice are flagged to appear only under “All”. Three programs under 100 million won that were rounded to “0 hundred million won” now show real amounts in units of ten thousand won — 600,000 won, 2 million won, 4.3 million won. Awkward labels such as “TOP 279” became “279 shown”, and the 20-item limit was removed so you can see everything.',
+        'How to use it: first narrow candidates to 5–20 in Part 3 (the 10-second matcher), press “View on the opportunity map →” on a card to check the detail in Parts 1 and 2, and before applying, always re-check application dates and eligibility rules in each agency’s actual notice. The welcome change, more than any grand AI argument, is this: hundreds of pages of public data that you used to give up on after getting tired now become a small tool where anyone finds their own business in ten seconds. Try it; if a classification is off, a program is missing, or a feature would help, let me know and I will fix it.',
+      ],
+      quote: 'Hundreds of pages of public data you used to give up on after getting tired, turned into a small tool where anyone finds their own business in ten seconds.',
+      takeaways: [
+        'Part 1 Government R&D map: 122 programs (Ministry of Trade, Industry and Energy 88 · Ministry of SMEs and Startups 34; 1.831 trillion won in new budget) + Part 2 startup-support map: 522 programs (4.6943 trillion won in total) + Part 3 the 10-second matcher (644 programs combined, four multi-select filter steps).',
+        'A rule-based matcher with no LLM hallucination (free, no login) — 386 stage classifications corrected by hand, 57 programs with rolling recruitment, small budgets shown in units of ten thousand won, and 6 past notices corrected from “upcoming”.',
+        'Narrow candidates to 5–20 in the 10-second matcher, use “View on the opportunity map →” on each card to check the detail, and verify the agency’s own notice before the final application.',
+      ],
+      slides: [
+        {
+          src: '/images/blog/opportunity-map-trio-2027/card_01.png',
+          width: 1200,
+          height: 630,
+          alt: 'Cover card, Korean — 2027 government support and R&D integrated notices: 644 programs, seen at a glance and filtered in ten seconds with the Opportunity Map Trio. From Ministry of Trade, Industry and Energy and Ministry of SMEs and Startups R&D to central and local startup support, checked by hand and gathered in one place. Part 1 · R&D map, 8 maps, 122 programs (industry ministry 88 · SMEs ministry 34; new budget 1.831 trillion won) → Part 2 · startup-support map, 8 maps, 522 programs (central 110 · local 412; total budget 4.6943 trillion won) → Part 3 · 10-second matcher, 644 programs combined (four multi-select filter steps; 57 rolling · 386 corrections). unxlab.org/ko/match-2027/ · no login · free · rule-based matching without AI hallucination',
+        },
+        {
+          src: '/images/blog/opportunity-map-trio-2027/card_02.png',
+          width: 1200,
+          height: 630,
+          alt: 'Part 1 card, Korean — Ministry of Trade, Industry and Energy Notice 2026-754 · Ministry of SMEs and Startups Notice 2026-681 · 23 Dec 2026. The 2027 Government R&D Opportunity Map in 8 maps: 122 R&D projects in the two ministries’ integrated notices split into eight themes — 122 projects (industry ministry 88 · SMEs ministry 34), 1.831 trillion won new (new-project budget), 8 maps and search (application schedule, limits, support rates). unxlab.org/ko/rnd-map-2027 · Prof. Park’s lab; illustration of a map pin and a flask',
+        },
+        {
+          src: '/images/blog/opportunity-map-trio-2027/card_03.png',
+          width: 1200,
+          height: 630,
+          alt: 'Part 2 card, Korean — Ministry of SMEs and Startups Notice 2026-693 · 24 Dec 2026. The 2027 Startup Support Opportunity Map in 8 maps: startup-support programs of 16 central ministries and 96 local governments in eight themes — 4.6943 trillion won total startup-support budget, 3.7544 trillion won newly opened (80.0%), 521 programs (112 organizations). unxlab.org/ko/startup-map-2027 · Prof. Park’s lab; illustration of a map pin and a rocket',
+        },
+        {
+          src: '/images/blog/opportunity-map-trio-2027/card_04.png',
+          width: 1200,
+          height: 630,
+          alt: 'Part 3 card, Korean — Part 3 · combined matcher for 522 startup-support and 122 government R&D programs: the 2027 Government Program 10-Second Matcher. Pick your stage, purpose, region and timing to get the matching programs as a TOP 5 — 644 programs combined (522 startup + 122 R&D), four multi-select steps (57 rolling, second half included), 386 corrections (a free tool with no login). Choose my conditions (multi-select): early startup · R&D · commercialization · Yeongnam · nationwide · AI · first half → match with my conditions ↓. Sorted by combined score, startup and R&D combined TOP 5. unxlab.org/ko/match-2027 · Prof. Park’s lab',
+        },
+      ],
+      related: [
+        { href: '/ko/match-2027/', label: 'Part 3 · 10-second matcher (Korean)' },
+        { href: '/ko/rnd-map-2027/', label: 'Part 1 · Government R&D map (Korean)' },
+        { href: '/ko/startup-map-2027/', label: 'Part 2 · Startup support map (Korean)' },
+      ],
+    },
+  },
   {
     slug: 'llm-wiki-3-layers',
     id: 'post-llm-wiki-3-layers',

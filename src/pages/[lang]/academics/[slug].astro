@@ -55,6 +55,10 @@ const shareImage = isEntrepreneurship ? {
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const inLanguage = lang === 'ko' ? 'ko-KR' : 'en';
 
+/** 창업대학원 영상 VideoObject creator(Person)의 url — GSC(VideoObject creator.url 누락) 보완.
+ *  `/ko/about/`·`/en/about/`는 404(확인 2026-12-26), 실제 프로필 페이지 `/ko/professor/`·`/en/professor/`(HTTP 200) 사용. */
+const professorUrl = new URL(`/${lang}/professor/`, site.url).href;
+
 const programSchema = {
   '@type': 'EducationalOccupationalProgram',
   '@id': `${canonical}#program`,
@@ -111,6 +115,7 @@ const videoSchema = {
     '@type': 'Person',
     name: site.professor[lang],
     alternateName: lang === 'ko' ? site.professor.en : site.professor.ko,
+    url: professorUrl,
     sameAs: 'https://www.youtube.com/@ParkSangHyeok',
   },
   mainEntityOfPage: canonical,
@@ -135,6 +140,7 @@ const videoAiSchema = {
     '@type': 'Person',
     name: site.professor[lang],
     alternateName: lang === 'ko' ? site.professor.en : site.professor.ko,
+    url: professorUrl,
     sameAs: 'https://www.youtube.com/@ParkSangHyeok',
   },
   mainEntityOfPage: canonical,
@@ -160,6 +166,7 @@ const mapVideoSchemas = [gsb2027.mapVideoRnd, gsb2027.mapVideoStartup].map((vide
     '@type': 'Person',
     name: site.professor[lang],
     alternateName: lang === 'ko' ? site.professor.en : site.professor.ko,
+    url: professorUrl,
     sameAs: 'https://www.youtube.com/@ParkSangHyeok',
   },
   mainEntityOfPage: canonical,

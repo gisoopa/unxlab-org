@@ -14,7 +14,7 @@ import {
   type BlogPost,
 } from '../../../data/blogPosts';
 
-/** 기존 7편 × ko/en = 14개 정적 개별 페이지 */
+/** 9편 × ko/en = 18개 정적 개별 페이지 */
 export function getStaticPaths() {
   return blogPosts.flatMap((post) =>
     (['ko', 'en'] as const).map((lang) => ({
