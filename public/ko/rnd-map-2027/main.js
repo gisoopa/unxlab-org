@@ -708,8 +708,16 @@
         renderBrowse(false);
         var target = document.getElementById(pid);
         if (target) {
-          target.scrollIntoView({ block: 'center' });
+          /* 상세를 먼저 펼친 뒤 바로 이동한다. 부드러운 스크롤은 펼침·이미지 로딩 때 중간에 끊긴다. */
           var dd = target.querySelector('details'); if (dd) dd.open = true;
+          var userMoved = false;
+          ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) {
+            window.addEventListener(ev, function () { userMoved = true; }, { once: true, passive: true });
+          });
+          var jump = function () { if (!userMoved) target.scrollIntoView({ block: 'start', behavior: 'instant' }); };
+          jump();
+          setTimeout(jump, 100);
+          if (document.readyState !== 'complete') window.addEventListener('load', function () { setTimeout(jump, 0); }, { once: true });
         }
       }
     }).catch(function (err) {

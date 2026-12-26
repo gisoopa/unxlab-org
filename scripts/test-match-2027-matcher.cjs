@@ -142,13 +142,25 @@ eq(M.filterPrograms(P, Object.assign(M.defaultState(), { tech: 'carbon' })).leng
 eq(M.filterPrograms(P, Object.assign(M.defaultState(), { tech: 'robo' })).length, 22);
 eq(M.filterPrograms(P, Object.assign(M.defaultState(), { tech: 'shipspace' })).length, 27);
 
-/* 7. 공고 시기 */
-eq(M.filterPrograms(P, Object.assign(M.defaultState(), { when: 'soon' })).length, 313, 'soon 313');
-eq(M.filterPrograms(P, Object.assign(M.defaultState(), { when: 'h1' })).length, 231, 'h1 231');
+/* 7. 공고 시기 — 상시 모집 57건은 어떤 시기를 골라도 포함하고 "상시" 칩 (2026-12-26 v5) */
+eq(M.filterPrograms(P, Object.assign(M.defaultState(), { when: 'soon' })).length, 370, 'soon 370 (313 + 상시 57)');
+eq(M.filterPrograms(P, Object.assign(M.defaultState(), { when: 'h1' })).length, 288, 'h1 288 (231 + 상시 57)');
 {
   const soon = M.filterPrograms(P, Object.assign(M.defaultState(), { when: 'soon' }));
-  ok(soon.every(p => p.wh.includes('soon')));
+  ok(soon.every(p => p.wh.includes('soon') || M.isAlways(p)), 'soon 필터 결과 = soon 또는 상시');
   ok(!soon.some(p => p.id === 'motir-03'), '2027-04 공고 motir-03 은 soon 아님');
+  const h1 = M.filterPrograms(P, Object.assign(M.defaultState(), { when: 'h1' }));
+  const always = P.filter(M.isAlways);
+  eq(always.length, 57, '상시 모집 57건');
+  eq(always.length, P.filter(p => /^상시/.test(p.mtxt || '')).length, '상시 모집 = mtxt가 상시로 시작');
+  ok(always.every(p => p.months.length === 0), '상시 모집은 공고월 없음');
+  ok(always.every(p => soon.includes(p)), '상시 모집은 당장 시기에도 포함');
+  ok(always.every(p => h1.includes(p)), '상시 모집은 상반기 시기에도 포함');
+  ok(always.every(p => M.chips(p, Object.assign(M.defaultState(), { when: 'soon' })).some(c => c.k === 'when' && c.t === '상시')), '상시 모집은 "상시" 칩');
+  ok(soon.every(p => M.chips(p, Object.assign(M.defaultState(), { when: 'soon' })).some(c => c.k === 'when')), '시기 필터 결과는 모두 when 칩(월 공고 또는 상시)');
+  ok(!M.chips(P.find(p => p.id === 'c007'), M.defaultState()).some(c => c.k === 'when'), '공고 일정 확인 사업은 월 칩 없음');
+  /* 상시 모집은 공고월이 없어 시기 가산점이 없다 */
+  ok(M.effectiveMonth(always[0], Object.assign(M.defaultState(), { when: 'soon' })) === null, '상시 모집 effectiveMonth null');
 }
 
 /* 8. 출처 탭 */
@@ -291,12 +303,12 @@ for (const p of P) {
   eq(M.filterPrograms(P, Object.assign(M.defaultState(), { tech: ['ai', 'bio'] })).length, 88, 'tech AI+바이오 = 88');
 }
 {
-  /* 시기: 당장+상반기 = 공고월 있는 전체 517건 */
+  /* 시기: 당장+상반기 = 공고월 있는 전체 517건 + 상시 모집 57건 = 574 */
   const s = Object.assign(M.defaultState(), { when: ['soon', 'h1'] });
   const m = M.filterPrograms(P, s);
-  eq(m.length, 517, 'when 당장+상반기 = 517');
-  eq(m.length, P.filter(p => p.wh.length > 0).length, 'when 두 창 = 공고월 보유 전체');
-  ok(m.every(p => p.wh.includes('soon') || p.wh.includes('h1')), 'soon 또는 h1');
+  eq(m.length, 574, 'when 당장+상반기 = 574 (공고월 517 + 상시 57)');
+  eq(m.length, P.filter(p => p.wh.length > 0 || M.isAlways(p)).length, 'when 두 창 = 공고월 보유 517 + 상시 57');
+  ok(m.every(p => p.wh.includes('soon') || p.wh.includes('h1') || M.isAlways(p)), 'soon 또는 h1 또는 상시');
   /* 여러 창을 고르면 그 안에서 가장 빠른 공고월 */
   const both = P.find(p => p.months.some(x => M.SOON.includes(x)) && p.months.some(x => M.H1.includes(x)));
   ok(!!both, '두 창에 걸친 사업 존재');
@@ -423,6 +435,63 @@ for (const p of P) {
   ok(r2.length > 0 && r2.every(x => x.count >= 74), '상혁 님 조건 완화 건수는 모두 74건 이상');
   eq(M.relaxOptions(P, Object.assign(M.defaultState(), { tech: ['ai'], source: 'mss' }))[0].count, 644, '완화 건수는 전체 출처 기준');
   eq(M.relaxOptions(P, M.defaultState()).length, 0, '조건 없으면 완화 안내 없음');
+}
+
+/* 21. 기준월(KST 이번 달) — 지난 공고월은 시기 가산점·"N월 공고" 표시 제외 (2026-12-26 v5) */
+{
+  /* monthOf: 한국 시간의 이번 달, 통합공고 2026-12 하한 */
+  eq(M.monthOf(new Date('2026-12-31T14:59:00Z')), '2026-12', 'monthOf KST 2026-12-31 23:59 → 2026-12');
+  eq(M.monthOf(new Date('2026-12-31T15:00:00Z')), '2027-01', 'monthOf KST 2027-01-01 00:00 → 2027-01');
+  eq(M.monthOf(new Date('2026-10-01T00:00:00Z')), '2026-12', 'monthOf 2026-12 하한');
+  eq(M.monthOf(new Date()), '2026-12', '오늘(2026-12-26) 기준월 2026-12');
+
+  const def = M.defaultState();
+  /* c003: 2027-01 공고만 있는 사업 — 기본 기준월에서는 1월 공고 칩 + 가산점 5.5 */
+  const pJan = P.find(p => M.effectiveMonth(p, def) === '2027-01' && p.months.every(x => x < '2027-03'));
+  ok(!!pJan, '2027-01 공고만 있는 사업 표본');
+  const pMar = P.find(p => M.effectiveMonth(p, def) === '2027-03' && p.months.every(x => x >= '2027-03'));
+  const pApr = P.find(p => M.effectiveMonth(p, def) === '2027-04' && p.months.every(x => x >= '2027-03'));
+  ok(!!pMar && !!pApr, '2027-03·2027-04 공고 사업 표본');
+  eq(M.effectiveMonth(pJan, def), '2027-01', '기본 기준월: c003 → 2027-01');
+  ok(M.chips(pJan, def).some(c => c.k === 'when' && c.t === '1월 공고'), '기본 기준월: "1월 공고" 칩');
+  const bJan = M.score(pJan, def), bMar = M.score(pMar, def), bApr = M.score(pApr, def);
+  const always = P.filter(M.isAlways);
+  const bAlways = M.score(always[0], def);
+
+  /* 기준월을 2027-03으로 고정: 2026-12~2027-02 공고는 지난 공고 */
+  M.setNowMonth('2027-03');
+  eq(M.effectiveMonth(pJan, def), null, 'setNowMonth(2027-03): 2027-01 공고 → effectiveMonth null');
+  ok(!M.chips(pJan, def).some(c => c.k === 'when'), 'setNowMonth(2027-03): 지난 공고 "N월 공고" 칩 없음');
+  ok(Math.abs((bJan - M.score(pJan, def)) - 5.5) < 1e-9, 'setNowMonth(2027-03): 지난 공고 시기 가산점(5.5) 제외');
+  eq(M.effectiveMonth(pMar, def), '2027-03', 'setNowMonth(2027-03): 2027-03 공고 유지');
+  ok(M.chips(pMar, def).some(c => c.k === 'when' && c.t === '3월 공고'), 'setNowMonth(2027-03): "3월 공고" 칩');
+  ok(Math.abs((M.score(pMar, def) - bMar) - 1.5) < 1e-9, 'setNowMonth(2027-03): 3월 공고 가산점 6(이전 4.5, +1.5)');
+  ok(Math.abs((M.score(pApr, def) - bApr) - 1.5) < 1e-9, 'setNowMonth(2027-03): 4월 공고 가산점 5.5(이전 4, +1.5)');
+  /* 상시 모집은 기준월과 무관하게 포함·"상시" 칩 유지 */
+  const soonWhen = M.filterPrograms(P, Object.assign(M.defaultState(), { when: 'soon' }));
+  eq(soonWhen.length, 370, 'setNowMonth(2027-03): 상시 포함 필터 건수 유지 370');
+  ok(always.every(p => soonWhen.includes(p)), 'setNowMonth(2027-03): 상시 모집 모두 포함');
+  ok(always.every(p => M.chips(p, def).some(c => c.k === 'when' && c.t === '상시')), 'setNowMonth(2027-03): 상시 칩 유지');
+  ok(M.effectiveMonth(always[0], def) === null && Math.abs(M.score(always[0], def) - bAlways) < 1e-9, '상시 모집은 시기 가산점 없음(기준월 무관)');
+  /* 기준월 복원 */
+  M.setNowMonth(M.monthOf(new Date()));
+  eq(M.effectiveMonth(pJan, def), '2027-01', '기준월 복원 후 c003 → 2027-01');
+  ok(M.chips(pJan, def).some(c => c.k === 'when' && c.t === '1월 공고'), '기준월 복원 후 "1월 공고" 칩');
+}
+
+/* 22. 지역 표기 regionText — 시·도 → 전국 → 사업명 괄호 권역 → 비수도권 → 권역 라벨 */
+{
+  eq(M.regionText(P.find(p => p.local === '경남')), '경남', 'regionText 시·도(local) 우선');
+  eq(M.regionText(P.find(p => p.rg.length === 1 && p.rg[0] === 'nation')), '전국', 'regionText 전국');
+  eq(M.regionText(P.find(p => p.id === 'motir-67')), '동남권', 'regionText 사업명 괄호 동남권');
+  eq(M.regionText(P.find(p => p.id === 'motir-65')), '강원도', 'regionText 사업명 괄호 강원도');
+  eq(M.regionText(P.find(p => p.id === 'mss-28')), '비수도권', 'regionText 비수도권(영남+충청+호남)');
+  eq(M.regionText({ local: null, rg: ['yeongnam'], name: '테스트 사업' }), '영남', 'regionText 권역 라벨 대체');
+  /* 지역 필터를 골랐을 때 칩에도 regionText가 붙는다 */
+  const ch = M.chips(P.find(p => p.id === 'motir-67'), Object.assign(M.defaultState(), { region: 'yeongnam' })).map(c => c.t);
+  ok(ch.includes('동남권'), '지역 칩 regionText(동남권): ' + ch.join(','));
+  const ch2 = M.chips(P.find(p => p.id === 'mss-28'), M.defaultState()).map(c => c.t);
+  ok(ch2.includes('비수도권'), '기본 칩 regionText(비수도권): ' + ch2.join(','));
 }
 
 console.log('✅ matcher tests passed:', passed, 'assertions');

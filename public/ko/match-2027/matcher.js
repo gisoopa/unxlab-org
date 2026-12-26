@@ -183,7 +183,9 @@
     var whens = toList(state.when, WHENS);
     if (whens.length) {
       var hitWhen = false;
-      for (var n = 0; n < whens.length; n++) if (p.wh.indexOf(whens[n]) >= 0) { hitWhen = true; break; }
+      /* 상시 모집은 언제든 신청할 수 있으므로 어떤 시기를 골라도 포함 */
+      if (isAlways(p)) hitWhen = true;
+      for (var n = 0; !hitWhen && n < whens.length; n++) if (p.wh.indexOf(whens[n]) >= 0) hitWhen = true;
       if (!hitWhen) return false;
     }
     return true;
@@ -244,23 +246,36 @@
   }
 
   function monthIdx(m) { return (parseInt(m.slice(0, 4), 10) - 2026) * 12 + (parseInt(m.slice(5, 7), 10) - 12); }
+  /** 상시 모집 사업(공고월 없음) */
+  function isAlways(p) { return /^상시/.test(p.mtxt || ''); }
+
+  /** 기준월: 한국 시간의 이번 달. 통합공고가 나온 2026-12보다 앞으로 가지 않는다. */
+  var BASE_MONTH = '2026-12';
+  function monthOf(date) {
+    var m = new Date(date.getTime() + 9 * 3600 * 1000).toISOString().slice(0, 7);
+    return m < BASE_MONTH ? BASE_MONTH : m;
+  }
+  var nowMonth = monthOf(new Date());
+  /** 시험용: 기준월을 고정한다. 예: setNowMonth('2027-03') */
+  function setNowMonth(m) { nowMonth = m; }
+
   function firstMonth(p) { return p.months && p.months.length ? p.months[0] : null; }
   function budgetSort(p) {
     if (p.bn && p.bn > 0) return p.bn;
     if (p.bt && p.bt > 0) return p.bt;
     return 0;
   }
-  /** 선택한 시기 창(들) 안에서 가장 빠른 공고월(없으면 첫 공고월) */
+  /** 이번 달 이후의 가장 빠른 공고월. 시기를 골랐으면 그 기간 안에서 찾는다. 남은 공고가 없으면 null */
   function effectiveMonth(p, state) {
     if (!p.months || !p.months.length) return null;
     var whens = toList(state.when, WHENS);
-    if (!whens.length) return p.months[0];
     var best = null, bestIdx = null;
     for (var i = 0; i < p.months.length; i++) {
       var m = p.months[i];
+      if (m < nowMonth) continue;
       var inSoon = SOON.indexOf(m) >= 0 && whens.indexOf('soon') >= 0;
       var inH1 = H1.indexOf(m) >= 0 && whens.indexOf('h1') >= 0;
-      if (!inSoon && !inH1) continue;
+      if (whens.length && !inSoon && !inH1) continue;
       var mi = monthIdx(m);
       if (bestIdx === null || mi < bestIdx) { bestIdx = mi; best = m; }
     }
@@ -271,7 +286,7 @@
   function score(p, state) {
     var s = 2.2 * Math.log10(1 + budgetSort(p));
     var em = effectiveMonth(p, state);
-    if (em) s += Math.max(0, 6 - 0.5 * monthIdx(em));
+    if (em) s += Math.max(0, 6 - 0.5 * (monthIdx(em) - monthIdx(nowMonth)));
     var regs = toList(state.region, REGIONS);
     for (var i = 0; i < regs.length; i++) {
       if (regs[i] !== 'nation' && p.rg.indexOf(regs[i]) >= 0) { s += 4; break; }
@@ -324,6 +339,16 @@
     return '';
   }
 
+  /** 지역 표기: 시·도 이름 → 전국 → 사업명 괄호 속 권역(예: 서남권) → 비수도권 → 권역 이름 */
+  function regionText(p) {
+    if (p.local) return p.local;
+    if (!p.rg.length || p.rg.indexOf('nation') >= 0) return '전국';
+    var m = /\(([^()]+(?:권|도))\)/.exec(p.name);
+    if (m) return m[1];
+    if (p.rg.length === 3 && p.rg.indexOf('sudogwon') < 0) return '비수도권';
+    return p.rg.map(function (r) { return LABELS.region[r][1]; }).join('·');
+  }
+
   /** 일치 이유 칩 — 화면에 표시된 필터 조건에만 근거 */
   function chips(p, state) {
     var out = [];
@@ -345,13 +370,9 @@
       for (var j = 0; j < p.ty.length && j < 2; j++) out.push({ k: 'type', t: LABELS.type[p.ty[j]][1] });
     }
     if (regs.length) {
-      var local = null;
-      for (var r = 0; r < regs.length; r++) {
-        if (regs[r] !== 'nation' && p.rg.indexOf(regs[r]) >= 0) { local = p.local || '전국'; break; }
-      }
-      out.push({ k: 'region', t: local || '전국' });
+      out.push({ k: 'region', t: regionText(p) });
     } else if (!active) {
-      out.push({ k: 'region', t: p.local || '전국' });
+      out.push({ k: 'region', t: regionText(p) });
     }
     if (techs.length) {
       for (var c = 0; c < TECHS.length; c++) {
@@ -361,6 +382,7 @@
     }
     var em = effectiveMonth(p, state);
     if (em) out.push({ k: 'when', t: parseInt(em.slice(5, 7), 10) + '월 공고' });
+    else if (isAlways(p)) out.push({ k: 'when', t: '상시' });
     return out.slice(0, 6);
   }
 
@@ -402,6 +424,7 @@
     sourceTabOf: sourceTabOf, matches: matches, filterPrograms: filterPrograms, sourceCounts: sourceCounts,
     dropZeroSource: dropZeroSource, relaxOptions: relaxOptions, RELAX_LABELS: RELAX_LABELS,
     score: score, topPrograms: topPrograms, effectiveMonth: effectiveMonth, firstMonth: firstMonth,
+    isAlways: isAlways, monthOf: monthOf, setNowMonth: setNowMonth, regionText: regionText,
     budgetSort: budgetSort, fmtNum: fmtNum, budgetText: budgetText, chips: chips, condSummary: condSummary,
     filledSteps: filledSteps
   };
