@@ -442,6 +442,13 @@
       track('admissions_click', { action: action });
     });
 
+    /* 기회지도 3종 세트 가이드 CTA 클릭 추적 */
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[data-guide-metric]') : null;
+      if (!a) return;
+      track('match_2027_guide', { guide: a.getAttribute('data-guide-metric') });
+    });
+
     /* 카드 → 기회지도 딥링크 클릭 추적 */
     document.addEventListener('click', function (e) {
       var a = e.target && e.target.closest ? e.target.closest('a.card-link') : null;
@@ -506,7 +513,7 @@
     syncOptions();
     renderStatus(0);
 
-    fetch('data.json?v=20261226v7').then(function (r) {
+    fetch('data.json?v=20261227v8').then(function (r) {
       if (!r.ok) throw new Error('data.json ' + r.status);
       return r.json();
     }).then(function (data) {

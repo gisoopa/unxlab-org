@@ -177,21 +177,30 @@ img{display:block;max-width:100%}
 .result-note{margin:6px 2px 0;font-size:.78rem;color:var(--muted);line-height:1.65}
 .result-note b{color:var(--ink-2)}
 
-/* ───────── 창업대학원 CTA ───────── */
+/* ───────── 매칭 후 다음 단계 CTA (창업대학원·기회지도 3종 세트) ───────── */
 .gsb{padding:26px 0 4px}
 .gsb-card{display:grid;gap:12px;padding:20px;border-radius:20px;color:#fff;
   background:radial-gradient(90% 120% at 100% 0%, rgba(251,215,122,.16) 0%, transparent 55%),linear-gradient(135deg,#0b1b2e 0%,#12324f 55%,#0f4a48 100%);
   box-shadow:0 14px 30px rgba(11,27,46,.25)}
+.gsb-copy{min-width:0}
 .gsb-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:5px 9px;font-size:.78rem;font-weight:650;color:#b9d3e8}
 .gsb-tag{display:inline-flex;align-items:center;border-radius:999px;background:var(--gold-hi);color:#3a2604;font-size:.74rem;font-weight:800;padding:3px 9px;line-height:1.3}
 .gsb-title{font-size:1.22rem;font-weight:850;letter-spacing:-.04em;line-height:1.35;color:#fff}
 .gsb-line{font-size:.93rem;color:#c7d9e8;line-height:1.6}
 .gsb-line b{color:var(--gold-hi)}
-.gsb-actions{display:flex;flex-wrap:wrap;gap:8px}
-.btn-gold,.btn-outline-w{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 16px;border-radius:12px;font-size:.92rem;font-weight:800;text-decoration:none;letter-spacing:-.03em;white-space:nowrap}
+.gsb-actions{display:grid;gap:8px;min-width:0}
+.btn-gold,.btn-outline-w{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 5px;min-height:50px;padding:9px 14px;border-radius:12px;
+  font-size:.92rem;font-weight:800;text-decoration:none;letter-spacing:-.03em;line-height:1.3;text-align:center;white-space:normal;
+  transition:transform .07s,box-shadow .12s,border-color .12s,background-color .12s}
 .btn-gold{background:linear-gradient(150deg,#f7cb5c,#e2a72b);color:#3a2604;box-shadow:0 8px 18px rgba(0,0,0,.22)}
+.btn-gold:active,.btn-outline-w:active{transform:scale(.985)}
 .btn-outline-w{border:1.5px solid #ffffff55;color:#fff}
+.btn-guide{border-color:#8fdccf99;background:rgba(143,220,207,.09)}
+.btn-guide:hover{border-color:#8fdccf}
+.btn-gold:hover{filter:brightness(1.05)}
+.btn-sub{white-space:nowrap}
 .gsb-note{margin:9px 4px 0;font-size:.76rem;color:var(--muted);line-height:1.6}
+.gsb-note a{color:var(--teal-d);font-weight:750;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 
 /* ───────── FAQ ───────── */
 .faq{padding:24px 0 8px}
@@ -230,8 +239,8 @@ footer{background:#081625;color:#9db9d1;margin-top:26px;padding:20px 0 28px;font
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cards .card:first-child{grid-column:1/-1}
   .result-actions{grid-template-columns:minmax(0,340px) minmax(0,220px);justify-content:start}
-  .gsb-card{grid-template-columns:1fr auto;align-items:center;gap:12px 28px;padding:24px 28px}
-  .gsb-actions{flex-direction:column;align-items:stretch}
+  .gsb-card{grid-template-columns:minmax(0,1fr) minmax(280px,352px);align-items:center;gap:12px 28px;padding:24px 28px}
+  .gsb-actions{width:100%}
   .faq{max-width:1040px}
 }
 @media(prefers-reduced-motion:reduce){
