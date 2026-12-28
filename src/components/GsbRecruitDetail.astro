@@ -321,6 +321,20 @@ const programLinks = [
   }
   @media (min-width: 40rem) {
     .recruit-maps__grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+    /* 카드가 홀수(3장)일 때 마지막 카드만 한 줄 전체를 쓰는 가로 카드로 (2+1 배치의 빈 칸 방지) */
+    .recruit-video.recruit-video--card:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+      align-items: center;
+      gap: 1rem 1.25rem;
+    }
+    .recruit-video--card:last-child:nth-child(odd) .recruit-video__figure {
+      justify-self: start;
+      max-width: 220px;
+      margin-inline: 0;
+    }
+    .recruit-video--card:last-child:nth-child(odd) .recruit-video__figure figcaption { text-align: left; }
+    .recruit-video--card:last-child:nth-child(odd) .recruit-video__text { align-self: center; }
   }
   .recruit-video.recruit-video--card {
     grid-template-columns: minmax(0, 1fr);
