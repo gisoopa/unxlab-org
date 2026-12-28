@@ -147,10 +147,10 @@ const videoAiSchema = {
 };
 
 /**
- * 2027 기회지도 쇼츠 1탄·2탄 — 화면 임베드와 같은 영상(gsb2027.mapVideoRnd · mapVideoStartup).
+ * 2027 기회지도 3종 세트 쇼츠 1·2·3탄 — 화면 임베드와 같은 영상(gsb2027.mapVideoRnd · mapVideoStartup · matchVideo).
  * 제목은 유튜브에 실제로 올라간 제목을 그대로 쓰고, 설명만 국·영문으로 나눔니다.
  */
-const mapVideoSchemas = [gsb2027.mapVideoRnd, gsb2027.mapVideoStartup].map((video) => ({
+const mapVideoSchemas = [gsb2027.mapVideoRnd, gsb2027.mapVideoStartup, gsb2027.matchVideo].map((video) => ({
   '@type': 'VideoObject',
   '@id': `${canonical}#${gsb2027.anchor}-video-${video.key}`,
   name: video.title,

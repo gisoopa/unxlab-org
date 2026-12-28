@@ -9,7 +9,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const ko = lang === 'ko';
-const mapVideos = [gsb2027.mapVideoRnd, gsb2027.mapVideoStartup];
+const mapVideos = [gsb2027.mapVideoRnd, gsb2027.mapVideoStartup, gsb2027.matchVideo];
 const programLinks = [
   {
     title: { ko: '창업학과 소개', en: 'About the department' },
@@ -308,7 +308,7 @@ const programLinks = [
   .recruit-guide__links span { display: block; margin-top: .15rem; font-size: .875rem; }
   .recruit-sample__links { display: flex; flex-wrap: wrap; gap: .5rem 1.15rem; }
 
-  /* 2027 기회지도 쇼츠 1탄·2탄 — 기존 recruit-video 컴포넌트를 카드(영상 위·설명 아래)로 재사용해 나란히 배치 */
+  /* 2027 기회지도 3종 세트 쇼츠 1·2·3탄 — 기존 recruit-video 컴포넌트를 카드(영상 위·설명 아래)로 재사용해 나란히 배치 */
   .recruit-maps { margin: 0 0 1.5rem; }
   .recruit-maps__head { margin: 0 0 1rem; }
   .recruit-maps__head .card__kicker { margin: 0 0 .4rem; }
