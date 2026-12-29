@@ -978,7 +978,44 @@ export const blogPosts: BlogPost[] = [
       quote: '엔지니어와 교수자가 떠나도 루프가 돌아야 한다.',
       closing:
         '가장 무겁게 보는 단어는 ‘자립’입니다. 외부 전문가가 시스템을 깔고 떠나는 방식은 지역에 의존만 남깁니다. 지역의 실무자가 스스로 질문하고 검증하는 힘을 가질 때, 그 지역의 AX는 비로소 오래 갑니다.',
-      slides: [],
+      slides: [
+        {
+          src: '/images/blog/dino-engineering/cardnews/card_01.png',
+          width: 1080,
+          height: 1080,
+          alt: '카드뉴스 1/6 표지 — 창업 교육의 종말? 이제는 AX 엔지니어를 기른다. 사업계획서 대신 작동하는 것을 먼저 들고 오는 사람 — DINO Engineering 프레임워크. AX ENGINEER · DINO ENGINEERING · 실행형 AX 엔지니어 · FDE · 2026. 10. 25 · 박상혁 교수(경상국립대 / UnXLab). UnXLab · unxlab.org · blog.naver.com/gisoopa, 01 / 06',
+        },
+        {
+          src: '/images/blog/dino-engineering/cardnews/card_02.png',
+          width: 1080,
+          height: 1080,
+          alt: '카드뉴스 2/6 01 · THE SHIFT — 가설에 머무는 계획서의 시대는 끝났다. 기존 창업 교육(잘 쓴 사업계획서 · 가설에만 머무름) → 실행형 AX 엔지니어 FDE(데이터로 읽고 · AI로 MVP · 현장 자동화 정착). “창업을 그만 가르치자는 말이 아니다. 작동하는 것을 먼저 들고 오는 사람을 기르자는 뜻이다.” 잘 쓴 계획서는 많았지만, 현장에서 실제로 돌아가는 것은 드물었습니다.',
+        },
+        {
+          src: '/images/blog/dino-engineering/cardnews/card_03.png',
+          width: 1080,
+          height: 1080,
+          alt: '카드뉴스 3/6 02 · DINO FRAMEWORK — 데이터에서 자동화까지 네 개의 역량. D Discovery 발견력(데이터 → 근거) · I Innovation 혁신력(근거 → 제품) · N Network 연결력(경험 → 지식망) · O Optimization 최적화력(지식 → 자동화). 공통 조건: 검증력(다섯 역량 모두에 적용하는 공통 조건) + 현장력(문제 발견부터 인계까지 책임).',
+        },
+        {
+          src: '/images/blog/dino-engineering/cardnews/card_04.png',
+          width: 1080,
+          height: 1080,
+          alt: '카드뉴스 4/6 03 · HOW IT WORKS — 각 역량은 현장에서 이렇게 움직인다. Discovery: 현장 인터뷰 질적 코딩 + 공공·상권·리뷰 데이터 검증(MCP 외부 데이터 연결). Innovation: 가치 제안·UX → 하루 안에 첫 버전 작동(순서와 구조 설계). Network: 옵시디언·LLM 위키 지식망 + 현장 사람·협력기관 경험 공유(경험 → 지식망). Optimization: API·워크플로우 통합 체계(끝은 성능이 아니라 정착과 인계).',
+        },
+        {
+          src: '/images/blog/dino-engineering/cardnews/card_05.png',
+          width: 1080,
+          height: 1080,
+          alt: '카드뉴스 5/6 04 · FACILITATION LOOP — 가르치지 않고 촉진한다. 5단계 루프: 질문 → 실행 → 검증 → 피드백 → 개선, ↺ 현장 성과가 다음 발견의 데이터가 된다. 핵심 원칙: “교수자와 AI는 정답을 건네지 않는다. 좋은 질문을 만들고 원문·데이터로 다시 확인하는 습관을 돕는다.”',
+        },
+        {
+          src: '/images/blog/dino-engineering/cardnews/card_06.png',
+          width: 1080,
+          height: 1080,
+          alt: '카드뉴스 6/6 05 · CONCLUSION — “엔지니어와 교수자가 떠나도 루프가 돌아야 한다.” 가장 무겁게 보는 단어는 자립 — 외부 시스템 의존 대신, 지역 실무자가 스스로 질문하고 검증하는 힘. 출처: 『로컬은 완성되지 않는다』(2026), 91~93쪽. 전문 읽기 — unxlab.org/ko/blog/dino-engineering/ · 박상혁 교수 · UnXLab · DINO Engineering',
+        },
+      ],
       related: [{ href: '/ko/dino/', label: 'DINO 적용 예시' }],
     },
     en: {
@@ -1024,7 +1061,44 @@ export const blogPosts: BlogPost[] = [
       quote: 'The loop must keep turning after the engineer and the teacher leave.',
       closing:
         'The heaviest word in this framework is self-reliance. An outside expert who installs a system and leaves leaves only dependence behind. A region’s AX lasts only when its own practitioners can ask and verify for themselves.',
-      slides: [],
+      slides: [
+        {
+          src: '/images/blog/dino-engineering/cardnews/card_01.png',
+          width: 1080,
+          height: 1080,
+          alt: 'Card news 1/6, Korean — cover: The end of startup education? Now we train AX engineers. People who bring something that works before a business plan — the DINO Engineering framework. AX ENGINEER · DINO ENGINEERING · hands-on AX engineer · FDE · 25 October 2026, Prof. Sanghyeok Park (GNU / UnXLab). Footer: UnXLab · unxlab.org · blog.naver.com/gisoopa, 01 / 06',
+        },
+        {
+          src: '/images/blog/dino-engineering/cardnews/card_02.png',
+          width: 1080,
+          height: 1080,
+          alt: 'Card news 2/6, Korean — 01 THE SHIFT: the era of plans that stay at the hypothesis is over. Existing startup education (a well-written business plan · stays at the hypothesis) → hands-on AX engineer FDE (reads data · MVP with AI · automation settles in the field). “Not a call to stop teaching entrepreneurship — a call to train people who bring something that works first.” Well-written plans were plentiful; what actually ran in the field was rare.',
+        },
+        {
+          src: '/images/blog/dino-engineering/cardnews/card_03.png',
+          width: 1080,
+          height: 1080,
+          alt: 'Card news 3/6, Korean — 02 DINO FRAMEWORK: four capabilities from data to automation. D Discovery (data → evidence) · I Innovation (evidence → product) · N Network (experience → knowledge network) · O Optimization (knowledge → automation). Common conditions: Verification (a requirement across all five capabilities) + Field execution (responsibility from problem discovery to handover).',
+        },
+        {
+          src: '/images/blog/dino-engineering/cardnews/card_04.png',
+          width: 1080,
+          height: 1080,
+          alt: 'Card news 4/6, Korean — 03 HOW IT WORKS: how each capability moves in the field. Discovery: qualitative coding of field interviews + public, commercial-district and review data verification (MCP external data connection). Innovation: value proposition and UX → a working first version within a day (designing order and structure). Network: Obsidian and LLM wiki knowledge network + sharing experience with local people and partner organizations (experience → knowledge network). Optimization: API and workflow integration (the end is not performance but settlement and handover).',
+        },
+        {
+          src: '/images/blog/dino-engineering/cardnews/card_05.png',
+          width: 1080,
+          height: 1080,
+          alt: 'Card news 5/6, Korean — 04 FACILITATION LOOP: facilitate, do not teach. Five-step loop: question → execution → verification → feedback → improvement, with field results becoming data for the next discovery. Core principle: “Neither the teacher nor the AI hands over the answer; they help the learner ask better questions and check the AI’s answers against sources and data.”',
+        },
+        {
+          src: '/images/blog/dino-engineering/cardnews/card_06.png',
+          width: 1080,
+          height: 1080,
+          alt: 'Card news 6/6, Korean — 05 CONCLUSION: “The loop must keep turning after the engineer and the teacher leave.” The heaviest word is self-reliance — instead of depending on outside systems, local practitioners who ask and verify for themselves. Source: The Local Is Never Finished (2026), pp. 91–93. Read the full post — unxlab.org/ko/blog/dino-engineering/ · Prof. Sanghyeok Park · UnXLab · DINO Engineering',
+        },
+      ],
       related: [{ href: '/en/dino/', label: 'DINO in practice' }],
     },
   },

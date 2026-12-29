@@ -160,7 +160,18 @@ const copiedLabel = ko ? '복사됐어요' : 'Copied';
 
       {
         isDino ? (
-          <DinoModel lang={lang} />
+          <>
+            {text.slides.length > 0 && (
+              <CardDeck
+                slides={text.slides}
+                lang={lang}
+                label={text.title}
+                mode={ko ? 'carousel' : 'gallery'}
+                index={0}
+              />
+            )}
+            <DinoModel lang={lang} />
+          </>
         ) : (
           <CardDeck
             slides={text.slides}
