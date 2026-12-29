@@ -1,0 +1,75 @@
+---
+import type { Lang } from '../data/site';
+import { threeMinLab } from '../data/threeMinLab';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ko = lang === 'ko';
+const ep = threeMinLab.latest;
+---
+
+<aside
+  class="lab3"
+  aria-label={ko ? '박상혁의 3분 강의실 — 유튜브 재생목록' : 'Park Sanghyeok’s 3-Minute Classroom — YouTube playlist'}
+>
+  <span class="lab3__kicker">🎬 {threeMinLab.name[lang]}</span>
+  <a class="lab3__ep" href={ep.watchUrl} rel="noopener" target="_blank">
+    {ep.ep} · {ep.heading[lang]} ↗
+  </a>
+  <span class="lab3__meta">{ep.runtime[lang]}</span>
+  <a class="lab3__cta" href={threeMinLab.playlistUrl} rel="noopener" target="_blank">
+    {ko ? '재생목록 전체 보기' : 'See the playlist'} →
+  </a>
+</aside>
+
+<style>
+  .lab3 {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.85rem;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--line-strong);
+    border-left: 4px solid var(--teal);
+    border-radius: var(--radius-sm);
+    background: var(--teal-weak);
+    font-size: 0.92rem;
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+  .lab3__kicker {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .lab3__ep {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  .lab3__meta {
+    color: var(--muted);
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+  .lab3__cta {
+    margin-left: auto;
+    font-weight: 700;
+    color: var(--teal);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .lab3__cta:hover,
+  .lab3__ep:hover {
+    text-decoration: underline;
+  }
+  @media (max-width: 600px) {
+    .lab3 { padding: 0.65rem 0.85rem; font-size: 0.88rem; }
+    .lab3__cta { margin-left: 0; }
+  }
+</style>

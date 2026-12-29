@@ -13,6 +13,7 @@ import {
   gsbCta,
   type BlogPost,
 } from '../../../data/blogPosts';
+import { threeMinLab } from '../../../data/threeMinLab';
 
 /** 9편 × ko/en = 18개 정적 개별 페이지 */
 export function getStaticPaths() {
@@ -119,6 +120,38 @@ const breadcrumbSchema = {
 
 const copyLabel = ko ? '링크 복사' : 'Copy link';
 const copiedLabel = ko ? '복사됐어요' : 'Copied';
+
+/** DINO Engineering 글 전용 — 「박상혁의 3분 강의실」 EP.01 (2026-12-30 공개) */
+const ep01 = threeMinLab.latest;
+
+/** 영상 임베드와 같은 영상의 VideoObject 구조화 데이터 — DINO Engineering 글에만 넣습니다. */
+const videoSchema = isDino
+  ? {
+      '@type': 'VideoObject',
+      '@id': `${canonical}#three-min-classroom-ep01`,
+      name: ep01.title,
+      description: ep01.description[lang],
+      thumbnailUrl: ep01.thumbnailUrl,
+      uploadDate: ep01.uploadDate,
+      duration: ep01.duration,
+      embedUrl: ep01.schemaEmbedUrl,
+      contentUrl: ep01.watchUrl,
+      url: ep01.watchUrl,
+      inLanguage: 'ko-KR',
+      creator: {
+        '@type': 'Person',
+        name: site.professor[lang],
+        alternateName: ko ? site.professor.en : site.professor.ko,
+        url: professorUrl,
+        sameAs: 'https://www.youtube.com/@ParkSangHyeok',
+      },
+      mainEntityOfPage: canonical,
+    }
+  : null;
+
+const extraSchemas = videoSchema
+  ? [blogPostingSchema, breadcrumbSchema, videoSchema]
+  : [blogPostingSchema, breadcrumbSchema];
 ---
 
 <BaseLayout
@@ -126,7 +159,7 @@ const copiedLabel = ko ? '복사됐어요' : 'Copied';
   title={pageTitle}
   description={pageDescription}
   shareImage={shareImage}
-  extraSchemas={[blogPostingSchema, breadcrumbSchema]}
+  extraSchemas={extraSchemas}
 >
   <PageHead
     title={text.title}
@@ -170,6 +203,41 @@ const copiedLabel = ko ? '복사됐어요' : 'Copied';
                 index={0}
               />
             )}
+            {/* 카드뉴스 바로 아래 — 「박상혁의 3분 강의실」 EP.01 유튜브 임베드 (2026-12-30 공개) */}
+            <section class="post-video" aria-labelledby="post-video-title">
+              <figure class="post-video__figure">
+                <div class="post-video__frame">
+                  <iframe
+                    src={ep01.embedUrl}
+                    title={ep01.iframeTitle[lang]}
+                    loading="lazy"
+                    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                  </iframe>
+                </div>
+                <figcaption>🎬 {threeMinLab.name[lang]} · {ep01.ep} · {ep01.runtime[lang]}</figcaption>
+              </figure>
+              <div class="post-video__text">
+                <p class="card__kicker">
+                  <span>🎬 {threeMinLab.name[lang]}</span>
+                  <span>{ep01.ep} · {ep01.runtime[lang]}</span>
+                </p>
+                <h2 id="post-video-title">{ep01.heading[lang]}</h2>
+                <p>{ep01.lead[lang]}</p>
+                <p class="post-video__links">
+                  <a href={ep01.watchUrl} rel="noopener" target="_blank">
+                    {ko ? '유튜브에서 보기' : 'Watch on YouTube'} ↗
+                  </a>
+                </p>
+                <p class="post-video__links">
+                  <a href={threeMinLab.playlistUrl} rel="noopener" target="_blank">
+                    {ko ? '재생목록 「박상혁의 3분 강의실」 전체 보기' : 'See the full playlist'} →
+                  </a>
+                </p>
+                <p class="small muted">{ep01.aiVoiceNote[lang]}</p>
+              </div>
+            </section>
             <DinoModel lang={lang} />
           </>
         ) : (
@@ -317,3 +385,66 @@ const copiedLabel = ko ? '복사됐어요' : 'Copied';
     });
   });
 </script>
+
+<style>
+  /* 카드뉴스 바로 아래 「박상혁의 3분 강의실」 EP.01 임베드 — 세로형(9:16) */
+  .post-video {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem 1.4rem;
+    align-items: center;
+    margin: 1.5rem 0 0;
+    padding: 1rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--paper-2);
+  }
+  .post-video__figure {
+    margin: 0;
+    width: 100%;
+    max-width: 320px;
+    justify-self: center;
+  }
+  .post-video__frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: #102338;
+  }
+  .post-video__frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .post-video__figure figcaption {
+    margin-top: 0.45rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-align: center;
+  }
+  .post-video__text h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.12rem;
+    letter-spacing: -0.02em;
+  }
+  .post-video__text p {
+    margin: 0 0 0.55rem;
+  }
+  .post-video__links a {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    font-weight: 600;
+  }
+  @media (min-width: 40rem) {
+    .post-video { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); }
+    .post-video__figure { justify-self: start; max-width: 220px; }
+    .post-video__figure figcaption { text-align: left; }
+  }
+  @media (min-width: 52rem) {
+    .post-video { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); }
+  }
+</style>

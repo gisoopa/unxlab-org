@@ -7,6 +7,7 @@ import { books } from '../../data/scholar';
 import { site, type Lang } from '../../data/site';
 import { scholar, featuredPublications } from '../../data/scholar';
 import { gsb2027 } from '../../data/gsb2027';
+import ThreeMinLabCorner from '../../components/ThreeMinLabCorner.astro';
 import { latestIssue, formatIssueDate, weeklyHref } from '../../data/weekly';
 import { t, localePath } from '../../i18n/ui';
 import { coursesFor, slugOf, courseHref, langPaths } from '../../lib/content';
@@ -221,6 +222,13 @@ const contactRoutes = ko
           <a href={localePath(lang, 'research')}>{T.nav.research} →</a>
         </div>
       </aside>
+    </div>
+  </section>
+
+  {/* 🎬 박상혁의 3분 강의실 — 유튜브 재생목록 작은 코너 (2026-12-30 EP.01 공개) */}
+  <section class="section section--tight" style="padding-bottom:0" aria-label={ko ? '박상혁의 3분 강의실' : 'Park Sanghyeok’s 3-Minute Classroom'}>
+    <div class="container">
+      <ThreeMinLabCorner lang={lang} />
     </div>
   </section>
 
