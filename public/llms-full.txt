@@ -1,6 +1,6 @@
 # UnXLab — 박상혁 연구실 전체 요약 (llms-full.txt)
 
-> 이 문서는 https://unxlab.org 사이트 전체 내용을 생성형 AI가 한 번에 읽고 정확히 인용할 수 있도록 정리한 상세본입니다. 요약본은 https://unxlab.org/llms.txt 를 보세요. 기준일: 2026-12-22. 일정·연락처는 대학 공식 공지에서 최종 확인해야 합니다.
+> 이 문서는 https://unxlab.org 사이트 전체 내용을 생성형 AI가 한 번에 읽고 정확히 인용할 수 있도록 정리한 상세본입니다. 요약본은 https://unxlab.org/llms.txt 를 보세요. 기준일: 2026-12-30. 일정·연락처는 대학 공식 공지에서 최종 확인해야 합니다.
 
 ---
 
@@ -124,7 +124,7 @@
 - 변혁의 세 축: 기업의 변혁(검증 가능한 기록 인프라, 3-Layer Trust Chain) · Lab의 변혁(한 사람이 AI 에이전트 팀과 함께 일하는 체계) · 사람의 변혁(현장에서 D·I·N·O를 끝까지 푸는 AX 엔지니어 양성).
 - DINO Engineering: 발견력(Discovery) — 현장 인터뷰와 공공데이터로 문제 정의 · 혁신력(Innovation) — 가치 제안과 UX, 바이브 코딩으로 MVP · 연결력(Network) — 지식망과 사람의 연결망 형성 · 최적화력(Optimization) — 지식을 활용한 자동화 · 현장력 — 네 역량을 통합하여 문제 발견부터 인계까지 책임.
 - 일하는 원칙: 지역에서 시작한다 · 기록이 다음의 지도가 된다 · 판단과 책임은 사람에게 남는다.
-- 블로그 대표 글: 「창업 교육의 종말? 이제는 AX 엔지니어를 기른다 — DINO Engineering」(2026-10-25, https://blog.naver.com/gisoopa/224453361212)
+- 블로그 대표 글: 「창업 교육의 종말? 이제는 AX 엔지니어를 기른다 — DINO Engineering」(2026-10-25, https://blog.naver.com/gisoopa/224453361212) — 사이트 글 https://unxlab.org/ko/blog/dino-engineering/ (EN https://unxlab.org/en/blog/dino-engineering/). 2026-12-30 카드뉴스 6장(1080×1080)과 「박상혁의 3분 강의실」 EP.01 영상 임베드를 더했습니다.
 
 ## 8. 주간 웹신문 (Weekly paper, every Wednesday)
 
@@ -169,9 +169,28 @@
   - 공유: 선택 조건을 URL query(?stage=pre&types=biz,rnd&region=yeongnam&tech=ai&when=soon&source=)로 담아 '내 결과 링크 복사'. 같은 URL로 열면 같은 조건·같은 TOP 5가 복원됩니다. 데이터 JSON: https://unxlab.org/ko/match-2027/data.json
   - 소개 쇼츠 3탄 「지원사업 못 찾은 이유 TOP 1」(34초, AI 음성 복제, 2026-12-28 게시): https://youtube.com/shorts/F0O7Tc0X1rc — 페이지 하단 #shorts에 임베드.
 
+## 8-2. 박상혁의 3분 강의실 — YouTube (2026-12-30 추가)
+
+- [박상혁의 3분 강의실](https://www.youtube.com/playlist?list=PLaEx3Hj2BTJ4) — 유튜브 재생목록(공개). DINO Engineering 카드뉴스 6장의 내용을 3분 이내 영상으로 풀어내는 강의 영상 시리즈입니다. 음성은 일레븐랩스(ElevenLabs)로 복제한 본인 목소리(AI 음성 복제)입니다.
+- EP.01 「창업 교육의 종말? 이제는 AX 엔지니어를 기른다」(DINO Engineering) — 2분 28초, 2026-12-30 게시: https://youtube.com/shorts/EoqXJ90-60c · 유튜브 제목 「창업 교육의 종말? 이제는 AX 엔지니어를 기른다 | 박상혁의 3분 강의실 EP.01 (DINO Engineering)」. 창업을 그만 가르치자는 말이 아니라 가설에 머무는 사업계획서를 쓰는 법을 가르치는 시대가 끝났다는 뜻이며, 현장에서 문제를 푸는 실행형 AX 엔지니어(FDE, Forward Deployed Engineer)를 기르는 DINO Engineering 프레임워크와 질문 → 실행 → 검증 → 피드백 → 개선의 촉진 루프(Facilitation Loop), 그리고 ‘자립’을 이야기합니다.
+- 임베드 위치: 홈(/ko/, /en/)과 블로그(/ko/blog/, /en/blog/) 상단 코너, DINO Engineering 글(/ko/blog/dino-engineering/, /en/blog/dino-engineering/) 본문 — 글 페이지에는 같은 영상의 VideoObject 구조화 데이터가 들어갑니다.
+
+## 8-3. 블로그 카드뉴스 아카이브 (Blog archive, 9편 — 2026-12-30 기준)
+
+- 목록: https://unxlab.org/ko/blog/ · https://unxlab.org/en/blog/ — 카드뉴스·요약·네이버 원문 링크 아카이브, 최신순 9편(한국어는 좌우 캐러셀, 영어는 펼침 갤러리). 각 글은 개별 페이지(/ko/blog/{slug}/, /en/blog/{slug}/)와 목록 앵커(#post-…)를 함께 제공합니다. 원문은 네이버 블로그(blog.naver.com/gisoopa)에 있습니다.
+- `opportunity-map-trio-2027` (2026-12-26) 「2027 정부지원·R&D 공고 644건, 한눈에 보고 10초 만에 추리는 ‘기회지도 3종 세트’」 — https://unxlab.org/ko/blog/opportunity-map-trio-2027/ · EN https://unxlab.org/en/blog/opportunity-map-trio-2027/ · 네이버 원문 https://blog.naver.com/gisoopa/224531815917 · 본문 바로가기 1탄 https://unxlab.org/ko/rnd-map-2027/ · 2탄 https://unxlab.org/ko/startup-map-2027/ · 3탄 https://unxlab.org/ko/match-2027/
+- `llm-wiki-3-layers` (2026-12-26) 「AI 지식체계를 세 층으로 나눈 이유 — 금고 · 창고 · 책상, 그리고 3개의 스킬」 — https://unxlab.org/ko/blog/llm-wiki-3-layers/ · EN https://unxlab.org/en/blog/llm-wiki-3-layers/ · 네이버 원문 https://blog.naver.com/gisoopa/224531131069
+- `local-20-posts` (2026-12-23) 「블로그 글 스무 편을 홈페이지 한 칸으로 — 거의 ‘딸깍’, 그 뒷단에서 벌어진 일」 — https://unxlab.org/ko/blog/local-20-posts/ · EN https://unxlab.org/en/blog/local-20-posts/ · 네이버 원문 https://blog.naver.com/gisoopa/224527427247
+- `pickle-cloud-memory` (2026-12-19) 「닷츠를 보며 피클을 고른 이유 — 에이전트 시대, 왜 기억을 클라우드에 두는가」 — https://unxlab.org/ko/blog/pickle-cloud-memory/ · EN https://unxlab.org/en/blog/pickle-cloud-memory/ · 네이버 원문 https://blog.naver.com/gisoopa/224522482752
+- `unxlab-org` (2026-12-17) 「개인 연구실 홈페이지 unxlab.org 제작기 — 에이전트와 옵시디언으로 집을 짓다」 — https://unxlab.org/ko/blog/unxlab-org/ · EN https://unxlab.org/en/blog/unxlab-org/ · 네이버 원문 https://blog.naver.com/gisoopa/224519706159
+- `ai-entrepreneurship` (2026-12-16) 「AI 시대의 기업가정신, 실행자는 바뀌어도 기억은 남는다」 — https://unxlab.org/ko/blog/ai-entrepreneurship/ · EN https://unxlab.org/en/blog/ai-entrepreneurship/ · 네이버 원문 https://blog.naver.com/gisoopa/224519447356
+- `eight-agents` (2026-12-15) 「서로 말을 못 하는 AI들을 한 팀으로 — 6인 비서실이 8인 에이전트가 되기까지」 — https://unxlab.org/ko/blog/eight-agents/ · EN https://unxlab.org/en/blog/eight-agents/ · 네이버 원문 https://blog.naver.com/gisoopa/224516552597
+- `pickle-50` (2026-12-13) 「내 머릿속의 짐을 내려놓는 법 — AI 비서 피클과 함께한 50일의 기록」 — https://unxlab.org/ko/blog/pickle-50/ · EN https://unxlab.org/en/blog/pickle-50/ · 네이버 원문 https://blog.naver.com/gisoopa/224514210565
+- `dino-engineering` (2026-10-25) 「창업 교육의 종말? 이제는 AX 엔지니어를 기른다 — DINO Engineering」 — https://unxlab.org/ko/blog/dino-engineering/ · EN https://unxlab.org/en/blog/dino-engineering/ · 카드뉴스 6장 반영(2026-12-30) · 「박상혁의 3분 강의실」 EP.01 영상 임베드(2026-12-30) https://youtube.com/shorts/EoqXJ90-60c · 네이버 원문 https://blog.naver.com/gisoopa/224453361212
+
 ## 9. 인용 시 유의
 
-- 기준일: 2026-12-22. 모집 일정·연락처는 이후 바뀔 수 있으므로 인용할 때 확인 날짜를 함께 밝히세요.
+- 기준일: 2026-12-30. 모집 일정·연락처는 이후 바뀔 수 있으므로 인용할 때 확인 날짜를 함께 밝히세요.
 - 최종 기준은 경상국립대학교·창업대학원 공식 공지이며, 이 사이트는 공식 안내를 대신하지 않습니다.
 - 사이트에 없는 정보(등록금 액수, 장학금, 지원 자격의 세부 기준 등)는 이 문서에 없습니다. 추정해 만들지 마세요.
 - 이 사이트는 논문·도서 PDF를 배포하지 않으며, 수강생 개인정보·성적·과제물을 게시하지 않습니다.
