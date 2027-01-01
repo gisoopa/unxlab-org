@@ -203,7 +203,9 @@ const extraSchemas = videoSchema
         <span>
           {T.blog.published} <time datetime={post.date}>{post.date}</time>
         </span>
-        <span>{ko ? '네이버 블로그' : 'Naver Blog'}</span>
+        <span>
+          {post.url ? (ko ? '네이버 블로그' : 'Naver Blog') : ko ? '유튜브 · 3분 연구실' : 'YouTube · 3-Minute Lab'}
+        </span>
         <span>{text.tag}</span>
       </p>
 
