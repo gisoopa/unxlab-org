@@ -36,8 +36,8 @@ const archiveEntries = posts.map((p) => ({ id: p.id, label: p[lang].navLabel, da
     ]}
   />
 
-  {/* 🎬 박상혁의 3분 강의실 — 유튜브 재생목록 작은 코너 (2026-12-30 EP.01 공개) */}
-  <section class="section section--tight" style="padding-bottom:0" aria-label={ko ? '박상혁의 3분 강의실' : 'Park Sanghyeok’s 3-Minute Classroom'}>
+  {/* 🎬 박상혁의 3분 강의실 · 3분 연구실 — 유튜브 재생목록 작은 코너 (최신 에피소드 EP.02) */}
+  <section class="section section--tight" style="padding-bottom:0" aria-label={ko ? '박상혁의 3분 강의실 · 3분 연구실' : 'Park Sanghyeok’s 3-Minute Classroom and Lab'}>
     <div class="container">
       <ThreeMinLabCorner lang={lang} />
     </div>
@@ -90,7 +90,9 @@ const archiveEntries = posts.map((p) => ({ id: p.id, label: p[lang].navLabel, da
                 <span>
                   {T.blog.published} {post.date}
                 </span>
-                <span>{ko ? '네이버 블로그' : 'Naver Blog'}</span>
+                <span>
+                  {post.url ? (ko ? '네이버 블로그' : 'Naver Blog') : ko ? '유튜브 · 3분 연구실' : 'YouTube · 3-Minute Lab'}
+                </span>
                 <span>{text.tag}</span>
               </p>
               <h2 class="blog-post__title">
@@ -162,9 +164,11 @@ const archiveEntries = posts.map((p) => ({ id: p.id, label: p[lang].navLabel, da
                     {link.label} →
                   </a>
                 ))}
-                <a class="btn btn--primary" href={post.url} rel="noopener" target="_blank">
-                  {(isDino ? T.blog.original : T.blog.readFull)} ↗
-                </a>
+                {post.url && (
+                  <a class="btn btn--primary" href={post.url} rel="noopener" target="_blank">
+                    {(isDino ? T.blog.original : T.blog.readFull)} ↗
+                  </a>
+                )}
                 {isDino && (
                   <a class="btn btn--ghost" href={blogUrl} rel="noopener" target="_blank">
                     {T.blog.allPosts} ↗

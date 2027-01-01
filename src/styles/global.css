@@ -2256,6 +2256,19 @@ a.card:hover {
   max-width: 520px;
 }
 
+/* 16:9 슬라이드처럼 가로로 넓은 그림(예: 3분 연구실 EP.02 슬라이드 35·36) */
+.deck--wide {
+  max-width: 760px;
+}
+
+.deck__caption {
+  margin: 0.5rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
 .deck--single .deck__slide a {
   display: block;
 }
@@ -2372,6 +2385,15 @@ a.card:hover {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
   gap: 0.6rem;
+}
+
+.deck-gallery--wide {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+
+.deck-gallery__cell {
+  margin: 0;
+  min-width: 0;
 }
 
 .deck-gallery__item {

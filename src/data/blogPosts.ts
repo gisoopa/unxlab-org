@@ -14,6 +14,8 @@ export interface BlogSlide {
   alt: string;
   width?: number;
   height?: number;
+  /** 이미지 아래에 붙이는 짧은 캡션(선택) — 예: 슬라이드 35·36 설명 */
+  caption?: string;
 }
 
 export interface BlogDinoItem {
@@ -47,6 +49,10 @@ export interface BlogVideo {
   lead: string;
   iframeTitle: string;
   figcaption: string;
+  /** AI 음성 복제 등 영상 아래 고지(선택) */
+  aiVoiceNote?: string;
+  /** 영상 설명 아래 함께 놓는 링크(선택) — 예: EP.01 함께 보기 */
+  links?: BlogRelatedLink[];
 }
 
 export interface BlogText {
@@ -81,13 +87,126 @@ export interface BlogPost {
   id: string;
   /** 발행일(YYYY-MM-DD) */
   date: string;
-  /** 네이버 블로그 원문 URL */
-  url: string;
+  /** 네이버 블로그 원문 URL — 네이버 원문이 없는 유튜브 연동 글은 생략합니다 */
+  url?: string;
   ko: BlogText;
   en: BlogText;
 }
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: 'data-process-before-ai',
+    id: 'post-data-process-before-ai',
+    date: '2027-01-01',
+    ko: {
+      title: 'AI는 바뀌고, 데이터와 프로세스는 남는다 — 박상혁의 3분 연구실 EP.02',
+      navLabel: '3분 연구실 EP.02',
+      tag: 'AX · 데이터와 프로세스 · 3분 연구실 EP.02',
+      lead: '새 도구를 쫓기 전에 먼저 볼 그림 두 장. 「박상혁의 3분 연구실」 EP.02는 AI 전환(AX)의 중심이 AI가 아니라 데이터와 프로세스에 있다는 이야기를 슬라이드 35~36장으로 풀어냅니다. AI 실행자는 계속 바뀌지만, 잘 닦아 둔 데이터와 프로세스는 연구실과 현장에 남습니다.',
+      summary: [
+        '많은 조직이 AX를 시작하면서 가장 먼저 묻습니다. “어떤 AI를 도입해야 하나요?” 그런데 현장에서 보면 AX의 중심은 AI가 아니라 데이터와 프로세스에 있습니다. 슬라이드 35는 이 구조를 세 층으로 나눠 보여 줍니다. 맨 위에는 문제를 정의하고 최종 판단하며 책임을 지는 사람이, 가운데에는 무엇을 알고 있는지를 담은 데이터(도면목록·시험 기록·부적합대장·회의록)와 어떻게 일하는지를 담은 프로세스(양식·검산 순서·승인 규칙)가, 맨 아래에는 누가 실행하느냐 — 클로드가 될 수도, ChatGPT가 될 수도, 다음에 나올 AI가 될 수도 있는 AI 실행자가 있습니다.',
+        '중요한 차이는 딱 하나입니다. AI 실행자는 계속 바뀌지만 데이터와 프로세스는 연구실과 현장에 남습니다. 더 중요한 것은 아래쪽 화살표입니다. AI가 만든 보고서나 성적서 초안을 사람이 검토하고 고치면, 그 검토한 결과물이 다시 데이터가 됩니다. 이 바퀴가 한 번 돌 때마다 AI가 바뀌어도 흔들리지 않는 힘이 쌓입니다.',
+        '슬라이드 36은 오늘 만든 것 가운데 무엇이 현장에 남을지 세 줄로 점검하라고 묻습니다. 첫째 데이터 — 최신본이 어디 있는지, 누가 고치는지 분명한가요? 둘째 프로세스 — “일 잘하는 사람은 어떤 순서로 확인하는가?”, 그 기준과 양식을 규칙으로 남겨 두었나요? 셋째 AI 실행자 — 클로드 코드든 승인받은 도구든 이건 갈아 끼우는 부품입니다. 잘 닦아 둔 데이터와 프로세스가 있으면 더 좋은 AI가 나올 때마다 그대로 갈아타면 됩니다.',
+        '영상은 새 도구를 쫓기 전에 오늘 내 책상에서 남길 데이터 하나, 적을 확인 순서 하나부터 챙겨 보자고 권합니다. 앞선 EP.01 「창업 교육의 종말? 이제는 AX 엔지니어를 기른다 — DINO Engineering」과 함께 보셔도 좋습니다.',
+      ],
+      quote: '회사의 실력 = 좋은 데이터 + 좋은 프로세스 + AI 실행 + 사람의 최종 판단 — 슬라이드 36 원문',
+      takeaways: [
+        'AX의 중심은 AI가 아니라 데이터와 프로세스 — AI 실행자는 계속 바뀌지만 데이터와 프로세스는 연구실과 현장에 남습니다.',
+        'AI가 만든 초안을 사람이 검토해 고치면 그 결과물이 다시 데이터가 되는 선순환 — 이 바퀴가 돌 때마다 AI가 바뀌어도 흔들리지 않는 힘이 쌓입니다.',
+        '오늘 점검할 세 줄: 데이터(최신본·담당) · 프로세스(일 잘하는 사람의 순서와 기준) · AI 실행자(갈아 끼우는 부품). 한 줄 공식은 ‘회사의 실력 = 좋은 데이터 + 좋은 프로세스 + AI 실행 + 사람의 최종 판단’.',
+      ],
+      slides: [
+        {
+          src: '/images/blog/data-process-before-ai/slide35.webp',
+          width: 1600,
+          height: 900,
+          alt: '슬라이드 35 — AX의 중심은 AI가 아니라 데이터와 프로세스에 있다. 부제: AI는 바뀌지만, 데이터와 프로세스는 회사에 남습니다. 맨 위 사람(문제 정의·판단·책임), 가운데 데이터(무엇을 알고 있나 — 도면목록·시험 기록·부적합대장·회의록)와 프로세스(어떻게 일하나 — 양식·검산 순서·승인 규칙·스킬), 맨 아래 AI 실행자(누가 실행하나, 바뀐다 — 클로드·ChatGPT·제미나이·다음에 나올 AI). 왼쪽 지식 저장소(회사 폴더 — 원자료와 기록)에서 꺼내고 쌓으며, 오른쪽 결과물(보고서·성적서 초안·계획서·발표)을 만들고, 사람이 검토하고 고치면 검토한 결과물은 다시 데이터가 된다. 출처: 박상혁, 「Dots를 보며 다시 생각한 AI 시대의 실력」(2026.10.11)의 그림을 회사용으로 바꿈.',
+          caption: 'SLIDE 35 · AX의 중심은 AI가 아니라 데이터와 프로세스에 있다 — 사람·데이터·프로세스·AI 실행자의 세 층과 ‘검토한 결과물은 다시 데이터가 된다’ 선순환.',
+        },
+        {
+          src: '/images/blog/data-process-before-ai/slide36.webp',
+          width: 1600,
+          height: 900,
+          alt: '슬라이드 36 — 오늘 만든 것 가운데 무엇이 회사에 남을까요? 부제: 클로드를 다른 AI로 바꿔도 다시 쓸 수 있는 것을 찾습니다. 표(구분·묻는 말·오늘 실습에서·우리 회사에서 찾을 것·바뀌나): 데이터(무엇을 알고 있나 · 도면목록 현행본, 부적합 기록, 납품현황, 회의록 · 최신본이 어디 있는지, 누가 고치는지 · 남는다), 프로세스(어떻게 일하나 · CLAUDE.md 규칙, 한글 양식과 스킬, 먼저 계산하고 원본과 대조하는 순서 · 잘하는 사람의 순서와 확인 기준 · 남는다), AI 실행자(누가 실행하나 · 클로드 코드 · 승인받은 AI 도구 · 바뀐다). 하단 공식: 회사의 실력 = 좋은 데이터 + 좋은 프로세스 + AI 실행 + 사람의 최종 판단.',
+          caption: 'SLIDE 36 · 오늘 만든 것 가운데 무엇이 회사에 남을까요? — 데이터·프로세스·AI 실행자 세 줄 점검표와 한 줄 공식.',
+        },
+      ],
+      video: {
+        videoId: 'KT1EKF4XcpY',
+        watchUrl: 'https://youtube.com/shorts/KT1EKF4XcpY',
+        embedUrl: 'https://www.youtube-nocookie.com/embed/KT1EKF4XcpY',
+        schemaEmbedUrl: 'https://www.youtube.com/embed/KT1EKF4XcpY',
+        thumbnailUrl: 'https://i.ytimg.com/vi/KT1EKF4XcpY/hqdefault.jpg',
+        uploadDate: '2027-01-01',
+        duration: 'PT2M59S',
+        title: 'AI는 바뀌고, 데이터와 프로세스는 남는다 | 박상혁의 3분 연구실 EP.02',
+        kicker: '박상혁의 3분 연구실',
+        runtime: '2분 59초',
+        heading: 'AI는 바뀌고, 데이터와 프로세스는 남는다',
+        lead: '새 도구를 쫓기 전에 먼저 볼 그림 두 장. AX의 중심은 AI가 아니라 데이터와 프로세스에 있다는 이야기를 슬라이드 35~36장으로 2분 59초에 풀어냅니다. 맨 위 사람, 가운데 데이터와 프로세스, 맨 아래 바뀌는 AI 실행자 — 그리고 검토한 결과물이 다시 데이터가 되는 선순환.',
+        iframeTitle: 'AI는 바뀌고, 데이터와 프로세스는 남는다 — 박상혁의 3분 연구실 EP.02 유튜브 영상',
+        figcaption: '박상혁의 3분 연구실 · EP.02 · 2분 59초',
+        aiVoiceNote: '※ 이 영상의 음성은 일레븐랩스(ElevenLabs)로 복제한 본인 목소리(AI 음성 복제)입니다.',
+        links: [{ href: '/ko/blog/dino-engineering/', label: '함께 보기 — EP.01 · DINO Engineering' }],
+      },
+      related: [{ href: '/ko/blog/dino-engineering/', label: 'EP.01 · DINO Engineering' }],
+      footnote: '※ 출처: 박상혁, 「Dots를 보며 다시 생각한 AI 시대의 실력」(2026.10.11) 변형 · 바로텍시너지 제조업 Claude 실습 워크숍 슬라이드 35~36장(2026.12.31). 이 영상의 음성은 일레븐랩스(ElevenLabs)로 복제한 본인 목소리(AI 음성 복제)입니다.',
+    },
+    en: {
+      title: 'AI changes; data and process remain — Park Sanghyeok’s 3-Minute Lab EP.02',
+      navLabel: '3-Minute Lab EP.02',
+      tag: 'AX · Data and process · 3-Minute Lab EP.02',
+      lead: 'Two slides to see before chasing a new tool. Episode 02 of Park Sanghyeok’s 3-Minute Lab makes the case that the centre of AI transformation (AX) is not the AI but data and process — the AI executor keeps changing, while well-kept data and process remain in the lab and in the field.',
+      summary: [
+        'When organisations start AX, the first question is usually “which AI should we adopt?”. In the field, however, the centre of AX is not the AI but data and process. Slide 35 lays the structure out in three layers: at the top, people, who define the problem, make the final judgement and carry responsibility; in the middle, data (what we know — drawing lists, test records, non-conformance logs, meeting notes) and process (how we work — templates, checking order, approval rules); at the bottom, the AI executor, who does the running — it may be Claude, ChatGPT, or an AI released next year.',
+        'The crucial difference is one thing: the AI executor keeps changing, while data and process remain in the lab and in the field. More important is the arrow at the bottom. When a person reviews and corrects a draft report or test certificate made by AI, the reviewed result becomes data again. Each turn of this wheel builds capacity that does not shake when the AI changes.',
+        'Slide 36 asks three lines to check what will remain in the field from what you made today. First, data — is it clear where the latest version is and who edits it? Second, process — “in what order does a person who does the work well check things?”, and have you kept those criteria and templates as rules? Third, the AI executor — Claude Code or any approved tool is a part you swap out. With well-kept data and process, you can switch to each better AI as it arrives.',
+        'Before chasing a new tool, the video suggests keeping one piece of data worth leaving on your desk today and one checking order worth writing down. Watch it together with EP.01, “The end of startup education? Now we train AX engineers — DINO Engineering”.',
+      ],
+      quote: 'A company’s strength = good data + good process + AI execution + the final judgement of people — slide 36 (original Korean)',
+      takeaways: [
+        'The centre of AX is not the AI but data and process — the AI executor keeps changing, while data and process remain in the lab and in the field.',
+        'When a person reviews and corrects an AI draft, the reviewed result becomes data again — each turn of this wheel builds capacity that holds when the AI changes.',
+        'Three lines to check today: data (latest version, owner) · process (the order and criteria of the person who does it well) · AI executor (a swappable part). The one-line formula: “A company’s strength = good data + good process + AI execution + the final judgement of people.”',
+      ],
+      slides: [
+        {
+          src: '/images/blog/data-process-before-ai/slide35.webp',
+          width: 1600,
+          height: 900,
+          alt: 'Slide 35 (Korean) — The centre of AX is not AI but data and process. Subtitle: AI changes, but data and process remain in the company. Top: people (define the problem · judge · take responsibility). Middle: data (what we know — drawing lists, test records, non-conformance logs, meeting notes) and process (how we work — templates, checking order, approval rules, skills). Bottom: AI executor (who runs it — changes: Claude, ChatGPT, Gemini, the next AI). At left, a knowledge store (company folder — source materials and records) is drawn from and added to; at right, outputs (draft reports, test certificates, plans, presentations) are made, and when people review and correct them, the reviewed result becomes data again. Source: Park Sanghyeok, adapted for company use from “The ability of the AI era, rethought while looking at Dots” (11 Oct 2026).',
+          caption: 'SLIDE 35 · The centre of AX is not AI but data and process — the three layers of people, data, process and AI executor, and the loop in which a reviewed result becomes data again.',
+        },
+        {
+          src: '/images/blog/data-process-before-ai/slide36.webp',
+          width: 1600,
+          height: 900,
+          alt: 'Slide 36 (Korean) — What from what you made today will remain in the company? Subtitle: look for what can be reused even if Claude is replaced by another AI. Table (category · question · in today’s practice · what to find in our company · does it change?): data (what we know · current drawing list, non-conformance records, delivery status, meeting notes · where the latest version is, who edits it · remains), process (how we work · CLAUDE.md rules, Korean templates and skills, the order of calculating first and checking against the original · the order and criteria of the person who does it well · remains), AI executor (who runs it · Claude Code · an approved AI tool · changes). Bottom formula: A company’s strength = good data + good process + AI execution + the final judgement of people.',
+          caption: 'SLIDE 36 · What from what you made today will remain? — the three-line checklist (data, process, AI executor) and the one-line formula.',
+        },
+      ],
+      video: {
+        videoId: 'KT1EKF4XcpY',
+        watchUrl: 'https://youtube.com/shorts/KT1EKF4XcpY',
+        embedUrl: 'https://www.youtube-nocookie.com/embed/KT1EKF4XcpY',
+        schemaEmbedUrl: 'https://www.youtube.com/embed/KT1EKF4XcpY',
+        thumbnailUrl: 'https://i.ytimg.com/vi/KT1EKF4XcpY/hqdefault.jpg',
+        uploadDate: '2027-01-01',
+        duration: 'PT2M59S',
+        title: 'AI는 바뀌고, 데이터와 프로세스는 남는다 | 박상혁의 3분 연구실 EP.02',
+        kicker: 'Park Sanghyeok’s 3-Minute Lab',
+        runtime: '2 min 59 sec',
+        heading: 'AI changes; data and process remain',
+        lead: 'Two slides to see before chasing a new tool: the centre of AX is not the AI but data and process. This 2 min 59 sec episode walks through slides 35–36 — people at the top, data and process in the middle, a changing AI executor at the bottom, and the loop in which a reviewed result becomes data again.',
+        iframeTitle: 'YouTube video: AI changes; data and process remain — Park Sanghyeok’s 3-Minute Lab EP.02',
+        figcaption: 'Park Sanghyeok’s 3-Minute Lab · EP.02 · 2 min 59 sec',
+        aiVoiceNote: 'The narration is an AI clone (ElevenLabs) of Prof. Park’s own voice.',
+        links: [{ href: '/en/blog/dino-engineering/', label: 'Watch together — EP.01 · DINO Engineering' }],
+      },
+      related: [{ href: '/en/blog/dino-engineering/', label: 'EP.01 · DINO Engineering' }],
+      footnote: '※ Source: Park Sanghyeok, adapted from “The ability of the AI era, rethought while looking at Dots” (11 Oct 2026) · Barotech Synergy manufacturing Claude workshop slides 35–36 (31 Dec 2026). The narration is an AI clone (ElevenLabs) of Prof. Park’s own voice.',
+    },
+  },
   {
     slug: 'field-report-2026',
     id: 'post-field-report-2026',
@@ -1133,7 +1252,10 @@ export const blogPosts: BlogPost[] = [
           alt: '카드뉴스 6/6 05 · CONCLUSION — “엔지니어와 교수자가 떠나도 루프가 돌아야 한다.” 가장 무겁게 보는 단어는 자립 — 외부 시스템 의존 대신, 지역 실무자가 스스로 질문하고 검증하는 힘. 출처: 『로컬은 완성되지 않는다』(2026), 91~93쪽. 전문 읽기 — unxlab.org/ko/blog/dino-engineering/ · 박상혁 교수 · UnXLab · DINO Engineering',
         },
       ],
-      related: [{ href: '/ko/dino/', label: 'DINO 적용 예시' }],
+      related: [
+        { href: '/ko/dino/', label: 'DINO 적용 예시' },
+        { href: '/ko/blog/data-process-before-ai/', label: '다음 편 — 3분 연구실 EP.02' },
+      ],
     },
     en: {
       archiveLabel: 'Earlier post',
@@ -1216,7 +1338,10 @@ export const blogPosts: BlogPost[] = [
           alt: 'Card news 6/6, Korean — 05 CONCLUSION: “The loop must keep turning after the engineer and the teacher leave.” The heaviest word is self-reliance — instead of depending on outside systems, local practitioners who ask and verify for themselves. Source: The Local Is Never Finished (2026), pp. 91–93. Read the full post — unxlab.org/ko/blog/dino-engineering/ · Prof. Sanghyeok Park · UnXLab · DINO Engineering',
         },
       ],
-      related: [{ href: '/en/dino/', label: 'DINO in practice' }],
+      related: [
+        { href: '/en/dino/', label: 'DINO in practice' },
+        { href: '/en/blog/data-process-before-ai/', label: 'Next episode — 3-Minute Lab EP.02' },
+      ],
     },
   },
 ];
@@ -1232,12 +1357,14 @@ export const blogAnchorHref = (lang: Lang, post: BlogPost) => `/${lang}/blog/#${
 export function blogShareImage(post: BlogPost) {
   const first = post.ko.slides[0];
   if (!first) return undefined;
+  const ext = first.src.split('.').pop()?.toLowerCase();
+  const type = ext === 'webp' ? 'image/webp' : ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg' : 'image/png';
   return {
     path: first.src,
     alt: post.ko.title,
     width: first.width ?? 1080,
     height: first.height ?? 1350,
-    type: 'image/png',
+    type,
   };
 }
 

@@ -94,8 +94,8 @@ const blogPostingSchema = {
     width: shareImageWidth,
     height: shareImageHeight,
   },
-  /** 원문(네이버 블로그) */
-  isBasedOn: post.url,
+  /** 원문(네이버 블로그) — 네이버 원문이 없는 글은 생략 */
+  ...(post.url ? { isBasedOn: post.url } : {}),
   isPartOf: {
     '@type': 'Blog',
     '@id': `${blogIndexUrl}#blog`,
@@ -122,7 +122,7 @@ const copyLabel = ko ? '링크 복사' : 'Copy link';
 const copiedLabel = ko ? '복사됐어요' : 'Copied';
 
 /** DINO Engineering 글 전용 — 「박상혁의 3분 강의실」 EP.01 (2026-12-30 공개) */
-const ep01 = threeMinLab.latest;
+const ep01 = threeMinLab.ep01;
 
 /** 2026 Field Report 등 본문에 붙인 영상(선택) — 카드뉴스 아래에 임베드합니다. */
 const postVideo = isDino ? undefined : text.video;
@@ -260,6 +260,11 @@ const extraSchemas = videoSchema
                     {ko ? '재생목록 「박상혁의 3분 강의실」 전체 보기' : 'See the full playlist'} →
                   </a>
                 </p>
+                <p class="post-video__links">
+                  <a href={blogHref(lang, 'data-process-before-ai')}>
+                    {ko ? '다음 편 — 3분 연구실 EP.02 · AI는 바뀌고, 데이터와 프로세스는 남는다' : 'Next episode — 3-Minute Lab EP.02 · AI changes; data and process remain'} →
+                  </a>
+                </p>
                 <p class="small muted">{ep01.aiVoiceNote[lang]}</p>
               </div>
             </section>
@@ -303,6 +308,12 @@ const extraSchemas = videoSchema
                         {ko ? '유튜브에서 보기' : 'Watch on YouTube'} ↗
                       </a>
                     </p>
+                    {postVideo.links?.map((link) => (
+                      <p class="post-video__links">
+                        <a href={link.href}>{link.label} →</a>
+                      </p>
+                    ))}
+                    {postVideo.aiVoiceNote && <p class="small muted">{postVideo.aiVoiceNote}</p>}
                   </div>
                 </section>
               )
@@ -365,9 +376,11 @@ const extraSchemas = videoSchema
         >
           <span data-copy-text>{copyLabel}</span>
         </button>
-        <a class="btn btn--ghost" href={post.url} rel="noopener" target="_blank">
-          {T.blog.readFull} ↗
-        </a>
+        {post.url && (
+          <a class="btn btn--ghost" href={post.url} rel="noopener" target="_blank">
+            {T.blog.readFull} ↗
+          </a>
+        )}
       </div>
 
       {/* 전체 목록 + 이전/다음 글 */}

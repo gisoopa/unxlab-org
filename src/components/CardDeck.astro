@@ -7,6 +7,7 @@ export interface Slide {
   alt: string;
   width?: number;
   height?: number;
+  caption?: string;
 }
 
 interface Props {
@@ -24,11 +25,13 @@ const hint = lang === 'ko' ? '옆으로 넘겨 보세요' : 'Swipe or use the ar
 const galleryHint = lang === 'ko' ? '카드를 누르면 크게 열립니다' : 'Tap a card to open it full size';
 /** 카드가 한 장뿐인 글(예: 2026 Field Report 지도)은 화살표·번호 없이 큰 그림 한 장으로 보여 줍니다. */
 const single = slides.length === 1 ? slides[0] : undefined;
+/** 16:9 슬라이드처럼 가로로 넓은 그림은 더 넓은 폭으로 보여 줍니다. */
+const wide = slides.some((s) => (s.width ?? 1080) > (s.height ?? 1350));
 ---
 
 {
   single ? (
-    <div class="deck deck--single" aria-label={label}>
+    <div class={`deck deck--single${wide ? ' deck--wide' : ''}`} aria-label={label}>
       <figure class="deck__slide">
         <a href={single.src} target="_blank" rel="noopener">
           <img
@@ -40,29 +43,33 @@ const single = slides.length === 1 ? slides[0] : undefined;
             decoding="async"
           />
         </a>
+        {single.caption && <figcaption class="deck__caption">{single.caption}</figcaption>}
       </figure>
     </div>
   ) : mode === 'gallery' ? (
     <div class="deck-gallery-wrap">
-      <div class="deck-gallery">
+      <div class={`deck-gallery${wide ? ' deck-gallery--wide' : ''}`}>
         {slides.map((slide, i) => (
-          <a class="deck-gallery__item" href={slide.src} target="_blank" rel="noopener">
-            <img
-              src={slide.src}
-              alt={slide.alt}
-              width={slide.width ?? 1080}
-              height={slide.height ?? 1350}
-              loading="lazy"
-              decoding="async"
-            />
-            <span class="deck-gallery__num">{i + 1}</span>
-          </a>
+          <figure class="deck-gallery__cell">
+            <a class="deck-gallery__item" href={slide.src} target="_blank" rel="noopener">
+              <img
+                src={slide.src}
+                alt={slide.alt}
+                width={slide.width ?? 1080}
+                height={slide.height ?? 1350}
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="deck-gallery__num">{i + 1}</span>
+            </a>
+            {slide.caption && <figcaption class="deck__caption">{slide.caption}</figcaption>}
+          </figure>
         ))}
       </div>
       <p class="deck__hint">{galleryHint}</p>
     </div>
   ) : (
-    <div class="deck" data-deck aria-roledescription="carousel" aria-label={label} id={`deck-${index}`}>
+    <div class={`deck${wide ? ' deck--wide' : ''}`} data-deck aria-roledescription="carousel" aria-label={label} id={`deck-${index}`}>
       <div class="deck__track" data-deck-track tabindex="0">
         {slides.map((slide, i) => (
           <figure class="deck__slide" data-deck-slide>
@@ -74,6 +81,7 @@ const single = slides.length === 1 ? slides[0] : undefined;
               loading={i === 0 ? 'eager' : 'lazy'}
               decoding="async"
             />
+            {slide.caption && <figcaption class="deck__caption">{slide.caption}</figcaption>}
           </figure>
         ))}
       </div>

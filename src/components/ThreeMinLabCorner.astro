@@ -9,13 +9,14 @@ interface Props {
 const { lang } = Astro.props;
 const ko = lang === 'ko';
 const ep = threeMinLab.latest;
+const series = ep.series[lang];
 ---
 
 <aside
   class="lab3"
-  aria-label={ko ? '박상혁의 3분 강의실 — 유튜브 재생목록' : 'Park Sanghyeok’s 3-Minute Classroom — YouTube playlist'}
+  aria-label={ko ? `${series} — 유튜브 재생목록` : `${series} — YouTube playlist`}
 >
-  <span class="lab3__kicker">🎬 {threeMinLab.name[lang]}</span>
+  <span class="lab3__kicker">🎬 {series}</span>
   <a class="lab3__ep" href={ep.watchUrl} rel="noopener" target="_blank">
     {ep.ep} · {ep.heading[lang]} ↗
   </a>
