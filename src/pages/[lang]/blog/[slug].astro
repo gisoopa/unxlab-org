@@ -15,7 +15,7 @@ import {
 } from '../../../data/blogPosts';
 import { threeMinLab } from '../../../data/threeMinLab';
 
-/** 9편 × ko/en = 18개 정적 개별 페이지 */
+/** 10편 × ko/en = 20개 정적 개별 페이지 */
 export function getStaticPaths() {
   return blogPosts.flatMap((post) =>
     (['ko', 'en'] as const).map((lang) => ({
@@ -124,7 +124,10 @@ const copiedLabel = ko ? '복사됐어요' : 'Copied';
 /** DINO Engineering 글 전용 — 「박상혁의 3분 강의실」 EP.01 (2026-12-30 공개) */
 const ep01 = threeMinLab.latest;
 
-/** 영상 임베드와 같은 영상의 VideoObject 구조화 데이터 — DINO Engineering 글에만 넣습니다. */
+/** 2026 Field Report 등 본문에 붙인 영상(선택) — 카드뉴스 아래에 임베드합니다. */
+const postVideo = isDino ? undefined : text.video;
+
+/** 영상 임베드와 같은 영상의 VideoObject 구조화 데이터 — DINO Engineering 글과 영상이 붙은 글에 넣습니다. */
 const videoSchema = isDino
   ? {
       '@type': 'VideoObject',
@@ -147,7 +150,29 @@ const videoSchema = isDino
       },
       mainEntityOfPage: canonical,
     }
-  : null;
+  : postVideo
+    ? {
+        '@type': 'VideoObject',
+        '@id': `${canonical}#video-${postVideo.videoId}`,
+        name: postVideo.title,
+        description: postVideo.lead,
+        thumbnailUrl: postVideo.thumbnailUrl,
+        uploadDate: postVideo.uploadDate,
+        duration: postVideo.duration,
+        embedUrl: postVideo.schemaEmbedUrl,
+        contentUrl: postVideo.watchUrl,
+        url: postVideo.watchUrl,
+        inLanguage: 'ko-KR',
+        creator: {
+          '@type': 'Person',
+          name: site.professor[lang],
+          alternateName: ko ? site.professor.en : site.professor.ko,
+          url: professorUrl,
+          sameAs: 'https://www.youtube.com/@ParkSangHyeok',
+        },
+        mainEntityOfPage: canonical,
+      }
+    : null;
 
 const extraSchemas = videoSchema
   ? [blogPostingSchema, breadcrumbSchema, videoSchema]
@@ -241,13 +266,48 @@ const extraSchemas = videoSchema
             <DinoModel lang={lang} />
           </>
         ) : (
-          <CardDeck
-            slides={text.slides}
-            lang={lang}
-            label={text.title}
-            mode={ko ? 'carousel' : 'gallery'}
-            index={0}
-          />
+          <>
+            <CardDeck
+              slides={text.slides}
+              lang={lang}
+              label={text.title}
+              mode={ko ? 'carousel' : 'gallery'}
+              index={0}
+            />
+            {/* 본문에 영상이 붙은 글(예: 2026 Field Report) — 카드뉴스 아래 세로형(9:16) 임베드 */}
+            {
+              postVideo && (
+                <section class="post-video" aria-labelledby="post-video-title">
+                  <figure class="post-video__figure">
+                    <div class="post-video__frame">
+                      <iframe
+                        src={postVideo.embedUrl}
+                        title={postVideo.iframeTitle}
+                        loading="lazy"
+                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen>
+                      </iframe>
+                    </div>
+                    <figcaption>🎬 {postVideo.figcaption}</figcaption>
+                  </figure>
+                  <div class="post-video__text">
+                    <p class="card__kicker">
+                      <span>🎬 {postVideo.kicker}</span>
+                      <span>{postVideo.runtime}</span>
+                    </p>
+                    <h2 id="post-video-title">{postVideo.heading}</h2>
+                    <p>{postVideo.lead}</p>
+                    <p class="post-video__links">
+                      <a href={postVideo.watchUrl} rel="noopener" target="_blank">
+                        {ko ? '유튜브에서 보기' : 'Watch on YouTube'} ↗
+                      </a>
+                    </p>
+                  </div>
+                </section>
+              )
+            }
+          </>
         )
       }
 
@@ -257,6 +317,8 @@ const extraSchemas = videoSchema
         ))}
         {!isDino && text.quote && <blockquote>{text.quote}</blockquote>}
       </div>
+
+      {text.footnote && <p class="post-footnote small muted">{text.footnote}</p>}
 
       {
         isDino && text.dino && (
@@ -387,7 +449,11 @@ const extraSchemas = videoSchema
 </script>
 
 <style>
-  /* 카드뉴스 바로 아래 「박상혁의 3분 강의실」 EP.01 임베드 — 세로형(9:16) */
+  .post-footnote {
+    margin: 0.9rem 0 0;
+  }
+
+  /* 카드뉴스 바로 아래 영상 임베드 — 세로형(9:16) */
   .post-video {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

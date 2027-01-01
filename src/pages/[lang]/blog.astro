@@ -111,7 +111,7 @@ const archiveEntries = posts.map((p) => ({ id: p.id, label: p[lang].navLabel, da
 
               {isDino ? (
                 <DinoModel lang={lang} />
-              ) : ko ? (
+              ) : ko || text.slides.length === 1 ? (
                 <CardDeck slides={text.slides} lang={lang} label={text.title} index={idx} />
               ) : (
                 <details class="deck-toggle">

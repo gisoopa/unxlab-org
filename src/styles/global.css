@@ -2252,6 +2252,14 @@ a.card:hover {
   scroll-snap-align: start;
 }
 
+.deck--single {
+  max-width: 520px;
+}
+
+.deck--single .deck__slide a {
+  display: block;
+}
+
 .deck__slide img {
   width: 100%;
   height: auto;

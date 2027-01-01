@@ -1,7 +1,8 @@
 ---
 import type {Lang} from '../data/site';
 interface Props {lang:Lang}
-const ko=Astro.props.lang==='ko';
+const lang=Astro.props.lang;
+const ko=lang==='ko';
 const scenes=[
  ['224519447356-2','진주 K-기업가정신 토크콘서트','Jinju K-Entrepreneurship panel','토크콘서트 무대에 앉은 박상혁 교수와 패널들','Prof. Park and fellow panelists on stage'],
  ['224342988713-5','변방의 북새통 · 진주','Local founders in Jinju','변방의 북새통 현수막을 든 진주 모임 참가자들','Participants holding the reading group banner in Jinju'],
@@ -14,9 +15,18 @@ const scenes=[
  <div>{scenes.map(([file,title,en,alt,altEn])=><a href={'https://blog.naver.com/gisoopa/'+file.split('-')[0]} target="_blank" rel="noopener">
   <img loading="lazy" width={file.endsWith('-5')?400:800} height={file.endsWith('-5')?300:600} src={'/images/field/'+file+'.jpg'} alt={ko?alt:altEn}/>
   <strong>{ko?title:en}&nbsp;↗</strong></a>)}</div>
+ <a class="card field-report" href={`/${lang}/blog/field-report-2026/`}>
+  <p class="card__kicker">2026 Field Report <span class="tag tag--teal">{ko?'연간 기록':'Year in review'}</span></p>
+  <p class="card__title">{ko?'진주 거점 25,788km, 15개 도시의 기록':'25,788 km from Jinju, a record of 15 cities'}</p>
+  <p class="card__text">{ko?'2026년 캘린더와 방문 기록으로 이은 1년의 이동 — 국내 13개 도시 26회, 해외 2개 도시 3회, 15개 도시 29회. 피날레 지도와 28초 영상으로 한눈에 봅니다.':'The year in movement, drawn from 2026 calendar and visit records — 13 domestic cities in 26 visits, 2 overseas cities in 3 visits, 15 cities and 29 visits, in one map and a 28-second video.'}</p>
+  <p class="card__meta">{ko?'2026 Field Report 보기':'Open the 2026 Field Report'} →</p>
+ </a>
 </section>
 <style>
  #field{scroll-margin-top:6rem}
+ .field-report{margin-top:1.2rem;display:flex;flex-direction:column;align-items:flex-start;gap:.6rem}
+ .field-report:hover{border-color:var(--teal)}
+ @media(max-width:680px){.field-report{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;font-size:1rem}}
  div{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
  img{width:100%;height:auto;border-radius:var(--radius-sm);margin-bottom:.6rem}
  @media(max-width:680px){div{grid-template-columns:1fr;gap:.7rem}a{display:flex;gap:.75rem;align-items:center;font-size:.94rem}img{width:36%;margin:0}}

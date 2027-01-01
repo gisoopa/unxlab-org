@@ -1,5 +1,5 @@
 /**
- * 블로그 카드뉴스 아카이브 9편(한국어·영문) — 단일 데이터 소스.
+ * 블로그 카드뉴스 아카이브 10편(한국어·영문) — 단일 데이터 소스.
  *
  * - `src/pages/[lang]/blog.astro`(목록, 앵커 `#post-<slug>` 유지)와
  *   `src/pages/[lang]/blog/[slug].astro`(개별 페이지)가 이 파일 하나를 함께 읽습니다.
@@ -28,6 +28,27 @@ export interface BlogRelatedLink {
   label: string;
 }
 
+/** 글 본문에 붙이는 세로형(9:16) YouTube 쇼츠 임베드 — 예: 2026 Field Report */
+export interface BlogVideo {
+  videoId: string;
+  watchUrl: string;
+  embedUrl: string;
+  schemaEmbedUrl: string;
+  thumbnailUrl: string;
+  /** 유튜브 게시 시각(ISO 8601, KST) */
+  uploadDate: string;
+  /** ISO 8601 길이 — 유튜브 lengthSeconds 기준 */
+  duration: string;
+  /** 유튜브에 게시된 실제 제목 */
+  title: string;
+  kicker: string;
+  runtime: string;
+  heading: string;
+  lead: string;
+  iframeTitle: string;
+  figcaption: string;
+}
+
 export interface BlogText {
   title: string;
   navLabel: string;
@@ -47,6 +68,10 @@ export interface BlogText {
   closing?: string;
   /** 목록 페이지의 '지난 글' 표기(선택) */
   archiveLabel?: string;
+  /** 본문에 임베드하는 YouTube 영상(선택) — 카드뉴스 아래에 표시 */
+  video?: BlogVideo;
+  /** 본문 하단 각주(선택) */
+  footnote?: string;
 }
 
 export interface BlogPost {
@@ -63,6 +88,98 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: 'field-report-2026',
+    id: 'post-field-report-2026',
+    date: '2027-01-01',
+    url: 'https://blog.naver.com/gisoopa/224539380312',
+    ko: {
+      title: '2026 Field Report: 진주 거점 25,788km, 15개 도시의 기록',
+      navLabel: '2026 Field Report',
+      tag: '2026 회고 · 현장 기록 · 이동 타임라인',
+      lead: '2026년 한 해 동안 UnXLab 연구실은 진주(경상국립대학교)를 거점으로 국내외 현장을 오가며 연구·교육·산학 협력의 접점을 넓혀 왔습니다. 2026년 캘린더와 방문 기록을 지도 위에 이어 1년의 이동을 숫자와 그림으로 정리했습니다.',
+      summary: [
+        'UnXLab 연구실은 2026년 한 해 동안 진주(경상국립대학교)를 거점으로 국내외 현장을 오가며 연구·교육·산학 협력의 접점을 넓혀 왔습니다. 2026년 캘린더와 방문 기록을 기준으로 시각화한 1년간의 이동 요약입니다. 1월 네팔 카트만두에서 12월 부산·영암까지, 1월부터 12월까지 빈 달이 없었습니다.',
+        '숫자로 묶으면 이렇습니다. 총 추정 이동 거리는 약 25,788km(진주 거점 왕복 대권거리 기준)입니다. 국내 이동은 13개 도시 · 26회 · 5,120km — 사천 4회, 통영·남해·부산·제주 3회, 대전·대구 2회, 서울·구미·익산·창원·산청·영암 1회입니다. 해외 이동은 2개 도시 · 3회 · 20,668km — 네팔 카트만두 2회, 중국 충칭 1회입니다. 합치면 15개 도시 · 29회이며, 가장 먼 노선은 진주 ↔ 네팔 카트만두 왕복 8,221km(편도 4,110km)입니다.',
+        '가까운 남해·통영·사천·산청·창원에서 대전·대구·구미·익산·서울까지, 세 번 찾은 제주와 부산, 그리고 겨울과 여름 두 번의 카트만두와 11월의 충칭까지. 강의와 학술대회, 지역 현장과 기업·기관 방문에서 만난 질문과 사람들은 2027년 연구실의 키워드인 ‘수렴과 완주’로 모이고 있습니다.',
+        '아래 피날레 지도에 1년의 동선을 모두 이었고, 28초 영상으로도 같은 흐름을 볼 수 있습니다. 전체 이야기는 네이버 블로그 본편 「2026년, 진주에서 출발해 25,788km를 달렸다」에 정리했습니다.',
+      ],
+      quote: '진주에서 출발한 15개 도시 29번의 왕복, 약 25,788km. 2027년은 뿌린 씨앗을 모아 완주하는 해입니다.',
+      takeaways: [
+        '총 추정 이동 거리 약 25,788km(진주 거점 왕복 대권거리 기준) — 국내 5,120km · 해외 20,668km.',
+        '국내 13개 도시 26회(사천 4, 통영·남해·부산·제주 3, 대전·대구 2, 서울·구미·익산·창원·산청·영암 1) + 해외 2개 도시 3회(네팔 카트만두 2, 중국 충칭 1) = 15개 도시 29회.',
+        '최장 노선은 진주 ↔ 네팔 카트만두 왕복 8,221km, 1월부터 12월까지 빈 달 없이 이어진 현장 기록 — 2027년 키워드는 ‘수렴과 완주’입니다.',
+      ],
+      slides: [
+        {
+          src: '/images/blog/field-report-2026/finale-map.png',
+          width: 1080,
+          height: 1350,
+          alt: '2026 Field Report 피날레 지도 — 2026년 총 이동 거리 25,788km, 15개 도시·29회. 국내 5,120km · 해외 20,668km · 최장 진주↔카트만두 8,221km. 세계 지도에 진주에서 카트만두·충칭으로 이어진 노선과 남한 확대 지도(서울·대전·구미·대구·익산·산청·진주·창원·부산·영암·남해·통영·사천·제주, 국내 13개 도시 26회·5,120km), 방문 월 색상 범례. 자주 간 곳: 사천 4회 · 통영·남해·제주·부산 3회 · 대전·대구·카트만두 2회. 해외 2개 도시 3회 — 카트만두(네팔) 2회 · 충칭(중국) 1회. 하단 각주: 캘린더·방문 기록 기준 왕복 직선거리(대권거리) 추정치 · 실제 이동 경로와 다를 수 있음',
+        },
+      ],
+      video: {
+        videoId: 'QbIgZ9oLnXE',
+        watchUrl: 'https://youtube.com/shorts/QbIgZ9oLnXE',
+        embedUrl: 'https://www.youtube-nocookie.com/embed/QbIgZ9oLnXE',
+        schemaEmbedUrl: 'https://www.youtube.com/embed/QbIgZ9oLnXE',
+        thumbnailUrl: 'https://i.ytimg.com/vi/QbIgZ9oLnXE/hqdefault.jpg',
+        uploadDate: '2027-01-01T15:14:10+09:00',
+        duration: 'PT28S',
+        title: '2026년 1년 동안 25,788km를 달렸습니다 | 진주→네팔·충칭·전국 15개 도시',
+        kicker: '2026 Field Report 영상',
+        runtime: '28초',
+        heading: '28초로 보는 2026년의 이동 — 진주에서 15개 도시 25,788km',
+        lead: '2026년 캘린더 기록을 바탕으로 1월부터 12월까지 이동 동선을 지도 위에 이은 짧은 영상입니다. 진주를 거점으로 국내 13개 도시 26회, 해외 2개 도시 3회 — 15개 도시 29회, 약 25,788km의 1년을 한눈에 봅니다.',
+        iframeTitle: '2026년 1년 동안 25,788km를 달렸습니다 — 진주→네팔·충칭·전국 15개 도시 (YouTube Shorts)',
+        figcaption: '2026년 이동 타임라인 · 28초',
+      },
+      footnote: '※ 캘린더·방문 기록 기준 왕복 직선거리(대권거리) 추정치 · 실제 이동 경로와 다를 수 있음',
+    },
+    en: {
+      title: '2026 Field Report: 25,788 km from Jinju, a record of 15 cities',
+      navLabel: '2026 Field Report',
+      tag: '2026 in review · Field record · Travel timeline',
+      lead: 'Over 2026 the UnXLab research lab travelled from its base in Jinju (Gyeongsang National University) to field sites at home and abroad. Drawn from the 2026 calendar and visit records, this is the year in movement — in numbers and in one map.',
+      summary: [
+        'Over 2026 the UnXLab research lab travelled from its base in Jinju (Gyeongsang National University) to field sites in Korea and abroad, widening the points where research, teaching and university–industry work meet. This is a summary of the year’s movement drawn from the 2026 calendar and visit records. From Kathmandu in January to Busan and Yeongam in December, there was no month without a journey.',
+        'In numbers: an estimated 25,788 km travelled in total, counted as round-trip great-circle distance from Jinju. Domestic travel: 13 cities, 26 visits, 5,120 km — Sacheon 4; Tongyeong, Namhae, Busan and Jeju 3 each; Daejeon and Daegu 2 each; Seoul, Gumi, Iksan, Changwon, Sancheong and Yeongam 1 each. Overseas travel: 2 cities, 3 visits, 20,668 km — Kathmandu, Nepal twice and Chongqing, China once. Together, 15 cities and 29 visits; the longest single route was Jinju ↔ Kathmandu at 8,221 km round trip (4,110 km one way).',
+        'From nearby Namhae, Tongyeong, Sacheon, Sancheong and Changwon to Daejeon, Daegu, Gumi, Iksan and Seoul, three visits each to Jeju and Busan, two trips to Kathmandu in winter and summer and Chongqing in November — the questions and people met in lectures, conferences and visits to local sites and institutions gather into the lab’s 2027 keyword: convergence and completion (수렴과 완주).',
+        'The finale map below draws all of the year’s routes into one picture, and the 28-second video shows the same movement. The full essay is on the Naver blog, “2026년, 진주에서 출발해 25,788km를 달렸다”.',
+      ],
+      quote: 'Fifteen cities and twenty-nine round trips from Jinju, about 25,788 km — 2027 is the year to gather what was sown and finish the course.',
+      takeaways: [
+        'About 25,788 km travelled in total, counted as round-trip great-circle distance from Jinju — domestic 5,120 km, overseas 20,668 km.',
+        'Domestic 13 cities, 26 visits (Sacheon 4; Tongyeong, Namhae, Busan and Jeju 3 each; Daejeon and Daegu 2 each; Seoul, Gumi, Iksan, Changwon, Sancheong and Yeongam 1 each) + overseas 2 cities, 3 visits (Kathmandu twice, Chongqing once) = 15 cities, 29 visits.',
+        'The longest route was Jinju ↔ Kathmandu at 8,221 km round trip, and field work continued every month from January to December — the 2027 keyword is “convergence and completion”.',
+      ],
+      slides: [
+        {
+          src: '/images/blog/field-report-2026/finale-map.png',
+          width: 1080,
+          height: 1350,
+          alt: '2026 Field Report finale map (Korean): total distance 25,788 km across 15 cities and 29 visits; domestic 5,120 km, overseas 20,668 km, longest Jinju ↔ Kathmandu 8,221 km. A world map joins Jinju to Kathmandu and Chongqing, with an enlarged map of South Korea (Seoul, Daejeon, Gumi, Daegu, Iksan, Sancheong, Jinju, Changwon, Busan, Yeongam, Namhae, Tongyeong, Sacheon, Jeju; domestic 13 cities, 26 visits, 5,120 km) and a colour legend for the month of each visit. Most visited: Sacheon 4; Tongyeong, Namhae, Jeju, Busan 3 each; Daejeon, Daegu, Kathmandu 2 each. Overseas: 2 cities, 3 visits — Kathmandu (Nepal) twice and Chongqing (China) once. Footnote: estimated round-trip great-circle distance from calendar and visit records; actual routes may differ.',
+        },
+      ],
+      video: {
+        videoId: 'QbIgZ9oLnXE',
+        watchUrl: 'https://youtube.com/shorts/QbIgZ9oLnXE',
+        embedUrl: 'https://www.youtube-nocookie.com/embed/QbIgZ9oLnXE',
+        schemaEmbedUrl: 'https://www.youtube.com/embed/QbIgZ9oLnXE',
+        thumbnailUrl: 'https://i.ytimg.com/vi/QbIgZ9oLnXE/hqdefault.jpg',
+        uploadDate: '2027-01-01T15:14:10+09:00',
+        duration: 'PT28S',
+        title: '2026년 1년 동안 25,788km를 달렸습니다 | 진주→네팔·충칭·전국 15개 도시',
+        kicker: '2026 Field Report video',
+        runtime: '28 sec',
+        heading: 'The year 2026 in 28 seconds — 25,788 km from Jinju to 15 cities',
+        lead: 'A short video tracing the 2026 travel routes month by month on a map, built from calendar records: 13 domestic cities in 26 visits and 2 overseas cities in 3 visits — 15 cities, 29 visits and about 25,788 km from Jinju.',
+        iframeTitle: 'YouTube Shorts: 2026년 1년 동안 25,788km를 달렸습니다 | 진주→네팔·충칭·전국 15개 도시',
+        figcaption: '2026 travel timeline · 28 sec',
+      },
+      footnote: '※ Estimated round-trip great-circle distance from calendar and visit records; actual travel routes may differ.',
+    },
+  },
   {
     slug: 'opportunity-map-trio-2027',
     id: 'post-opportunity-map-trio-2027',

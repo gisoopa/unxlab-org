@@ -22,10 +22,27 @@ const prevLabel = lang === 'ko' ? '이전 카드' : 'Previous card';
 const nextLabel = lang === 'ko' ? '다음 카드' : 'Next card';
 const hint = lang === 'ko' ? '옆으로 넘겨 보세요' : 'Swipe or use the arrows';
 const galleryHint = lang === 'ko' ? '카드를 누르면 크게 열립니다' : 'Tap a card to open it full size';
+/** 카드가 한 장뿐인 글(예: 2026 Field Report 지도)은 화살표·번호 없이 큰 그림 한 장으로 보여 줍니다. */
+const single = slides.length === 1 ? slides[0] : undefined;
 ---
 
 {
-  mode === 'gallery' ? (
+  single ? (
+    <div class="deck deck--single" aria-label={label}>
+      <figure class="deck__slide">
+        <a href={single.src} target="_blank" rel="noopener">
+          <img
+            src={single.src}
+            alt={single.alt}
+            width={single.width ?? 1080}
+            height={single.height ?? 1350}
+            loading="eager"
+            decoding="async"
+          />
+        </a>
+      </figure>
+    </div>
+  ) : mode === 'gallery' ? (
     <div class="deck-gallery-wrap">
       <div class="deck-gallery">
         {slides.map((slide, i) => (
